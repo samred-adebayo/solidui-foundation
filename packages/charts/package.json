@@ -1,0 +1,32 @@
+{
+  "name": "@solidui/charts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Static, beautifully designed charts for SolidJS, powered by Apache ECharts. A SolidJS port of EvilCharts.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./lib/*": "./src/lib/*.ts",
+    "./src/*": "./src/*",
+    "./*": "./src/charts/*/index.ts"
+  },
+  "scripts": {
+    "registry:build": "node scripts/build-registry.mts",
+    "test": "vp test"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "jsdom": "^25.0.1",
+    "solid-js": "^1.9.13",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-solid": "^2.11.12",
+    "vite-plus": "catalog:"
+  }
+}

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@solidui/ui/styles/variants.css";
+
+/* Tailwind skips node_modules, and workspace packages resolve through it, so
+   point it at the component sources explicitly. */
+@source "../../../../packages/ui/src";
+
+/* Per-component CSS (keyframes, data-part rules, utilities). Each ships with
+   its component in the registry; listed here so the gallery picks them up. */
+@import "@solidui/ui/components/ui/accordion/accordion.css";
+@import "@solidui/ui/components/ui/attachment/attachment.css";
+@import "@solidui/ui/components/ui/collapsible/collapsible.css";
+@import "@solidui/ui/components/ui/progress/progress.css";
+@import "@solidui/ui/components/ui/separator/separator.css";
+@import "@solidui/ui/components/ui/tree-view/tree-view.css";
+
+@import "@solidui/tokens/tokens.css";

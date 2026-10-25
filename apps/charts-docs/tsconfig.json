@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    // General
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "target": "ES2022",
+
+    // Modules
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    // Vite's forthcoming native config loader requires explicit extensions on
+    // config-file imports (it warns today, will error later); TypeScript
+    // forbids them without this flag. Safe here because "noEmit" is on — the
+    // flag is only rejected when TS is actually emitting.
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    // verbatimModuleSyntax is deliberately OFF. It buys style, not safety, and
+    // solid-foundation-design-system doesn't use it — enabling it here would
+    // force an edit into every vendored component and guarantee drift.
+    // App code uses `~/*`. The other two mirror vite.config.ts: @solidui/ui
+    // components import each other in the shadcn registry form.
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/components/ui/*": ["../../packages/ui/src/components/ui/*"],
+      "@/lib/utils": ["../../packages/ui/src/lib/utils.ts"]
+    },
+
+    // Type Checking & Safety
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", "vite.config.ts", "vitest.setup.ts"]
+}

@@ -1,0 +1,54 @@
+/**
+ * Site navigation, rendered by the root route so every page carries it.
+ *
+ * Lives here rather than being repeated per route: with eight chart demos
+ * coming, "add the new chart to every other page's nav" is exactly the kind of
+ * chore that gets skipped once.
+ */
+import { Link } from "@tanstack/solid-router";
+import { For, type JSX } from "solid-js";
+
+import { CHART_LINKS, OTHER_LINKS } from "../lib/nav";
+
+// The link tables live in `~/lib/nav.ts` so the post-build SEO script can read
+// them without importing JSX. Re-exported here because this is where callers
+// have always found them.
+export { CHART_LINKS, OTHER_LINKS };
+
+function NavLink(props: { to: string; children: JSX.Element }) {
+  return (
+    <Link
+      to={props.to}
+      class="rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground"
+      activeProps={{ class: "text-foreground bg-muted" }}
+    >
+      {props.children}
+    </Link>
+  );
+}
+
+export function SiteNav() {
+  return (
+    <nav class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
+      <div class="mx-auto flex max-w-3xl flex-wrap items-center gap-1 px-8 py-2 text-xs">
+        <Link
+          to="/"
+          class="mr-2 font-medium text-foreground"
+          activeOptions={{ exact: true }}
+        >
+          Solid EvilCharts
+        </Link>
+
+        <For each={CHART_LINKS}>
+          {(item) => <NavLink to={item.to}>{item.label}</NavLink>}
+        </For>
+
+        <span class="mx-1 h-4 w-px bg-border" aria-hidden="true" />
+
+        <For each={OTHER_LINKS}>
+          {(item) => <NavLink to={item.to}>{item.label}</NavLink>}
+        </For>
+      </div>
+    </nav>
+  );
+}

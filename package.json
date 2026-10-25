@@ -1,0 +1,25 @@
+{
+  "name": "solidui-foundation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev:arc": "vp run arc-docs#dev",
+    "dev:charts": "vp run charts-docs#dev"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:",
+    "eslint-plugin-solid": "^0.14.5"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.15.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

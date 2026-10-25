@@ -1,0 +1,44 @@
+---
+title: Introduction
+description: What this library is, and who should use it.
+order: 1
+---
+
+import { LineChartDemo } from "./_demos/line-chart-demo";
+
+# Introduction
+
+Solid EvilCharts is a set of copy-pasteable chart components for SolidJS, built
+on Apache ECharts 6. It is a port of [EvilCharts](https://evilcharts.com) — if
+you write React, use the original.
+
+## A live chart
+
+Preview and source in one place. The Code tab shows the registry source — the
+exact bytes `shadcn add` writes into your project, not a hand-copied snippet:
+
+<ComponentPreview files={["charts/line-chart/parts.tsx", "charts/line-chart/types.ts"]}>
+  <LineChartDemo />
+</ComponentPreview>
+
+## Why ECharts, and not SVG?
+
+EvilCharts is built on Recharts, which renders SVG. This port targets Apache
+ECharts instead, because several of the upstream looks — pattern fills, glow
+shadows, gradient strokes — are canvas operations. ECharts also ships an SVG
+renderer, and every chart takes a `renderer` prop, so you can choose per chart.
+
+## What ships
+
+| Piece | Where it lives |
+| --- | --- |
+| Chart components | `packages/charts/src/charts/<name>/` |
+| Shared primitives | `packages/charts/src/lib/` |
+| Docs UI | `@solidui/ui` — *not* distributed with the charts |
+
+## Installing
+
+<CommandBlock registryItem="line-chart" />
+
+See [Installation](/docs/installation) for the `components.json` the CLI needs,
+and why you should not run `shadcn init` in a Solid project.

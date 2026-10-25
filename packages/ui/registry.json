@@ -1,0 +1,847 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "solid-arc",
+  "homepage": "https://solid-arc.brimble.app",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn() class-name helper (clsx + tailwind-merge).",
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Theme",
+      "description": "Design tokens, base styles and data-* variants every component relies on.",
+      "files": [
+        {
+          "path": "../tokens/src/tokens.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "src/styles/variants.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Vertically stacked sections that expand and collapse.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/accordion/accordion.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/accordion/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline contextual feedback with icon, title, description and action.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/alert/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file or image attachment with media, metadata, upload state and actions.",
+      "categories": ["chat"],
+      "files": [
+        {
+          "path": "src/components/ui/attachment/attachment.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/attachment/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "User image with fallback initials, status badge and stacked groups.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/avatar/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small status label with variants, dot and spinner.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/badge/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource.",
+      "categories": ["navigation"],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "A framed surface for conversational content.",
+      "categories": ["chat"],
+      "files": [
+        {
+          "path": "src/components/ui/bubble/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button with variants, sizes, asChild and a loading state.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Groups buttons and shares variant props across them.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/button-group/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface container with header, content and footer.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox with indeterminate state, groups and composable parts.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clipboard",
+      "type": "registry:ui",
+      "title": "Clipboard",
+      "description": "Copy a value to the clipboard with feedback.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/clipboard/clipboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Expands and collapses a panel, with partial-collapse support.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible/collapsible.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/collapsible/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Hex input and swatch trigger with area, channel sliders, eye-dropper and presets.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/color-picker/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable select with filtering, groups and async items.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/combobox/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command palette with fuzzy search, keyboard navigation and ⌘K dialog.",
+      "categories": ["navigation"],
+      "files": [
+        {
+          "path": "src/components/ui/command/command-score.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/command/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Text input and calendar with single, range, multiple and inline modes.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal window over the page.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/dialog/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Draggable panel with swipe-to-dismiss and snap points.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/drawer/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu of actions with checkbox, radio and nested sub-menus.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "description": "Inline text that becomes an input on click.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/editable/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Centered empty state with media, title, description and actions.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/empty/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Form field wrapper that wires label, description and error to its control.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/field/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Groups related fields under a legend.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/fieldset/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Trigger button or dropzone with previews, sizes and per-item delete.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Preview content shown on hover.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input and textarea.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input with prefix and suffix addons.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/input-group/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard shortcut display.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/kbd/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "Always-visible selectable list with typeahead and multi-select.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/listbox/listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Inline status, system note, bordered row or labeled separator.",
+      "categories": ["chat"],
+      "files": [
+        {
+          "path": "src/components/ui/marker/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Row layout for a conversation message around a Bubble.",
+      "categories": ["chat"],
+      "files": [
+        {
+          "path": "src/components/ui/message/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "Numeric field with steppers, clamping, formatting and scrubbing.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/number-input/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation with computed page window and ellipses.",
+      "categories": ["navigation"],
+      "files": [
+        {
+          "path": "src/components/ui/pagination/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "Password field with a show/hide toggle.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/password-input/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pin-input",
+      "type": "registry:ui",
+      "title": "Pin Input",
+      "description": "Segmented input for PIN and OTP codes with paste-to-fill.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/pin-input/pin-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Rich content in a floating panel anchored to a trigger.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/popover/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Linear and circular progress, including indeterminate.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/progress/progress.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/progress/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Single choice from a set, as rows or cards.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-group",
+      "type": "registry:ui",
+      "title": "Rating Group",
+      "description": "Star rating input with half steps.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/rating-group/rating-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ring",
+      "type": "registry:ui",
+      "title": "Ring",
+      "description": "Circular gauge with size, stroke, label and tone.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/ring/ring.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Native scrolling with thin overlay scrollbars.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segment-group",
+      "type": "registry:ui",
+      "title": "Segment Group",
+      "description": "Segmented control with a sliding selection indicator.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/segment-group/segment-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick a value from a list, with groups and an empty state.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/select/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visually or semantically separates content.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/separator/separator.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/separator/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A dialog that slides in from a screen edge.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/sheet/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Pulsing placeholder for content that hasn't loaded.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Pick a value or range by dragging thumbs, with markers.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/slider/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Animated loading indicator.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/spinner/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "splitter",
+      "type": "registry:ui",
+      "title": "Splitter",
+      "description": "Resizable panels with draggable handles.",
+      "categories": ["layout"],
+      "files": [
+        {
+          "path": "src/components/ui/splitter/splitter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Multi-step flow with indicators, separators and per-step content.",
+      "categories": ["navigation"],
+      "files": [
+        {
+          "path": "src/components/ui/steps/steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle between on and off.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/switch/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Semantic table primitives with sortable heads and skeleton rows.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/table/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between panels, as pills or underlined.",
+      "categories": ["navigation"],
+      "files": [
+        {
+          "path": "src/components/ui/tabs/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "description": "Multi-value text input — type and Enter to add tags.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/tags-input/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Imperative notifications from anywhere via a toast() singleton.",
+      "categories": ["feedback"],
+      "files": [
+        {
+          "path": "src/components/ui/toast/toast.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/toast/toaster.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/toggle/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of toggles with single or multiple selection.",
+      "categories": ["form"],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Short label shown on hover or focus.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Hierarchical list with expand/collapse, selection and keyboard nav.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/tree-view/tree-view.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/tree-view/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
