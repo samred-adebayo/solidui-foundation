@@ -1,14 +1,17 @@
 /**
  * Marquee — an endlessly scrolling row, for logo clouds and testimonials.
  *
- * The children render twice, side by side, and both copies slide left by their
- * own width plus the gap, so the second lands exactly where the first began.
- * The copy is `aria-hidden` so screen readers hear the list once. Motion stops
+ * The children render `repeat` times, side by side, and every copy slides left
+ * by its own width plus the gap, so each lands exactly where the one before it
+ * began. Two copies are enough only when one copy is wider than the viewport;
+ * a short row on a wide screen needs more, or a gap opens at the trailing edge
+ * (most visibly when reversed), hence the default of four. All copies but the
+ * first are `aria-hidden` so screen readers hear the list once. Motion stops
  * entirely under `prefers-reduced-motion`; the row then reads as a static,
  * edge-faded strip. Keyframes live in marquee.css, imported here so the
  * component carries its own styles wherever it is installed.
  */
-import { type JSX, splitProps } from "solid-js";
+import { Index, type JSX, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";
 
@@ -23,6 +26,8 @@ export type MarqueeProps = JSX.HTMLAttributes<HTMLDivElement> & {
   reverse?: boolean;
   /** Pause while hovered, so an item can be read or clicked. */
   pauseOnHover?: boolean;
+  /** How many copies of the children to render. Raise it if a short row leaves a gap. */
+  repeat?: number;
 };
 
 export function Marquee(props: MarqueeProps) {
@@ -33,8 +38,10 @@ export function Marquee(props: MarqueeProps) {
     "gap",
     "reverse",
     "pauseOnHover",
+    "repeat",
     "style",
   ]);
+  const copies = () => Array.from({ length: Math.max(2, local.repeat ?? 4) });
 
   return (
     <div
@@ -49,12 +56,17 @@ export function Marquee(props: MarqueeProps) {
       }}
       {...rest}
     >
-      <div data-part="track" class="marquee-track">
-        {local.children}
-      </div>
-      <div data-part="track" class="marquee-track" aria-hidden="true">
-        {local.children}
-      </div>
+      <Index each={copies()}>
+        {(_, i) => (
+          <div
+            data-part="track"
+            class="marquee-track"
+            aria-hidden={i > 0 ? "true" : undefined}
+          >
+            {local.children}
+          </div>
+        )}
+      </Index>
     </div>
   );
 }
