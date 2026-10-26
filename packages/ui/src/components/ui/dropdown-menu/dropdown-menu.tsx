@@ -1,5 +1,7 @@
 import { Menu as MenuPrimitive, MenuTriggerItemProps } from "@ark-ui/solid/menu";
-import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
+import CircleIcon from "lucide-solid/icons/circle";
 import { type ComponentProps, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

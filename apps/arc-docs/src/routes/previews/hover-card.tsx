@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { CalendarIcon, LinkIcon } from "lucide-solid";
+import CalendarIcon from "lucide-solid/icons/calendar";
+import LinkIcon from "lucide-solid/icons/link";
 
 import { Button } from "@/components/ui/button";
 import {

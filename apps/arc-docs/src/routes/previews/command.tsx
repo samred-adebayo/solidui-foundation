@@ -1,17 +1,15 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  BellIcon,
-  CalendarIcon,
-  ChartNoAxesColumnIcon,
-  CreditCardIcon,
-  FileIcon,
-  GlobeIcon,
-  HouseIcon,
-  LogOutIcon,
-  SearchIcon,
-  SettingsIcon,
-  UserIcon,
-} from "lucide-solid";
+import BellIcon from "lucide-solid/icons/bell";
+import CalendarIcon from "lucide-solid/icons/calendar";
+import ChartNoAxesColumnIcon from "lucide-solid/icons/chart-no-axes-column";
+import CreditCardIcon from "lucide-solid/icons/credit-card";
+import FileIcon from "lucide-solid/icons/file";
+import GlobeIcon from "lucide-solid/icons/globe";
+import HouseIcon from "lucide-solid/icons/house";
+import LogOutIcon from "lucide-solid/icons/log-out";
+import SearchIcon from "lucide-solid/icons/search";
+import SettingsIcon from "lucide-solid/icons/settings";
+import UserIcon from "lucide-solid/icons/user";
 import { For, Show, createSignal, onCleanup, onMount } from "solid-js";
 
 import { Button } from "@/components/ui/button";

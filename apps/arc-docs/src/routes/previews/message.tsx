@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { CopyIcon, FileTextIcon, RefreshCwIcon, ThumbsUpIcon, XIcon } from "lucide-solid";
+import CopyIcon from "lucide-solid/icons/copy";
+import FileTextIcon from "lucide-solid/icons/file-text";
+import RefreshCwIcon from "lucide-solid/icons/refresh-cw";
+import ThumbsUpIcon from "lucide-solid/icons/thumbs-up";
+import XIcon from "lucide-solid/icons/x";
 
 import {
   Attachment,

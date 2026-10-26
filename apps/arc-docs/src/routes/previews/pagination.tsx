@@ -1,6 +1,6 @@
 import { createListCollection } from "@ark-ui/solid/select";
 import { createFileRoute } from "@tanstack/solid-router";
-import { CircleDashedIcon } from "lucide-solid";
+import CircleDashedIcon from "lucide-solid/icons/circle-dashed";
 import {
   For,
   Show,

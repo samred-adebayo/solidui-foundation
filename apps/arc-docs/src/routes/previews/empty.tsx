@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { ChartNoAxesColumnIcon, InboxIcon, PlusIcon, SearchIcon } from "lucide-solid";
+import ChartNoAxesColumnIcon from "lucide-solid/icons/chart-no-axes-column";
+import InboxIcon from "lucide-solid/icons/inbox";
+import PlusIcon from "lucide-solid/icons/plus";
+import SearchIcon from "lucide-solid/icons/search";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";

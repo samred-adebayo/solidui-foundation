@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { TrashIcon } from "lucide-solid";
+import TrashIcon from "lucide-solid/icons/trash";
 
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button/button";

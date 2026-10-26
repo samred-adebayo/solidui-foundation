@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from "@ark-ui/solid/dialog";
-import { XIcon } from "lucide-solid";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

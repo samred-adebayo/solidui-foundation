@@ -6,7 +6,7 @@
  * Placeholder copy for a made-up product. The form only prevents its default
  * submit; wire it to your signup endpoint.
  */
-import { ArrowRight } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
 
 import { DitherBackground } from "@/components/effects/dither-background";
 import { Button } from "@/components/ui/button";

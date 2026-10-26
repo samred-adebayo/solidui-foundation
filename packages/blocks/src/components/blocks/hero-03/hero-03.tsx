@@ -7,7 +7,7 @@
  * animation is CSS (hero-03.css) and stops under reduced motion. Placeholder
  * copy for a made-up product; change the labels in SOURCES and DESTINATIONS.
  */
-import { ArrowRight } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
 import { For } from "solid-js";
 
 import { PatternBackground } from "@/components/effects/pattern-background";

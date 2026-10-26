@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { ActivityIcon, ArrowUpRightIcon, ClockIcon, GlobeIcon } from "lucide-solid";
+import ActivityIcon from "lucide-solid/icons/activity";
+import ArrowUpRightIcon from "lucide-solid/icons/arrow-up-right";
+import ClockIcon from "lucide-solid/icons/clock";
+import GlobeIcon from "lucide-solid/icons/globe";
 import { For } from "solid-js";
 
 import { Badge } from "@/components/ui/badge";

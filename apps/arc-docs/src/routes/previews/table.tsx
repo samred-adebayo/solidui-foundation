@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  ChevronRightIcon,
-  CircleDashedIcon,
-  GlobeIcon,
-  InboxIcon,
-  EllipsisIcon,
-  RefreshCwIcon,
-} from "lucide-solid";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
+import CircleDashedIcon from "lucide-solid/icons/circle-dashed";
+import EllipsisIcon from "lucide-solid/icons/ellipsis";
+import GlobeIcon from "lucide-solid/icons/globe";
+import InboxIcon from "lucide-solid/icons/inbox";
+import RefreshCwIcon from "lucide-solid/icons/refresh-cw";
 import { For, Show, type JSX, createMemo, createSignal } from "solid-js";
 
 import { Badge } from "@/components/ui/badge";

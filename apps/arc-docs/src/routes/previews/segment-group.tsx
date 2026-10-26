@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { ListIcon, LayoutGridIcon } from "lucide-solid";
+import LayoutGridIcon from "lucide-solid/icons/layout-grid";
+import ListIcon from "lucide-solid/icons/list";
 import { createSignal } from "solid-js";
 
 import { SegmentGroup, SegmentGroupItem } from "@/components/ui/segment-group";

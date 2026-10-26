@@ -1,5 +1,5 @@
 import { Popover as PopoverPrimitive } from "@ark-ui/solid/popover";
-import { XIcon } from "lucide-solid";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

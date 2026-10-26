@@ -6,7 +6,7 @@
  * Placeholder copy and numbers for a made-up product. Each stat's `at` is the
  * marker position along its scale, 0–100.
  */
-import { ArrowRight } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
 import { For } from "solid-js";
 
 import { Ruler } from "@/components/effects/ruler";

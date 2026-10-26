@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  CreditCardIcon,
-  LogOutIcon,
-  PanelsTopLeftIcon,
-  SettingsIcon,
-  UserIcon,
-} from "lucide-solid";
+import CreditCardIcon from "lucide-solid/icons/credit-card";
+import LogOutIcon from "lucide-solid/icons/log-out";
+import PanelsTopLeftIcon from "lucide-solid/icons/panels-top-left";
+import SettingsIcon from "lucide-solid/icons/settings";
+import UserIcon from "lucide-solid/icons/user";
 import { createSignal } from "solid-js";
 
 import { Button } from "@/components/ui/button";

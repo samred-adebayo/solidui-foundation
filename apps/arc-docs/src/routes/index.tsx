@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/solid-router";
-import { BellIcon, CheckIcon, GlobeIcon } from "lucide-solid";
+import BellIcon from "lucide-solid/icons/bell";
+import CheckIcon from "lucide-solid/icons/check";
+import GlobeIcon from "lucide-solid/icons/globe";
 import {
   createEffect,
   createSignal,

@@ -6,7 +6,8 @@
  * at any size and follows the theme. Placeholder copy for a made-up product;
  * replace the strings, the numbers and the data.
  */
-import { ArrowRight, TrendingUp } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
+import TrendingUp from "lucide-solid/icons/trending-up";
 import { For } from "solid-js";
 
 import { FluidGradient } from "@/components/effects/fluid-gradient";

@@ -29,7 +29,9 @@
  * For sort/filter/pagination state, use TanStack Table (or your own signals).
  * This component is markup + styling only — no built-in state machine.
  */
-import { ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon } from "lucide-solid";
+import ChevronDownIcon from "lucide-solid/icons/chevron-down";
+import ChevronUpIcon from "lucide-solid/icons/chevron-up";
+import ChevronsUpDownIcon from "lucide-solid/icons/chevrons-up-down";
 import { type ComponentProps, type JSX, For, Show, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

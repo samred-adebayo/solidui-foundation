@@ -1,6 +1,6 @@
 import { Checkbox as CheckboxPrimitive } from "@ark-ui/solid/checkbox";
 import { createFileRoute } from "@tanstack/solid-router";
-import { CheckIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
 import { For } from "solid-js";
 
 import {

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { BoldIcon, ItalicIcon, StarIcon, UnderlineIcon } from "lucide-solid";
+import BoldIcon from "lucide-solid/icons/bold";
+import ItalicIcon from "lucide-solid/icons/italic";
+import StarIcon from "lucide-solid/icons/star";
+import UnderlineIcon from "lucide-solid/icons/underline";
 import { createSignal } from "solid-js";
 
 import { Toggle, ToggleIndicator } from "@/components/ui/toggle";

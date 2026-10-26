@@ -18,7 +18,9 @@
  *   </Editable>
  */
 import { Editable as EditablePrimitive } from "@ark-ui/solid/editable";
-import { CheckIcon, PencilIcon, XIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import PencilIcon from "lucide-solid/icons/pencil";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { buttonVariants } from "@/components/ui/button/button";

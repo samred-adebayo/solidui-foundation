@@ -35,7 +35,9 @@ import {
   Combobox as ComboboxPrimitive,
   type ComboboxOpenChangeDetails,
 } from "@ark-ui/solid/combobox";
-import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import ChevronsUpDownIcon from "lucide-solid/icons/chevrons-up-down";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, mergeProps, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

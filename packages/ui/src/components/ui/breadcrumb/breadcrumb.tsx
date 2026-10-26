@@ -11,8 +11,9 @@
  *       │   └── BreadcrumbPage   (current page, non-clickable)
  *       └── BreadcrumbEllipsis   (collapsed-state indicator)
  */
-import { ark, type HTMLArkProps } from "@ark-ui/solid";
-import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-solid";
+import { ark, type HTMLArkProps } from "@ark-ui/solid/factory";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
+import MoreHorizontalIcon from "lucide-solid/icons/ellipsis";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

@@ -32,13 +32,11 @@
  * version is just less to write when you don't need the extras.
  */
 import { Pagination as PaginationPrimitive } from "@ark-ui/solid/pagination";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronsLeftIcon,
-  ChevronsRightIcon,
-  EllipsisIcon,
-} from "lucide-solid";
+import ChevronLeftIcon from "lucide-solid/icons/chevron-left";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
+import ChevronsLeftIcon from "lucide-solid/icons/chevrons-left";
+import ChevronsRightIcon from "lucide-solid/icons/chevrons-right";
+import EllipsisIcon from "lucide-solid/icons/ellipsis";
 import { type ComponentProps, For, Show, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

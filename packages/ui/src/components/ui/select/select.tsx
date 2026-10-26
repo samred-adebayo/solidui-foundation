@@ -31,7 +31,9 @@ import type {
   SelectTriggerProps,
   SelectValueTextProps,
 } from "@ark-ui/solid/select";
-import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import ChevronDownIcon from "lucide-solid/icons/chevron-down";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, type JSX, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

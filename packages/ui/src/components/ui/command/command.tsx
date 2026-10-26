@@ -53,7 +53,7 @@
  * which own no registration.
  */
 import { Dialog as DialogPrimitive } from "@ark-ui/solid/dialog";
-import { SearchIcon } from "lucide-solid";
+import SearchIcon from "lucide-solid/icons/search";
 import {
   type ComponentProps,
   type JSX,

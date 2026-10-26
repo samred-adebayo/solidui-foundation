@@ -15,7 +15,8 @@
  *   <Clipboard value={token()}><ClipboardTrigger /></Clipboard>
  */
 import { Clipboard as ClipboardPrimitive } from "@ark-ui/solid/clipboard";
-import { CheckIcon, CopyIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import CopyIcon from "lucide-solid/icons/copy";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { buttonVariants } from "@/components/ui/button/button";

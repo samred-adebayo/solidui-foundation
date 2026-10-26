@@ -1,5 +1,6 @@
 import { Button } from "@solidui/ui/button";
-import { Check, Copy } from "lucide-solid";
+import Check from "lucide-solid/icons/check";
+import Copy from "lucide-solid/icons/copy";
 import { Show, createSignal } from "solid-js";
 
 /**

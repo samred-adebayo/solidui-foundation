@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { FileIcon, FileTextIcon, ImageIcon, PaperclipIcon, XIcon } from "lucide-solid";
+import FileIcon from "lucide-solid/icons/file";
+import FileTextIcon from "lucide-solid/icons/file-text";
+import ImageIcon from "lucide-solid/icons/image";
+import PaperclipIcon from "lucide-solid/icons/paperclip";
+import XIcon from "lucide-solid/icons/x";
 import { For, Show } from "solid-js";
 
 import {

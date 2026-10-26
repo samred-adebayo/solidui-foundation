@@ -6,7 +6,7 @@
  * hrefs. Colours come from tokens (brand, foreground, muted-foreground, border),
  * so the section follows the theme.
  */
-import { ArrowRight } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
 import { For } from "solid-js";
 
 import { Marquee } from "@/components/effects/marquee";

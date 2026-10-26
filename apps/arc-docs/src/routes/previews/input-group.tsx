@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { SearchIcon, CopyIcon } from "lucide-solid";
+import CopyIcon from "lucide-solid/icons/copy";
+import SearchIcon from "lucide-solid/icons/search";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";

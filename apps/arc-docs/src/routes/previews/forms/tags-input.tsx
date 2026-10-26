@@ -1,6 +1,6 @@
 import { createForm } from "@tanstack/solid-form";
 import { createFileRoute } from "@tanstack/solid-router";
-import { MailIcon } from "lucide-solid";
+import MailIcon from "lucide-solid/icons/mail";
 import { type JSX, Show } from "solid-js";
 import { z } from "zod";
 

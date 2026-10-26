@@ -26,7 +26,7 @@ import {
   type TreeViewRootProviderProps,
   useTreeViewContext,
 } from "@ark-ui/solid/tree-view";
-import { ChevronRightIcon } from "lucide-solid";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
 import { type ComponentProps, For, type JSX, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

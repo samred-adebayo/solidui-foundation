@@ -6,14 +6,12 @@
  * is sharp, themeable and costs no asset. Placeholder copy and data for a
  * made-up product; replace them.
  */
-import {
-  ArrowRight,
-  ChartColumn,
-  CreditCard,
-  FileText,
-  LayoutDashboard,
-  Settings,
-} from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
+import ChartColumn from "lucide-solid/icons/chart-column";
+import CreditCard from "lucide-solid/icons/credit-card";
+import FileText from "lucide-solid/icons/file-text";
+import LayoutDashboard from "lucide-solid/icons/layout-dashboard";
+import Settings from "lucide-solid/icons/settings";
 import { For } from "solid-js";
 
 import { WindowFrame } from "@/components/effects/window-frame";

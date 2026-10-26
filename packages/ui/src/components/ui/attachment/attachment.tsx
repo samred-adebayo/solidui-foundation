@@ -32,7 +32,7 @@
  *     </AttachmentActions>
  *   </Attachment>
  */
-import { ark, type HTMLArkProps } from "@ark-ui/solid";
+import { ark, type HTMLArkProps } from "@ark-ui/solid/factory";
 import { cva, type VariantProps } from "class-variance-authority";
 import { type ComponentProps, splitProps } from "solid-js";
 

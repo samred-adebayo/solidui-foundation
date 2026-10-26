@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { XIcon } from "lucide-solid";
+import XIcon from "lucide-solid/icons/x";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";

@@ -13,7 +13,7 @@
  *   <SplitterResizeTrigger id="a:b" withHandle />  // visible grip
  */
 import { Splitter as SplitterPrimitive } from "@ark-ui/solid/splitter";
-import { GripVerticalIcon } from "lucide-solid";
+import GripVerticalIcon from "lucide-solid/icons/grip-vertical";
 import { type ComponentProps, Show, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

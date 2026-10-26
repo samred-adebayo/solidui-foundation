@@ -37,7 +37,9 @@
  * internationalized date representation), even for single selection mode.
  */
 import { DatePicker as DatePickerPrimitive } from "@ark-ui/solid/date-picker";
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-solid";
+import CalendarIcon from "lucide-solid/icons/calendar";
+import ChevronLeftIcon from "lucide-solid/icons/chevron-left";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
 import { type ComponentProps, type JSX, Index, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

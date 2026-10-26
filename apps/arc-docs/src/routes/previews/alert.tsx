@@ -1,10 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  AlertTriangleIcon,
-  CheckCircle2Icon,
-  InfoIcon,
-  TerminalIcon,
-} from "lucide-solid";
+import CheckCircle2Icon from "lucide-solid/icons/circle-check";
+import InfoIcon from "lucide-solid/icons/info";
+import TerminalIcon from "lucide-solid/icons/terminal";
+import AlertTriangleIcon from "lucide-solid/icons/triangle-alert";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

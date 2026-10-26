@@ -3,7 +3,9 @@
  * registry.json, the install command, and the component source for manual
  * copy-paste. The page's own examples render as children.
  */
-import { CheckIcon, ChevronRightIcon, CopyIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
+import CopyIcon from "lucide-solid/icons/copy";
 import { createResource, createSignal, For, type JSX, Show } from "solid-js";
 
 import { Button } from "@/components/ui/button/button";

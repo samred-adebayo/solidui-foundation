@@ -42,7 +42,8 @@
  * use `color.toString("hex")` etc. to read it, or the HiddenInput for forms.
  */
 import { ColorPicker as ColorPickerPrimitive } from "@ark-ui/solid/color-picker";
-import { CheckIcon, PipetteIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import PipetteIcon from "lucide-solid/icons/pipette";
 import { type ComponentProps, type JSX, For, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

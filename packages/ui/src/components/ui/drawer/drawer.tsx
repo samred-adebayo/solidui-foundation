@@ -25,7 +25,7 @@
  *   <Drawer swipeDirection="end">…</Drawer>
  */
 import { Drawer as DrawerPrimitive } from "@ark-ui/solid/drawer";
-import { XIcon } from "lucide-solid";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, Show, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 

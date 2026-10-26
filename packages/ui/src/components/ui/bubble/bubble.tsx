@@ -14,7 +14,7 @@
  * Mapped to the house palette: default/tinted → brand (the repo's accent, used
  * for the current user's bubble), secondary/muted → muted, like `badge`.
  */
-import { ark, type HTMLArkProps } from "@ark-ui/solid";
+import { ark, type HTMLArkProps } from "@ark-ui/solid/factory";
 import { cva, type VariantProps } from "class-variance-authority";
 import { type ComponentProps, splitProps } from "solid-js";
 

@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  AlignCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  BoldIcon,
-  ItalicIcon,
-  UnderlineIcon,
-} from "lucide-solid";
+import BoldIcon from "lucide-solid/icons/bold";
+import ItalicIcon from "lucide-solid/icons/italic";
+import AlignCenterIcon from "lucide-solid/icons/text-align-center";
+import AlignRightIcon from "lucide-solid/icons/text-align-end";
+import AlignLeftIcon from "lucide-solid/icons/text-align-start";
+import UnderlineIcon from "lucide-solid/icons/underline";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Example, PreviewPage } from "@/docs/preview";

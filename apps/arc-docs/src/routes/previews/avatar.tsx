@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { PlusIcon } from "lucide-solid";
+import PlusIcon from "lucide-solid/icons/plus";
 import { For } from "solid-js";
 
 import {

@@ -12,7 +12,8 @@
  *   </PasswordInput>
  */
 import { PasswordInput as PasswordInputPrimitive } from "@ark-ui/solid/password-input";
-import { EyeIcon, EyeOffIcon } from "lucide-solid";
+import EyeIcon from "lucide-solid/icons/eye";
+import EyeOffIcon from "lucide-solid/icons/eye-off";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

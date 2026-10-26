@@ -1,6 +1,7 @@
 import { createForm } from "@tanstack/solid-form";
 import { createFileRoute } from "@tanstack/solid-router";
-import { XIcon, PlusIcon } from "lucide-solid";
+import PlusIcon from "lucide-solid/icons/plus";
+import XIcon from "lucide-solid/icons/x";
 import { Index, Show } from "solid-js";
 import { z } from "zod";
 

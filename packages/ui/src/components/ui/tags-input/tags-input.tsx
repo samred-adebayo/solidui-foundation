@@ -43,7 +43,7 @@
  * on Root, the tags get submitted as repeated form values under that name.
  */
 import { TagsInput as TagsInputPrimitive } from "@ark-ui/solid/tags-input";
-import { XIcon } from "lucide-solid";
+import XIcon from "lucide-solid/icons/x";
 import { type ComponentProps, type JSX, Index, Show, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

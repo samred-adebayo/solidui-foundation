@@ -7,7 +7,8 @@ import type {
   CheckboxIndicatorProps,
   CheckboxLabelProps,
 } from "@ark-ui/solid/checkbox";
-import { CheckIcon, MinusIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import MinusIcon from "lucide-solid/icons/minus";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

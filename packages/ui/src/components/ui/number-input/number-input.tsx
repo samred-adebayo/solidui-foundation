@@ -18,7 +18,8 @@
  *   <NumberInput formatOptions={{ style: "currency", currency: "USD" }} />
  */
 import { NumberInput as NumberInputPrimitive } from "@ark-ui/solid/number-input";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-solid";
+import ChevronDownIcon from "lucide-solid/icons/chevron-down";
+import ChevronUpIcon from "lucide-solid/icons/chevron-up";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

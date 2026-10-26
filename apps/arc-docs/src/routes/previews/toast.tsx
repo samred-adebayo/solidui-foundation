@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { ExternalLinkIcon, SparklesIcon, UndoIcon } from "lucide-solid";
+import ExternalLinkIcon from "lucide-solid/icons/external-link";
+import SparklesIcon from "lucide-solid/icons/sparkles";
+import UndoIcon from "lucide-solid/icons/undo";
 import { createSignal } from "solid-js";
 
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { PlusIcon, RefreshCwIcon, TrashIcon } from "lucide-solid";
+import PlusIcon from "lucide-solid/icons/plus";
+import RefreshCwIcon from "lucide-solid/icons/refresh-cw";
+import TrashIcon from "lucide-solid/icons/trash";
 import { createSignal } from "solid-js";
 
 import { Button } from "@/components/ui/button";

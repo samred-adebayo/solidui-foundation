@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { HeartIcon } from "lucide-solid";
+import HeartIcon from "lucide-solid/icons/heart";
 import { createSignal } from "solid-js";
 
 import {

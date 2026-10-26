@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { TextAlignStartIcon, TextAlignCenterIcon, TextAlignEndIcon } from "lucide-solid";
+import TextAlignCenterIcon from "lucide-solid/icons/text-align-center";
+import TextAlignEndIcon from "lucide-solid/icons/text-align-end";
+import TextAlignStartIcon from "lucide-solid/icons/text-align-start";
 
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group";

@@ -12,7 +12,7 @@
  *   <RatingGroupControl icon={<HeartIcon />} />   // custom glyph
  */
 import { RatingGroup as RatingGroupPrimitive } from "@ark-ui/solid/rating-group";
-import { StarIcon } from "lucide-solid";
+import StarIcon from "lucide-solid/icons/star";
 import { type ComponentProps, Index, type JSX, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

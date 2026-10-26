@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { GlobeIcon, HashIcon, MailIcon, TagIcon } from "lucide-solid";
+import GlobeIcon from "lucide-solid/icons/globe";
+import HashIcon from "lucide-solid/icons/hash";
+import MailIcon from "lucide-solid/icons/mail";
+import TagIcon from "lucide-solid/icons/tag";
 import { createSignal, Index, Show, type JSX } from "solid-js";
 
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/solid-router";
-import { FolderIcon, SlashIcon } from "lucide-solid";
+import FolderIcon from "lucide-solid/icons/folder";
+import SlashIcon from "lucide-solid/icons/slash";
 
 import {
   Breadcrumb,

@@ -25,7 +25,7 @@
  *   </Steps>
  */
 import { Steps as StepsPrimitive } from "@ark-ui/solid/steps";
-import { CheckIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
 import { type ComponentProps, Show, splitProps } from "solid-js";
 
 import { buttonVariants } from "@/components/ui/button/button";

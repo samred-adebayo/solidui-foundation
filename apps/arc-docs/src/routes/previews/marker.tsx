@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import {
-  CheckIcon,
-  FileTextIcon,
-  GitPullRequestIcon,
-  InfoIcon,
-  SparklesIcon,
-} from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
+import FileTextIcon from "lucide-solid/icons/file-text";
+import GitPullRequestIcon from "lucide-solid/icons/git-pull-request";
+import InfoIcon from "lucide-solid/icons/info";
+import SparklesIcon from "lucide-solid/icons/sparkles";
 
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import { Spinner } from "@/components/ui/spinner";

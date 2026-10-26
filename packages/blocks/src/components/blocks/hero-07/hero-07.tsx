@@ -8,7 +8,8 @@
  * after another; that motion lives in hero-07.css and stops under reduced
  * motion. Placeholder copy and schedule for a made-up product.
  */
-import { ArrowRight, Plus } from "lucide-solid";
+import ArrowRight from "lucide-solid/icons/arrow-right";
+import Plus from "lucide-solid/icons/plus";
 import { For, Show } from "solid-js";
 
 import { FluidGradient } from "@/components/effects/fluid-gradient";

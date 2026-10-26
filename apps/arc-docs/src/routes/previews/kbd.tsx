@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { CommandIcon } from "lucide-solid";
+import CommandIcon from "lucide-solid/icons/command";
 
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { PreviewPage } from "@/docs/preview";

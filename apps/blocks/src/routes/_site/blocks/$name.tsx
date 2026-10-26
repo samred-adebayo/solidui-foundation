@@ -1,7 +1,10 @@
 import { Button } from "@solidui/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 import { Link, createFileRoute, notFound } from "@tanstack/solid-router";
-import { ExternalLink, Monitor, Smartphone, Tablet } from "lucide-solid";
+import ExternalLink from "lucide-solid/icons/external-link";
+import Monitor from "lucide-solid/icons/monitor";
+import Smartphone from "lucide-solid/icons/smartphone";
+import Tablet from "lucide-solid/icons/tablet";
 import { For, Suspense, createResource, createSignal } from "solid-js";
 
 import { CopyButton } from "~/components/copy-button";

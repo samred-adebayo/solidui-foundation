@@ -16,7 +16,7 @@
  *   <Listbox collection={collection} selectionMode="multiple">…</Listbox>
  */
 import { Listbox as ListboxPrimitive } from "@ark-ui/solid/listbox";
-import { CheckIcon } from "lucide-solid";
+import CheckIcon from "lucide-solid/icons/check";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

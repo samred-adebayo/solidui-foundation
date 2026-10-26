@@ -1,4 +1,4 @@
-import { LoaderCircleIcon } from "lucide-solid";
+import LoaderCircleIcon from "lucide-solid/icons/loader-circle";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

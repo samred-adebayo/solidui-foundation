@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { InfoIcon } from "lucide-solid";
+import InfoIcon from "lucide-solid/icons/info";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";

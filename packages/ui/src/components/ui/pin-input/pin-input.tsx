@@ -17,7 +17,7 @@
  * separate real inputs, and gapped boxes compose cleanly with a separator.
  */
 import { PinInput as PinInputPrimitive } from "@ark-ui/solid/pin-input";
-import { MinusIcon } from "lucide-solid";
+import MinusIcon from "lucide-solid/icons/minus";
 import { type ComponentProps, splitProps } from "solid-js";
 
 import { cn } from "@/lib/utils";

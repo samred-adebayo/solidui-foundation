@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { ChevronRightIcon } from "lucide-solid";
+import ChevronRightIcon from "lucide-solid/icons/chevron-right";
 import { createSignal } from "solid-js";
 
 import {

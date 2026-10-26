@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
-import { FileIcon, FolderIcon, FolderOpenIcon } from "lucide-solid";
+import FileIcon from "lucide-solid/icons/file";
+import FolderIcon from "lucide-solid/icons/folder";
+import FolderOpenIcon from "lucide-solid/icons/folder-open";
 
 import {
   createTreeCollection,

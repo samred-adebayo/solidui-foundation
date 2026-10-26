@@ -14,7 +14,7 @@
  *   <Button loading spinnerPlacement="end">Save</Button>
  *   <Button asChild={(p) => <a href="/foo" {...p()}>Go</a>} variant="ghost" />
  */
-import { ark, type HTMLArkProps } from "@ark-ui/solid";
+import { ark, type HTMLArkProps } from "@ark-ui/solid/factory";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
   createContext,

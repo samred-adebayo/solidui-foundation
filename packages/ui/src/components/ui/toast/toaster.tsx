@@ -9,14 +9,12 @@
  *   <Toaster richColors />   // bolder bg + colored border per type
  */
 import { Toast, Toaster as ArkToaster } from "@ark-ui/solid/toast";
-import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  TriangleAlertIcon,
-  XIcon,
-} from "lucide-solid";
+import CircleAlertIcon from "lucide-solid/icons/circle-alert";
+import CircleCheckIcon from "lucide-solid/icons/circle-check";
+import InfoIcon from "lucide-solid/icons/info";
+import Loader2Icon from "lucide-solid/icons/loader-circle";
+import TriangleAlertIcon from "lucide-solid/icons/triangle-alert";
+import XIcon from "lucide-solid/icons/x";
 import { type Component, Show, Switch, Match } from "solid-js";
 import { Portal } from "solid-js/web";
 
