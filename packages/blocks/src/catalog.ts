@@ -3,7 +3,13 @@
  * scripts/build-registry.ts publishes them, so a new block is one entry here
  * plus its folder under src/components/blocks/.
  */
-export type BlockCategory = "hero" | "features" | "stats" | "social-proof" | "conversion";
+export type BlockCategory =
+  | "hero"
+  | "features"
+  | "stats"
+  | "social-proof"
+  | "conversion"
+  | "page-chrome";
 
 export const CATEGORIES: Record<BlockCategory, { title: string; description: string }> = {
   hero: {
@@ -27,6 +33,11 @@ export const CATEGORIES: Record<BlockCategory, { title: string; description: str
   conversion: {
     title: "Pricing & CTAs",
     description: "Plans, comparisons and the closing ask.",
+  },
+  "page-chrome": {
+    title: "Navigation, Footers & FAQ",
+    description:
+      "The parts every page shares: the bar on top, the directory at the bottom, the answers in between.",
   },
 };
 
@@ -156,5 +167,26 @@ export const BLOCKS: BlockMeta[] = [
     description:
       "A closing call to action in a brand-coloured panel with a faded grid and inverted buttons.",
     category: "conversion",
+  },
+  {
+    name: "navbar-01",
+    title: "Navbar with Dropdown and Mobile Sheet",
+    description:
+      "A sticky translucent bar with a Product dropdown and two calls to action, collapsing into a slide-in sheet on small screens.",
+    category: "page-chrome",
+  },
+  {
+    name: "footer-01",
+    title: "Footer Link Directory",
+    description:
+      "Brand and newsletter signup beside four link columns, over a bottom bar with a live status line and socials.",
+    category: "page-chrome",
+  },
+  {
+    name: "faq-01",
+    title: "FAQ with Accordion",
+    description:
+      "A short intro and contact button beside the questions in an accordion, first answer open.",
+    category: "page-chrome",
   },
 ];
