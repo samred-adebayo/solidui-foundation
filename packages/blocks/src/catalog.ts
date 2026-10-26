@@ -63,4 +63,11 @@ export const BLOCKS: BlockMeta[] = [
       "A measured canvas with rulers and margin guides, and stat tiles that each sit on a scale with a marker at its value.",
     category: "hero",
   },
+  {
+    name: "hero-07",
+    title: "Hero with Fluid Gradient and Week Planner",
+    description:
+      "Copy beside a live week planner (timed events, a now line, team availability) in an app window, over a drifting fluid gradient.",
+    category: "hero",
+  },
 ];
