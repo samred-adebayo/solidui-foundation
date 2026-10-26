@@ -307,6 +307,41 @@ export const BLOCKS: BlockMeta[] = [
       'A big "Say goodbye to…" line whose last phrase keeps changing, with a call to action.',
     category: "conversion",
   },
+  {
+    name: "navbar-05",
+    title: "Mono Link Navbar",
+    description:
+      "A light bar with bracketed, spaced mono links, a round mark and a rounded call to action, with a mobile sheet.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-11",
+    title: "Dithered Landscape Hero with Agent Feed",
+    description:
+      "A dusk sky over a drifting dithered landscape, a letter-by-letter headline, a waitlist form and a live agent activity feed with an approval.",
+    category: "hero",
+  },
+  {
+    name: "steps-02",
+    title: "Four Steps Around an Emblem",
+    description:
+      "Four step cards around a centre emblem of slowly turning dashed rings, joined by dashed lines.",
+    category: "features",
+  },
+  {
+    name: "carousel-01",
+    title: "Tinted Use-Case Carousel",
+    description:
+      "Softly tinted cards that scroll and snap sideways, with previous and next buttons, each showing a request and its result.",
+    category: "features",
+  },
+  {
+    name: "cta-03",
+    title: "Dithered Landscape Waitlist CTA",
+    description:
+      "A closing dusk panel over a dithered landscape with a short headline and an email form.",
+    category: "conversion",
+  },
 ];
 
 export type PageMeta = {
@@ -385,6 +420,21 @@ export const PAGES: PageMeta[] = [
       "pricing-01",
       "faq-01",
       "cta-01",
+      "footer-01",
+    ],
+  },
+  {
+    name: "errand-01",
+    title: "Personal Agent Landing Page",
+    description:
+      "A page for a personal AI agent: dithered landscape art, mono details, letter-by-letter headlines, a live activity feed, steps around an emblem and a tinted carousel.",
+    blocks: [
+      "navbar-05",
+      "hero-11",
+      "steps-02",
+      "carousel-01",
+      "faq-01",
+      "cta-03",
       "footer-01",
     ],
   },

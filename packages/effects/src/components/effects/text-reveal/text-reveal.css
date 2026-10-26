@@ -6,6 +6,12 @@
     transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Letter mode: a word's letters never break apart. */
+.text-reveal-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 /* Hidden only once the script has armed it (text was below the fold). */
 .text-reveal[data-armed]:not([data-revealed]) .text-reveal-word {
   opacity: 0;

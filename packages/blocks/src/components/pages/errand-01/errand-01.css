@@ -1,0 +1,12 @@
+/* Errand's palette: a dusky violet brand that matches the sky in the
+   landscape panels, lighter in dark mode with dark text on it. */
+.page-errand {
+  --brand: oklch(0.5 0.15 285);
+  --brand-foreground: oklch(0.98 0.01 285);
+}
+
+.dark .page-errand,
+.page-errand .dark {
+  --brand: oklch(0.74 0.12 285);
+  --brand-foreground: oklch(0.2 0.05 285);
+}

@@ -37,7 +37,7 @@ export const EFFECTS: EffectMeta[] = [
     name: "dither-background",
     title: "Dither Background",
     description:
-      "A moving field rendered through a 4×4 ordered dither, in the current text colour.",
+      "A moving field (soft waves, or a landscape of drifting ridges) rendered through a 4×4 ordered dither, in the current text colour.",
   },
   {
     name: "window-frame",
@@ -59,7 +59,7 @@ export const EFFECTS: EffectMeta[] = [
     name: "text-reveal",
     title: "Text Reveal",
     description:
-      "Words fade and sharpen into place, one after another, when scrolled into view.",
+      "Words or letters fade and sharpen into place, one after another, when scrolled into view.",
   },
   {
     name: "terminal-session",

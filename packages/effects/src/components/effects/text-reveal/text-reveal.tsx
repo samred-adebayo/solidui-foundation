@@ -7,6 +7,9 @@
  * already on screen at load shows immediately (no flicker on a hero), and with
  * reduced motion everything is simply visible. Styles in text-reveal.css.
  *
+ * `by="letter"` reveals letter by letter instead (words still wrap whole);
+ * screen readers then get the plain text once rather than single letters.
+ *
  * `text` is a string, or segments when part of it needs its own style:
  *   <TextReveal text={[{ text: "Design the API." }, { text: "Ship the contract.", class: "font-serif italic" }]} />
  */
@@ -20,12 +23,19 @@ export type TextSegment = { text: string; class?: string };
 
 export type TextRevealProps = Omit<JSX.HTMLAttributes<HTMLSpanElement>, "children"> & {
   text: string | TextSegment[];
-  /** Milliseconds between one word and the next. */
+  /** Milliseconds between one word (or letter) and the next. */
   stagger?: number;
+  /** Reveal word by word (default) or letter by letter. */
+  by?: "word" | "letter";
 };
 
+/** A word's letters as the reader sees them, so emoji and accents stay whole. */
+const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const graphemes = (word: string) =>
+  Array.from(segmenter.segment(word), (part) => part.segment);
+
 export function TextReveal(props: TextRevealProps) {
-  const [local, rest] = splitProps(props, ["class", "text", "stagger"]);
+  const [local, rest] = splitProps(props, ["class", "text", "stagger", "by"]);
   let el!: HTMLSpanElement;
 
   const words = () => {
@@ -37,6 +47,19 @@ export function TextReveal(props: TextRevealProps) {
         .map((word) => ({ word, class: segment.class })),
     );
   };
+
+  /** Letter mode: each word's letters, with their running index for the stagger. */
+  const lettered = () => {
+    let n = 0;
+    return words().map((item) => ({
+      ...item,
+      letters: graphemes(item.word).map((letter) => ({ letter, index: n++ })),
+    }));
+  };
+  const plain = () =>
+    typeof local.text === "string"
+      ? local.text
+      : local.text.map((segment) => segment.text).join(" ");
 
   onMount(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -71,18 +94,46 @@ export function TextReveal(props: TextRevealProps) {
       class={cn("text-reveal", local.class)}
       {...rest}
     >
-      <For each={words()}>
-        {(item, i) => (
-          <>
-            <span
-              class={cn("text-reveal-word", item.class)}
-              style={{ "transition-delay": `${i() * (local.stagger ?? 45)}ms` }}
-            >
-              {item.word}
-            </span>{" "}
-          </>
-        )}
-      </For>
+      {local.by === "letter" ? (
+        <>
+          <span class="sr-only">{plain()}</span>
+          <span aria-hidden="true">
+            <For each={lettered()}>
+              {(item) => (
+                <>
+                  <span class={cn("text-reveal-group", item.class)}>
+                    <For each={item.letters}>
+                      {(l) => (
+                        <span
+                          class="text-reveal-word"
+                          style={{
+                            "transition-delay": `${l.index * (local.stagger ?? 25)}ms`,
+                          }}
+                        >
+                          {l.letter}
+                        </span>
+                      )}
+                    </For>
+                  </span>{" "}
+                </>
+              )}
+            </For>
+          </span>
+        </>
+      ) : (
+        <For each={words()}>
+          {(item, i) => (
+            <>
+              <span
+                class={cn("text-reveal-word", item.class)}
+                style={{ "transition-delay": `${i() * (local.stagger ?? 45)}ms` }}
+              >
+                {item.word}
+              </span>{" "}
+            </>
+          )}
+        </For>
+      )}
     </span>
   );
 }
