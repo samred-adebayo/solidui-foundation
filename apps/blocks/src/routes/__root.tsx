@@ -1,6 +1,7 @@
 import {
   type ErrorComponentProps,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   createRootRoute,
@@ -43,7 +44,33 @@ export const Route = createRootRoute({
     </RootDocument>
   ),
   errorComponent: RouteError,
+  notFoundComponent: NotFound,
 });
+
+/**
+ * Rendered for any URL no route matches, and when a loader throws notFound()
+ * (an unknown block or docs page). Also answers the requests browsers make on
+ * their own, like /favicon.ico and Chrome DevTools' /.well-known probe.
+ */
+function NotFound() {
+  return (
+    <main class="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
+      <p class="font-mono text-sm text-muted-foreground">404</p>
+      <h1 class="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+        Page not found
+      </h1>
+      <p class="mt-2 text-sm text-muted-foreground">
+        There is nothing at this address. It may have moved, or the link may be wrong.
+      </p>
+      <Link
+        to="/"
+        class="mt-6 text-sm font-medium text-foreground underline underline-offset-4"
+      >
+        Go to the home page
+      </Link>
+    </main>
+  );
+}
 
 /**
  * Rendered when any route throws. The `data-route-error` marker is what the
