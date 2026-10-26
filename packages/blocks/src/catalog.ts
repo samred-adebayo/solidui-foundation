@@ -3,7 +3,7 @@
  * scripts/build-registry.ts publishes them, so a new block is one entry here
  * plus its folder under src/components/blocks/.
  */
-export type BlockCategory = "hero" | "features" | "stats" | "social-proof";
+export type BlockCategory = "hero" | "features" | "stats" | "social-proof" | "conversion";
 
 export const CATEGORIES: Record<BlockCategory, { title: string; description: string }> = {
   hero: {
@@ -23,6 +23,10 @@ export const CATEGORIES: Record<BlockCategory, { title: string; description: str
   "social-proof": {
     title: "Social Proof",
     description: "Logos, testimonials and quotes from the people who already use it.",
+  },
+  conversion: {
+    title: "Pricing & CTAs",
+    description: "Plans, comparisons and the closing ask.",
   },
 };
 
@@ -131,5 +135,26 @@ export const BLOCKS: BlockMeta[] = [
     description:
       "One pull quote with its key phrase highlighted, the person behind it, and the result as a single number.",
     category: "social-proof",
+  },
+  {
+    name: "pricing-01",
+    title: "Pricing Tiers with Billing Toggle",
+    description:
+      "Three tiers whose prices switch in place between monthly and yearly, with the recommended tier set apart.",
+    category: "conversion",
+  },
+  {
+    name: "pricing-02",
+    title: "Plan Comparison Table",
+    description:
+      "Plans across the top and grouped features down the side, with checks, dashes or values in each cell.",
+    category: "conversion",
+  },
+  {
+    name: "cta-01",
+    title: "Brand CTA Banner",
+    description:
+      "A closing call to action in a brand-coloured panel with a faded grid and inverted buttons.",
+    category: "conversion",
   },
 ];
