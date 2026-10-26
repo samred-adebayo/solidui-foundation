@@ -91,4 +91,10 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "Text with a soft highlight sweeping across it, for working and loading states.",
   },
+  {
+    name: "grain-gradient",
+    title: "Grain Gradient",
+    description:
+      "Soft, overlapping colour pools with film grain, a warm photographic surface without a photo.",
+  },
 ];

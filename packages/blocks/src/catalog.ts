@@ -398,6 +398,41 @@ export const BLOCKS: BlockMeta[] = [
       "Very large numbers over short labels, split by hairlines, counting up once when scrolled into view.",
     category: "stats",
   },
+  {
+    name: "navbar-08",
+    title: "Editorial Navbar",
+    description:
+      "A serif wordmark, plain links and one brand-coloured pill, with a mobile sheet of serif links.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-14",
+    title: "Editorial Hero with Advisor Chat",
+    description:
+      "A large serif headline over a warm grain-gradient panel with frosted fact chips and an advisor chat that types its reply.",
+    category: "hero",
+  },
+  {
+    name: "services-02",
+    title: "Numbered Service Rows",
+    description:
+      "Services as rows split by rules: number, serif title, description and a round arrow, tinting on hover.",
+    category: "features",
+  },
+  {
+    name: "quote-01",
+    title: "Quote over Grain Gradient",
+    description:
+      "One large serif client quote over a warm grain gradient, with frosted chips for the person and the outcomes.",
+    category: "social-proof",
+  },
+  {
+    name: "cta-05",
+    title: "Contact CTA with Intro Slots",
+    description:
+      "A serif closing headline with contact details, beside a grain panel with selectable intro slots and a request that confirms.",
+    category: "conversion",
+  },
 ];
 
 export type PageMeta = {
@@ -526,5 +561,12 @@ export const PAGES: PageMeta[] = [
       "cta-01",
       "footer-01",
     ],
+  },
+  {
+    name: "northfield-01",
+    title: "Editorial Advisory Landing Page",
+    description:
+      "An editorial page for an advisory firm: serif headlines, warm grain-gradient panels in place of photos, frosted chips, an advisor chat and a lime accent.",
+    blocks: ["navbar-08", "hero-14", "services-02", "quote-01", "cta-05", "footer-01"],
   },
 ];
