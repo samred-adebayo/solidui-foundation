@@ -3,13 +3,22 @@
  * scripts/build-registry.ts publishes them, so a new block is one entry here
  * plus its folder under src/components/blocks/.
  */
-export type BlockCategory = "hero";
+export type BlockCategory = "hero" | "features" | "stats";
 
 export const CATEGORIES: Record<BlockCategory, { title: string; description: string }> = {
   hero: {
     title: "Hero Sections",
     description:
       "The first screen of a landing page: headline, supporting copy, calls to action.",
+  },
+  features: {
+    title: "Feature Sections",
+    description:
+      "What the product does, shown with live components rather than described.",
+  },
+  stats: {
+    title: "Stats",
+    description: "Headline numbers, with the trend behind them.",
   },
 };
 
@@ -69,5 +78,33 @@ export const BLOCKS: BlockMeta[] = [
     description:
       "Copy beside a live week planner (timed events, a now line, team availability) in an app window, over a drifting fluid gradient.",
     category: "hero",
+  },
+  {
+    name: "features-01",
+    title: "Bento Grid with Live Tiles",
+    description:
+      "Five tiles that show rather than tell: a live area chart, working controls, a typed snippet, stacked alerts and a 30-day uptime strip.",
+    category: "features",
+  },
+  {
+    name: "features-02",
+    title: "Icon Grid",
+    description:
+      "Six features with icons in a hairline-divided grid, three across on large screens.",
+    category: "features",
+  },
+  {
+    name: "features-03",
+    title: "Alternating Rows with Live Visuals",
+    description:
+      "Three rows alternating text and a live visual: a shared inbox, a response-time chart and an automation rule list.",
+    category: "features",
+  },
+  {
+    name: "stats-01",
+    title: "Stats with Sparklines",
+    description:
+      "Four headline numbers with their change and a twelve-period sparkline each.",
+    category: "stats",
   },
 ];
