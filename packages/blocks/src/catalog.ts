@@ -272,6 +272,41 @@ export const BLOCKS: BlockMeta[] = [
       "A deep brand-tinted panel with a serif headline and a copyable one-line install command.",
     category: "conversion",
   },
+  {
+    name: "navbar-04",
+    title: "Floating Pill Navbar",
+    description:
+      "A rounded, frosted bar floating just below the top edge, with centred links, sign-in and a call to action.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-10",
+    title: "Soft Hero with Gradient-Ring App",
+    description:
+      "Pastel glows at the edges, a gradient headline, a rating line, and a live task app framed in a turning gradient ring.",
+    category: "hero",
+  },
+  {
+    name: "logos-03",
+    title: "Logo Marquee",
+    description:
+      "One line of customer wordmarks drifting sideways under a centred label.",
+    category: "social-proof",
+  },
+  {
+    name: "features-06",
+    title: "Split Rows with Timeline and Workload",
+    description:
+      "Two alternating rows of copy and checklist beside a product view: a project timeline and a team workload grid.",
+    category: "features",
+  },
+  {
+    name: "statement-01",
+    title: "Rotating Statement",
+    description:
+      'A big "Say goodbye to…" line whose last phrase keeps changing, with a call to action.',
+    category: "conversion",
+  },
 ];
 
 export type PageMeta = {
@@ -332,6 +367,24 @@ export const PAGES: PageMeta[] = [
       "steps-01",
       "faq-01",
       "cta-02",
+      "footer-01",
+    ],
+  },
+  {
+    name: "tempo-01",
+    title: "Soft SaaS Landing Page",
+    description:
+      "A warm, pastel page for a project tracker: a floating pill navbar, edge glows, a live app in a gradient ring, a timeline and a rotating statement.",
+    blocks: [
+      "navbar-04",
+      "hero-10",
+      "logos-03",
+      "features-06",
+      "statement-01",
+      "testimonials-01",
+      "pricing-01",
+      "faq-01",
+      "cta-01",
       "footer-01",
     ],
   },

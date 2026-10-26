@@ -73,4 +73,16 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "Outlined-circle diagrams (sequence, orbit, focus) with slow motion, for how-it-works steps.",
   },
+  {
+    name: "gradient-ring",
+    title: "Gradient Ring",
+    description:
+      "A frame with a slowly turning multi-colour border and a soft matching glow behind it.",
+  },
+  {
+    name: "word-rotator",
+    title: "Word Rotator",
+    description:
+      "A phrase that rolls over to the next in its list every few seconds, without the line jumping.",
+  },
 ];

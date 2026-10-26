@@ -1,0 +1,33 @@
+.word-rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  /* Room for descenders and italic overhang inside the clip. */
+  padding-block: 0.08em;
+  padding-inline: 0.06em;
+}
+
+.word-rotator-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.word-rotator-word[data-state="active"] {
+  opacity: 1;
+  transform: none;
+}
+
+.word-rotator-word[data-state="leaving"] {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-rotator-word {
+    transition: none;
+  }
+}

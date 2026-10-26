@@ -1,0 +1,19 @@
+/* Tempo's palette: a soft violet brand on a warm off-white surface. Both
+   change with the theme, so the dark page stays warm too. The pastel glows
+   and tags in the blocks are their own colours and read on either. */
+.page-tempo {
+  --brand: oklch(0.55 0.19 295);
+  --brand-foreground: oklch(0.98 0.01 295);
+  --background: oklch(0.985 0.006 75);
+  --muted: oklch(0.955 0.01 75);
+  --border: oklch(0.91 0.012 75);
+}
+
+.dark .page-tempo,
+.page-tempo .dark {
+  --brand: oklch(0.74 0.14 295);
+  --brand-foreground: oklch(0.2 0.06 295);
+  --background: oklch(0.17 0.008 60);
+  --muted: oklch(0.23 0.01 60);
+  --border: oklch(0.29 0.012 60);
+}

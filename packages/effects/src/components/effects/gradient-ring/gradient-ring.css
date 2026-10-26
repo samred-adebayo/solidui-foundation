@@ -1,0 +1,44 @@
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.gradient-ring-border,
+.gradient-ring-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--ring-angle), var(--ring-colors));
+  animation: gradient-ring-turn var(--ring-duration) linear infinite;
+}
+
+/* Only the border shows: the content box is masked out. */
+.gradient-ring-border {
+  z-index: 1;
+  padding: var(--ring-width);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.gradient-ring-glow {
+  z-index: -1;
+  inset: -4%;
+  filter: blur(48px);
+  opacity: 0.45;
+}
+
+@keyframes gradient-ring-turn {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-ring-border,
+  .gradient-ring-glow {
+    animation: none;
+  }
+}
