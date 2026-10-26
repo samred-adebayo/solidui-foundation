@@ -1,0 +1,12 @@
+/* Keystone's palette: a deep teal brand, lighter in dark mode with dark text
+   on it. Every block on the page uses the brand tokens, so these two lines
+   recolour the whole page, reused blocks included. */
+.page-keystone {
+  --brand: oklch(0.52 0.12 168);
+  --brand-foreground: oklch(0.98 0.012 168);
+}
+
+.dark .page-keystone {
+  --brand: oklch(0.76 0.13 168);
+  --brand-foreground: oklch(0.2 0.04 168);
+}

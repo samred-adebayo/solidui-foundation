@@ -49,4 +49,16 @@ export const EFFECTS: EffectMeta[] = [
     title: "Ruler",
     description: "A measuring scale of minor and major ticks along one edge.",
   },
+  {
+    name: "guide-rails",
+    title: "Guide Rails",
+    description:
+      "Blueprint framing: dashed rails at the content edges and a divider with nodes where it crosses them.",
+  },
+  {
+    name: "text-reveal",
+    title: "Text Reveal",
+    description:
+      "Words fade and sharpen into place, one after another, when scrolled into view.",
+  },
 ];

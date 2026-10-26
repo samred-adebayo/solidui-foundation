@@ -32,7 +32,7 @@ const FAQS = [
   {
     question: "Can we self-host?",
     answer:
-      "Business customers can run Relay in their own cloud account. We ship it as a container and a Terraform module, and we support the upgrade path.",
+      "Business customers can run it in their own cloud account. We ship it as a container and a Terraform module, and we support the upgrade path.",
   },
   {
     question: "Where is our data stored?",

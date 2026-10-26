@@ -55,6 +55,8 @@
   /* Fonts */
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* Display serif for editorial accents (headline phrases, pull quotes). */
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 :root {

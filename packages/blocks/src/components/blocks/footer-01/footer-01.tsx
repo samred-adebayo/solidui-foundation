@@ -4,10 +4,12 @@
  * status line and social links.
  *
  * Edit COLUMNS for the directory and SOCIALS for the profiles (text links;
- * swap in your own brand icons). The form only prevents its default submit;
- * wire it to your newsletter provider. Placeholder links for a made-up product.
+ * swap in your own brand icons). The brand is props, so a page can reuse the
+ * footer under its own name: `name`, `logo` and `tagline`, defaulting to the
+ * made-up product Relay. The form only prevents its default submit; wire it to
+ * your newsletter provider.
  */
-import { For } from "solid-js";
+import { For, type JSX } from "solid-js";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +28,31 @@ const SOCIALS = ["GitHub", "X", "LinkedIn", "YouTube"];
 
 const slug = (text: string) => `#${text.toLowerCase().replace(/\s+/g, "-")}`;
 
-export function Footer01() {
+function RelayMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      class="size-6 text-brand"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2 22 7v10l-10 5L2 17V7Z" opacity="0.25" />
+      <path d="M12 2 22 7l-10 5L2 7Z" />
+    </svg>
+  );
+}
+
+export type Footer01Props = {
+  /** Product or company name, shown by the logo and in the copyright line. */
+  name?: string;
+  /** The mark beside the name. */
+  logo?: JSX.Element;
+  /** One line under the brand. */
+  tagline?: string;
+};
+
+export function Footer01(props: Footer01Props) {
+  const name = () => props.name ?? "Relay";
   return (
     <footer class="border-t border-border bg-background">
       <div class="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1.2fr_2fr]">
@@ -35,19 +61,12 @@ export function Footer01() {
             href="#top"
             class="flex items-center gap-2 font-semibold tracking-tight text-foreground"
           >
-            <svg
-              viewBox="0 0 24 24"
-              class="size-6 text-brand"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2 22 7v10l-10 5L2 17V7Z" opacity="0.25" />
-              <path d="M12 2 22 7l-10 5L2 7Z" />
-            </svg>
-            Relay
+            {props.logo ?? <RelayMark />}
+            {name()}
           </a>
           <p class="mt-4 max-w-xs text-sm text-muted-foreground">
-            The backend for product teams who would rather be shipping.
+            {props.tagline ??
+              "The backend for product teams who would rather be shipping."}
           </p>
           <form
             class="mt-6 flex max-w-sm gap-2"
@@ -96,7 +115,7 @@ export function Footer01() {
 
       <div class="border-t border-border">
         <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
-          <p>© 2026 Relay, Inc.</p>
+          <p>© 2026 {name()}, Inc.</p>
           <a href="#status" class="flex items-center gap-2 hover:text-foreground sm:ml-6">
             <span class="relative flex size-2">
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />

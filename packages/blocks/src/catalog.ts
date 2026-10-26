@@ -189,6 +189,41 @@ export const BLOCKS: BlockMeta[] = [
       "A short intro and contact button beside the questions in an accordion, first answer open.",
     category: "page-chrome",
   },
+  {
+    name: "navbar-02",
+    title: "Railed Navbar",
+    description:
+      "A quiet bar between dashed guide rails: logo, four links, sign-in and one accent call to action, with a mobile sheet.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-08",
+    title: "Blueprint Hero with API Workbench",
+    description:
+      "Guide rails, a headline that turns serif for its second line, and a live API workbench: endpoints, request, response and a latency sparkline.",
+    category: "hero",
+  },
+  {
+    name: "logos-02",
+    title: "Railed Logo Row",
+    description:
+      "A label beside six wordmarks, each in its own type treatment, between guide rails.",
+    category: "social-proof",
+  },
+  {
+    name: "features-04",
+    title: "Railed Feature Grid with Live Illustrations",
+    description:
+      "A word-by-word heading reveal, then six features in a dashed 3×2 grid, each with a small live illustration.",
+    category: "features",
+  },
+  {
+    name: "testimonials-03",
+    title: "Quote with Results",
+    description:
+      "One quote with its key phrase in serif beside three stacked results, divided by dashed lines.",
+    category: "social-proof",
+  },
 ];
 
 export type PageMeta = {
@@ -211,6 +246,23 @@ export const PAGES: PageMeta[] = [
       "hero-01",
       "features-02",
       "testimonials-01",
+      "pricing-01",
+      "faq-01",
+      "cta-01",
+      "footer-01",
+    ],
+  },
+  {
+    name: "keystone-01",
+    title: "Blueprint Landing Page",
+    description:
+      "A light, blueprint-style page for an API workbench: dashed guide rails down the page, serif headline accents and a live product UI.",
+    blocks: [
+      "navbar-02",
+      "hero-08",
+      "logos-02",
+      "features-04",
+      "testimonials-03",
       "pricing-01",
       "faq-01",
       "cta-01",
