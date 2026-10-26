@@ -85,4 +85,10 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "A phrase that rolls over to the next in its list every few seconds, without the line jumping.",
   },
+  {
+    name: "shimmer-text",
+    title: "Shimmer Text",
+    description:
+      "Text with a soft highlight sweeping across it, for working and loading states.",
+  },
 ];

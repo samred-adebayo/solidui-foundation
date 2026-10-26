@@ -342,6 +342,34 @@ export const BLOCKS: BlockMeta[] = [
       "A closing dusk panel over a dithered landscape with a short headline and an email form.",
     category: "conversion",
   },
+  {
+    name: "navbar-06",
+    title: "Minimal White Navbar",
+    description:
+      "A plain white bar with quiet links, a text log-in and a dark rounded CTA; a hairline appears once the page scrolls.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-12",
+    title: "AI Builder Hero with Live Build",
+    description:
+      "A two-tone headline and prompt box above a store that builds itself between coral and mint panels, with shimmering status pills.",
+    category: "hero",
+  },
+  {
+    name: "features-07",
+    title: "Pastel Bento",
+    description:
+      "Five softly tinted tiles of mixed widths, each with a small working piece of product: photos, tone switcher, currencies, stock and search.",
+    category: "features",
+  },
+  {
+    name: "cta-04",
+    title: "Split-Panel CTA",
+    description:
+      "A two-tone closing headline between a coral panel of incoming orders and a mint panel of the week's sales.",
+    category: "conversion",
+  },
 ];
 
 export type PageMeta = {
@@ -435,6 +463,22 @@ export const PAGES: PageMeta[] = [
       "carousel-01",
       "faq-01",
       "cta-03",
+      "footer-01",
+    ],
+  },
+  {
+    name: "storefront-01",
+    title: "AI Commerce Builder Landing Page",
+    description:
+      "A minimal white page for an AI store builder: two-tone headlines, a store building itself between coral and mint panels, and a pastel bento.",
+    blocks: [
+      "navbar-06",
+      "hero-12",
+      "features-07",
+      "testimonials-02",
+      "pricing-01",
+      "faq-01",
+      "cta-04",
       "footer-01",
     ],
   },

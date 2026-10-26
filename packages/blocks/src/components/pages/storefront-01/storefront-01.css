@@ -1,0 +1,13 @@
+/* Storefront AI's palette: a coral brand on plain white, softer in dark
+   mode with dark text on it. The coral and mint panels in the blocks are
+   their own tints and sit beside this. */
+.page-storefront {
+  --brand: oklch(0.62 0.17 32);
+  --brand-foreground: oklch(0.99 0.01 32);
+}
+
+.dark .page-storefront,
+.page-storefront .dark {
+  --brand: oklch(0.74 0.13 35);
+  --brand-foreground: oklch(0.2 0.05 32);
+}
