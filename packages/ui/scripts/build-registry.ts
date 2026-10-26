@@ -205,6 +205,7 @@ function buildTheme(item: Item): Item {
     ),
   ) as Record<string, string>;
   const light = tree[":root"] as Record<string, string>;
+  const dark = tree[".dark"] as Record<string, string>;
   const base = tree["@layer base"] as CssTree;
 
   return {
@@ -221,7 +222,7 @@ function buildTheme(item: Item): Item {
       "lucide-solid",
       "@ark-ui/solid",
     ],
-    cssVars: { theme, light },
+    cssVars: { theme, light, dark },
     css: {
       '@import "tw-animate-css"': "",
       ...cssToTree(variants),

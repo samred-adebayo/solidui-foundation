@@ -1,5 +1,6 @@
 import { Link, Outlet, createFileRoute } from "@tanstack/solid-router";
 
+import { ThemeToggle } from "~/components/theme-toggle";
 import { SITE_NAME } from "~/lib/site";
 
 export const Route = createFileRoute("/_site")({
@@ -23,6 +24,9 @@ function SiteLayout() {
               Blocks
             </Link>
           </nav>
+          <div class="ml-auto">
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       <Outlet />

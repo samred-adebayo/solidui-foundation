@@ -6,6 +6,8 @@ import type { JSX } from "solid-js";
 
 import { Button } from "@/components/ui/button/button";
 
+import { ThemeToggle } from "./theme-toggle";
+
 export const SITE_NAME = "Solid Arc";
 export const GITHUB_URL = "https://github.com/samuelreddotcom/solid-arc";
 
@@ -64,7 +66,8 @@ export function SiteHeader() {
           <NavLink to="/docs">Docs</NavLink>
           <NavLink to="/previews">Components</NavLink>
         </nav>
-        <div class="ml-auto">
+        <div class="ml-auto flex items-center gap-1">
+          <ThemeToggle />
           <Button
             variant="ghost"
             size="icon-sm"

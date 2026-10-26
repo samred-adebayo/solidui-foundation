@@ -2,9 +2,10 @@
   "name": "@solidui/tokens",
   "version": "0.0.0",
   "private": true,
-  "description": "Design tokens: Tailwind v4 @theme mapping, base values, and base layer.",
+  "description": "Design tokens (light and dark), the Tailwind v4 @theme mapping, and the theme switcher.",
   "type": "module",
   "exports": {
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./theme": "./src/theme.ts"
   }
 }

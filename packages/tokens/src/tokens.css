@@ -10,6 +10,10 @@
    opacity modifiers: `bg-success/15`, `bg-muted`, etc.
    ═══════════════════════════════════════════════════════════════ */
 
+/* Dark mode is a class on <html>, set before first paint by THEME_SCRIPT
+   (src/theme.ts). `dark:` utilities and the chart CSS both key off it. */
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
   --color-*: initial;
 
@@ -84,11 +88,53 @@
   --destructive-border: oklch(88% 0.1 27);
 }
 
+/* Same roles as :root, retuned for a dark surface: brand and status colours
+   are lighter so they read on near-black, their subtle pairs are dark tints,
+   and brand-foreground flips to dark text on the lighter brand. */
+.dark {
+  --background: oklch(16% 0.004 80);
+  --foreground: oklch(96% 0.004 80);
+
+  --muted: oklch(22% 0.005 80);
+  --muted-foreground: oklch(71% 0.008 80);
+
+  --popover: oklch(19% 0.005 80);
+  --popover-foreground: oklch(96% 0.004 80);
+
+  /* Border & ring */
+  --border: oklch(28% 0.006 80);
+  --ring: oklch(55% 0.01 80);
+
+  /* Brand */
+  --brand: oklch(0.7 0.13 240);
+  --brand-foreground: oklch(0.2 0.04 245);
+
+  --success: oklch(74% 0.15 148);
+  --success-subtle: oklch(25% 0.05 148);
+  --success-border: oklch(38% 0.08 148);
+
+  --warning: oklch(81% 0.14 80);
+  --warning-subtle: oklch(27% 0.05 78);
+  --warning-border: oklch(42% 0.08 78);
+
+  --destructive: oklch(0.7 0.19 24);
+  --destructive-subtle: oklch(26% 0.06 27);
+  --destructive-border: oklch(41% 0.11 27);
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Base
    ═══════════════════════════════════════════════════════════════ */
 
 @layer base {
+  /* Native controls, scrollbars and form fields follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
   * {
     @apply box-border border-border outline-ring/50;
   }
