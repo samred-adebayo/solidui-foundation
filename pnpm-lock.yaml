@@ -267,6 +267,70 @@ importers:
         specifier: 'catalog:'
         version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(jiti@2.7.0)(jsdom@25.0.1(supports-color@7.2.0))(typescript@7.0.2)(yaml@2.9.1)
 
+  apps/blocks:
+    dependencies:
+      '@ark-ui/solid':
+        specifier: ^5.37.0
+        version: 5.39.3(solid-js@1.9.17)
+      '@solidui/blocks':
+        specifier: workspace:*
+        version: link:../../packages/blocks
+      '@solidui/effects':
+        specifier: workspace:*
+        version: link:../../packages/effects
+      '@solidui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@solidui/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@tanstack/solid-router':
+        specifier: ^1.131.35
+        version: 1.170.43(solid-js@1.9.17)
+      '@tanstack/solid-start':
+        specifier: 'catalog:'
+        version: 1.169.4(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.65.0)(solid-js@1.9.17)(supports-color@7.2.0)(vite-plugin-solid@2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0))
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
+      lucide-solid:
+        specifier: ^1.17.0
+        version: 1.61.0(solid-js@1.9.17)
+      solid-js:
+        specifier: ^1.9.13
+        version: 1.9.17
+      tailwind-merge:
+        specifier: ^3.5.0
+        version: 3.7.0
+      tw-animate-css:
+        specifier: ^1.4.0
+        version: 1.4.0
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.0
+        version: 4.3.3(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      tailwindcss:
+        specifier: ^4.3.0
+        version: 4.3.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)'
+      vite-plugin-solid:
+        specifier: ^2.11.12
+        version: 2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0)
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(jiti@2.7.0)(jsdom@25.0.1(supports-color@7.2.0))(typescript@7.0.2)(yaml@2.9.1)
+
   apps/charts-docs:
     dependencies:
       '@ark-ui/solid':
@@ -361,6 +425,28 @@ importers:
         specifier: 'catalog:'
         version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(jiti@2.7.0)(jsdom@25.0.1(supports-color@7.2.0))(typescript@7.0.2)(yaml@2.9.1)
 
+  packages/blocks:
+    dependencies:
+      lucide-solid:
+        specifier: ^1.17.0
+        version: 1.61.0(solid-js@1.9.17)
+    devDependencies:
+      '@solidui/effects':
+        specifier: workspace:*
+        version: link:../effects
+      '@solidui/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      solid-js:
+        specifier: ^1.9.13
+        version: 1.9.17
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
   packages/charts:
     dependencies:
       echarts:
@@ -388,6 +474,18 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 1.4.0(@types/node@24.19.2)(@vitest/ui@5.0.5)(jiti@2.7.0)(jsdom@25.0.1(supports-color@7.2.0))(typescript@7.0.2)(yaml@2.9.1)
+
+  packages/effects:
+    devDependencies:
+      '@solidui/ui':
+        specifier: workspace:*
+        version: link:../ui
+      solid-js:
+        specifier: ^1.9.13
+        version: 1.9.17
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   packages/tokens: {}
 

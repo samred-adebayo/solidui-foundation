@@ -6,7 +6,8 @@
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
     "dev:arc": "vp run arc-docs#dev",
-    "dev:charts": "vp run charts-docs#dev"
+    "dev:charts": "vp run charts-docs#dev",
+    "dev:blocks": "vp run blocks#dev"
   },
   "devDependencies": {
     "eslint-plugin-solid": "^0.14.5",

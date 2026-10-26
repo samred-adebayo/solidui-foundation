@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    // Registry form, rewritten by the shadcn CLI on install. Apps map the same
+    // prefixes in their vite.config.ts.
+    "paths": {
+      "@/components/effects/*": ["./src/components/effects/*"],
+      "@/lib/utils": ["../ui/src/lib/utils.ts"]
+    },
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}

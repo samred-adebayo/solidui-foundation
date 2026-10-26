@@ -1,0 +1,20 @@
+{
+  "name": "@solidui/effects",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Visual effects for SolidJS: backgrounds, spotlights, marquees. Built on @solidui/tokens.",
+  "type": "module",
+  "exports": {
+    "./components/effects/*": "./src/components/effects/*",
+    "./catalog": "./src/catalog.ts",
+    "./*": "./src/components/effects/*/index.ts"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "@solidui/ui": "workspace:*",
+    "solid-js": "^1.9.13",
+    "typescript": "catalog:"
+  }
+}

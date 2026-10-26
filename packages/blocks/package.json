@@ -1,0 +1,28 @@
+{
+  "name": "@solidui/blocks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Page sections for SolidJS, built from @solidui/ui, @solidui/effects and @solidui/charts.",
+  "type": "module",
+  "exports": {
+    "./components/blocks/*": "./src/components/blocks/*",
+    "./catalog": "./src/catalog.ts",
+    "./*": "./src/components/blocks/*/index.ts"
+  },
+  "scripts": {
+    "registry:build": "node scripts/build-registry.ts"
+  },
+  "dependencies": {
+    "lucide-solid": "^1.17.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "@solidui/effects": "workspace:*",
+    "@solidui/ui": "workspace:*",
+    "@types/node": "catalog:",
+    "solid-js": "^1.9.13",
+    "typescript": "catalog:"
+  }
+}
