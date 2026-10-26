@@ -1,6 +1,6 @@
 /**
  * CTA 04 — a closing call to action between two coloured panels: a coral one
- * with first orders arriving, a two-tone headline and button in the middle,
+ * with first orders arriving, a two-tone headline and two buttons in the middle,
  * and a mint one with the week's sales. On small screens the panels sit under
  * the copy.
  *
@@ -8,10 +8,11 @@
  * product, Storefront AI.
  */
 import ArrowRight from "lucide-solid/icons/arrow-right";
+import Play from "lucide-solid/icons/play";
 import ShoppingBag from "lucide-solid/icons/shopping-bag";
 import { For } from "solid-js";
 
-import { surfaceButton } from "@/components/effects/surface-button";
+import { surfaceButton, surfaceButtonOutline } from "@/components/effects/surface-button";
 import { Button } from "@/components/ui/button";
 
 const ORDERS = [
@@ -58,14 +59,25 @@ export function Cta04() {
             Describe your shop, check what we built, and publish. Free until you make your
             first sale.
           </p>
-          <Button
-            size="lg"
-            class={`mt-8 h-12 rounded-[10px] px-6 text-base ${surfaceButton}`}
-            asChild={(p) => <a href="#start" {...p()} />}
-          >
-            Start building
-            <ArrowRight />
-          </Button>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <Button
+              size="lg"
+              class={`h-12 rounded-[10px] px-6 text-base ${surfaceButton}`}
+              asChild={(p) => <a href="#start" {...p()} />}
+            >
+              Start building
+              <ArrowRight />
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              class={`h-12 rounded-[10px] px-5 text-base ${surfaceButtonOutline}`}
+              asChild={(p) => <a href="#tour" {...p()} />}
+            >
+              <Play class="fill-current" />
+              Watch the tour
+            </Button>
+          </div>
         </div>
 
         <div class="order-3 flex flex-col justify-between rounded-3xl bg-[oklch(0.85_0.09_165/0.45)] p-6">

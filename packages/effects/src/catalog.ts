@@ -101,6 +101,6 @@ export const EFFECTS: EffectMeta[] = [
     name: "surface-button",
     title: "Surface Button",
     description:
-      "A tactile primary-button look from the brand colour: soft gradient, darker edge, top highlight, tinted shadow and a gentle press.",
+      "A tactile button look with a gentle press: a brand-coloured primary (soft gradient, darker edge, top highlight, tinted shadow) and a matching page-coloured outline secondary.",
   },
 ];

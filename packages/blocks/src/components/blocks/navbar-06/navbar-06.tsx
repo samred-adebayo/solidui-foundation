@@ -10,7 +10,7 @@
 import Menu from "lucide-solid/icons/menu";
 import { For, createSignal, onCleanup, onMount } from "solid-js";
 
-import { surfaceButton } from "@/components/effects/surface-button";
+import { surfaceButton, surfaceButtonOutline } from "@/components/effects/surface-button";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -138,7 +138,7 @@ export function Navbar06() {
             <SheetFooter class="flex-col gap-2">
               <Button
                 variant="outline"
-                class="w-full rounded-full"
+                class={`w-full rounded-[10px] ${surfaceButtonOutline}`}
                 asChild={(p) => <a href="#log-in" {...p()} />}
               >
                 Log in

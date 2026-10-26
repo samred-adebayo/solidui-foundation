@@ -12,7 +12,7 @@
 import { For, type JSX } from "solid-js";
 
 import { PatternBackground } from "@/components/effects/pattern-background";
-import { surfaceButton } from "@/components/effects/surface-button";
+import { surfaceButton, surfaceButtonOutline } from "@/components/effects/surface-button";
 import {
   TerminalSession,
   type TerminalLine,
@@ -79,7 +79,7 @@ export function Hero09() {
           <Button
             variant="outline"
             size="lg"
-            class="h-11 rounded-none px-6 text-base"
+            class={`h-11 rounded-none px-6 text-base ${surfaceButtonOutline}`}
             asChild={(p) => <a href="#docs" {...p()} />}
           >
             Read the docs
