@@ -190,3 +190,31 @@ export const BLOCKS: BlockMeta[] = [
     category: "page-chrome",
   },
 ];
+
+export type PageMeta = {
+  name: string;
+  title: string;
+  description: string;
+  /** The blocks the page is assembled from, top to bottom. */
+  blocks: string[];
+};
+
+/** Complete pages assembled from blocks. Each lives in src/components/pages/<name>/. */
+export const PAGES: PageMeta[] = [
+  {
+    name: "saas-01",
+    title: "SaaS Landing Page",
+    description:
+      "A complete landing page for a backend product: navbar, hero, features, testimonials, pricing, FAQ, closing CTA and footer.",
+    blocks: [
+      "navbar-01",
+      "hero-01",
+      "features-02",
+      "testimonials-01",
+      "pricing-01",
+      "faq-01",
+      "cta-01",
+      "footer-01",
+    ],
+  },
+];

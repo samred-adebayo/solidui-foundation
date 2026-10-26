@@ -13,13 +13,14 @@
  *   - files                  every .ts/.tsx/.css in the item's folder
  *   - dependencies           npm packages the files import
  *   - registryDependencies   `@/components/ui/*` and `@/lib/utils` → Solid Arc,
- *                            `@/components/effects/*` → this registry
+ *                            `@/components/effects/*` and `@/components/blocks/*`
+ *                            → this registry
  *   - targets                files keep their folder: components/<kind>/<name>/<file>
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { BLOCKS } from "../../../packages/blocks/src/catalog.ts";
+import { BLOCKS, PAGES } from "../../../packages/blocks/src/catalog.ts";
 import { EFFECTS } from "../../../packages/effects/src/catalog.ts";
 import {
   ARC_REGISTRY_URL,
@@ -38,7 +39,14 @@ const REGISTRY_URL = (process.env.REGISTRY_URL ?? SITE_REGISTRY_URL).replace(/\/
 /** Every Solid + Tailwind app already has these; never listed as dependencies. */
 const IMPLICIT = new Set(["solid-js"]);
 
-type Kind = "effects" | "blocks";
+type Kind = "effects" | "blocks" | "pages";
+
+/** Which workspace package each kind lives in. Pages live beside the blocks they use. */
+const PACKAGE: Record<Kind, string> = {
+  effects: "effects",
+  blocks: "blocks",
+  pages: "blocks",
+};
 type File = { path: string; type: string; target: string; content: string };
 
 /** Versions to pin, from the packages that own the imports. */
@@ -63,7 +71,7 @@ function buildItem(
   kind: Kind,
   meta: { name: string; title: string; description: string },
 ) {
-  const dir = join(PACKAGES, kind, "src/components", kind, meta.name);
+  const dir = join(PACKAGES, PACKAGE[kind], "src/components", kind, meta.name);
   const deps = new Set<string>();
   const regDeps = new Set<string>();
 
@@ -77,7 +85,10 @@ function buildItem(
         if (spec === "@/lib/utils") regDeps.add(`${ARC_REGISTRY_URL}/utils.json`);
         else if (spec.startsWith("@/components/ui/"))
           regDeps.add(`${ARC_REGISTRY_URL}/${spec.split("/")[3]}.json`);
-        else if (spec.startsWith("@/components/effects/"))
+        else if (
+          spec.startsWith("@/components/effects/") ||
+          spec.startsWith("@/components/blocks/")
+        )
           regDeps.add(`${REGISTRY_URL}/${spec.split("/")[3]}.json`);
         // `@/components/solid-charts/charts/<name>`: one item per chart, and
         // each chart item pulls in charts-core itself.
@@ -91,9 +102,9 @@ function buildItem(
         path: `components/${kind}/${meta.name}/${f}`,
         type: f.endsWith(".css")
           ? "registry:file"
-          : kind === "blocks"
-            ? "registry:block"
-            : "registry:ui",
+          : kind === "effects"
+            ? "registry:ui"
+            : "registry:block",
         target: `components/${kind}/${meta.name}/${f}`,
         content,
       };
@@ -109,7 +120,7 @@ function buildItem(
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: meta.name,
-    type: kind === "blocks" ? "registry:block" : "registry:ui",
+    type: kind === "effects" ? "registry:ui" : "registry:block",
     title: meta.title,
     description: meta.description,
     dependencies: [...deps].sort().map((d) => `${d}@${VERSIONS[d]}`),
@@ -121,6 +132,7 @@ function buildItem(
 const items = [
   ...EFFECTS.map((meta) => buildItem("effects", meta)),
   ...BLOCKS.map((meta) => buildItem("blocks", meta)),
+  ...PAGES.map((meta) => buildItem("pages", meta)),
 ];
 
 rmSync(OUT, { recursive: true, force: true });

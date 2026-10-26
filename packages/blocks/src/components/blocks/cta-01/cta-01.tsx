@@ -29,11 +29,11 @@ export function Cta01() {
 
           <div class="relative mx-auto max-w-2xl">
             <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-              Ship your next dashboard this week
+              Start building in minutes, not sprints
             </h2>
             <p class="mt-5 text-base text-pretty opacity-80 sm:text-lg">
-              Connect a data source, pick a template, and share a live link before Friday.
-              Free until your team grows.
+              Create a project, connect your app, and have it in front of users by the end
+              of the day. Free until your team grows.
             </p>
             <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <Button
