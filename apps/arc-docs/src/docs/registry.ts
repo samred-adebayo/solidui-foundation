@@ -54,9 +54,15 @@ export function getItem(name: string): CatalogItem | undefined {
   return catalog.find((item) => item.name === name);
 }
 
-/** Where the built registry (public/r) is served from. */
+/**
+ * Where the built registry (public/r) is served from. Pages are prerendered at
+ * build time, where there is no `window.location`, so the origin is fixed: the
+ * dev server in dev, the deployed site otherwise. Keep in step with
+ * REGISTRY_URL in packages/ui/scripts/build-registry.ts.
+ */
 export const registryUrl = (): string =>
-  import.meta.env.VITE_REGISTRY_URL ?? `${window.location.origin}/r`;
+  import.meta.env.VITE_REGISTRY_URL ??
+  (import.meta.env.DEV ? "http://localhost:9500/r" : "https://solid-arc.brimble.app/r");
 
 export const installCommand = (name: string): string =>
   `npx shadcn@latest add ${registryUrl()}/${name}.json`;

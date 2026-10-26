@@ -370,9 +370,10 @@ function EChartsRadialChartRoot<TData extends Record<string, unknown>>(
       data-chart={chartId}
       class={`relative flex flex-col text-xs ${props.class ?? ""}`}
     >
-      {/* oxlint-disable-next-line solid/no-innerhtml -- <style> is a raw-text element, so this
-          sets CSS text and parses no markup. The text is buildChartCss() output: colour
-          variables generated from props.config. */}
+      {/* oxlint-disable-next-line solid/no-innerhtml -- the text is buildChartCss() output:
+          colour variables generated from props.config, which the developer writes. When
+          server-rendered it lands in the HTML as-is, so config colours must never come
+          from untrusted input. */}
       <style innerHTML={css()} />
 
       <Show when={props.backgroundVariant}>

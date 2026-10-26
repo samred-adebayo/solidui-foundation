@@ -1,49 +1,27 @@
 /**
- * Bakes a real <head> into a real HTML file for every route, after the build.
+ * Writes sitemap.xml and robots.txt after the build, and checks that every
+ * page in the route table was actually prerendered.
  *
- * The problem it solves: a Vite SPA serves one `index.html` for every URL, so
- * every page of this site shipped the same title, no description, no canonical
- * and no card image. Crawlers do not run JavaScript — Reddit, X, Discord and
- * Slack read what is served and nothing else — so every link anyone shared
- * unfurled as a bare "Solid EvilCharts" with no picture, and Google indexed
- * fifteen docs pages that looked identical and empty.
- *
- * What it does NOT do: prerender the app. The body stays `<div id="app">` and
- * hydrates exactly as before. That is deliberate — every chart here binds to a
- * canvas, so rendering the body at build time would mean client-only guards
- * around all eight of them for no crawler benefit. Heads are static; pixels
- * stay client-side.
+ * The pages themselves, <head> included, are prerendered by TanStack Start
+ * (see vite.config.ts and each route's head()). This script covers what Start
+ * does not: a sitemap and robots.txt built from the same route table as the
+ * heads, and a check that no route in that table was missed, which would leave
+ * a live, linked page with no HTML for crawlers to read.
  *
  * Run by `pnpm build` after `vite build`. `src/lib/seo.test.ts` covers the
  * pure parts.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-import { type SiteRoute, documentTitle, siteRoutes } from "../src/lib/seo.ts";
-import {
-  OG_IMAGE,
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_WIDTH,
-  SITE_NAME,
-  SITE_URL,
-} from "../src/lib/site.ts";
+import { type SiteRoute, siteRoutes } from "../src/lib/seo.ts";
+import { SITE_URL } from "../src/lib/site.ts";
 import { buildDocsIndex } from "../src/plugins/docs-index.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const DIST = resolve(ROOT, "dist");
+/** Start writes the static site, prerendered pages included, here. */
+const DIST = resolve(ROOT, "dist/client");
 const DOCS_DIR = resolve(ROOT, "src/content/docs");
-
-/**
- * The region of `index.html` this script owns.
- *
- * Markers rather than "replace the <title>": the shell carries sensible
- * defaults for `pnpm dev`, and appending a second og:title beside them would
- * leave crawlers picking whichever they read first. Replacing a delimited block
- * means the served file has exactly one of each tag, always.
- */
-export const SEO_START = "<!-- seo:start -->";
-export const SEO_END = "<!-- seo:end -->";
 
 const escape = (value: string) =>
   value
@@ -51,66 +29,6 @@ const escape = (value: string) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-
-/** Every tag that differs per page, in the order a human would read them. */
-export function headTags(route: SiteRoute): string {
-  const title = documentTitle(route);
-  const url = SITE_URL + route.path;
-  const tags: Array<[string, string]> = [
-    ["title", title],
-    ["name:description", route.description],
-    ["link:canonical", url],
-    ["property:og:type", "website"],
-    ["property:og:site_name", SITE_NAME],
-    ["property:og:title", title],
-    ["property:og:description", route.description],
-    ["property:og:url", url],
-    ["property:og:image", OG_IMAGE],
-    ["property:og:image:width", String(OG_IMAGE_WIDTH)],
-    ["property:og:image:height", String(OG_IMAGE_HEIGHT)],
-    ["name:twitter:card", "summary_large_image"],
-    ["name:twitter:title", title],
-    ["name:twitter:description", route.description],
-    ["name:twitter:image", OG_IMAGE],
-  ];
-
-  // Only a decision gets a robots tag; "index, follow" is the default and
-  // saying it out loud just adds a line to every page. See seo.ts.
-  if (!route.indexable) tags.push(["name:robots", "noindex, follow"]);
-
-  return tags
-    .map(([key, value]) => {
-      const content = escape(value);
-      if (key === "title") return `    <title>${content}</title>`;
-      if (key === "link:canonical")
-        return `    <link rel="canonical" href="${content}" />`;
-      const [kind, ...rest] = key.split(":");
-      const attr = rest.join(":");
-      return `    <meta ${kind}="${attr}" content="${content}" />`;
-    })
-    .join("\n");
-}
-
-/** Swap the marked block in the built shell for this route's tags. */
-export function injectHead(shell: string, route: SiteRoute): string {
-  const start = shell.indexOf(SEO_START);
-  const end = shell.indexOf(SEO_END);
-  if (start === -1 || end === -1) {
-    // Loud, because the silent version ships a site with no metadata at all.
-    throw new Error(
-      `index.html has no ${SEO_START} … ${SEO_END} block — nothing to replace. ` +
-        `Restore the markers in index.html.`,
-    );
-  }
-  return (
-    shell.slice(0, start) +
-    SEO_START +
-    "\n" +
-    headTags(route) +
-    "\n    " +
-    shell.slice(end)
-  );
-}
 
 export function sitemapXml(routes: SiteRoute[]): string {
   const urls = routes
@@ -143,7 +61,8 @@ export function allRoutes(): SiteRoute[] {
 }
 
 /**
- * `/` → `dist/index.html`; `/docs/x` → `dist/docs/x.html`.
+ * Where Start writes a route's prerendered page: `/` → `index.html`,
+ * `/docs/x` → `docs/x.html` (vite.config.ts sets `autoSubfolderIndex: false`).
  *
  * Flat files, NOT `docs/x/index.html`, and the difference is not cosmetic:
  * Cloudflare Pages canonicalises a directory index to a trailing slash and
@@ -160,20 +79,15 @@ export function outputPath(dist: string, route: SiteRoute): string {
 }
 
 if (process.argv[1] === import.meta.filename) {
-  const shellPath = resolve(DIST, "index.html");
-  if (!existsSync(shellPath)) {
-    throw new Error(`${shellPath} does not exist — run \`vite build\` first.`);
-  }
-
-  // Read once, before the loop writes over it: the home route's output IS the
-  // shell, and re-reading per route would inject into an already-injected file.
-  const shell = readFileSync(shellPath, "utf8");
   const routes = allRoutes();
 
-  for (const route of routes) {
-    const target = outputPath(DIST, route);
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, injectHead(shell, route));
+  const missing = routes
+    .map((route) => outputPath(DIST, route))
+    .filter((file) => !existsSync(file));
+  if (missing.length) {
+    throw new Error(
+      `Not prerendered, so crawlers get nothing:\n  ${missing.join("\n  ")}`,
+    );
   }
 
   writeFileSync(resolve(DIST, "sitemap.xml"), sitemapXml(routes));
@@ -181,6 +95,6 @@ if (process.argv[1] === import.meta.filename) {
 
   const indexable = routes.filter((route) => route.indexable).length;
   console.log(
-    `seo: ${routes.length} pages (${indexable} indexable), sitemap.xml, robots.txt`,
+    `seo: ${routes.length} pages prerendered (${indexable} indexable), sitemap.xml, robots.txt`,
   );
 }

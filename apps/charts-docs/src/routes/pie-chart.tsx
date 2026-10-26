@@ -8,7 +8,10 @@ import { Button } from "@solidui/ui/button";
 import { createFileRoute } from "@tanstack/solid-router";
 import { For, createSignal, type JSX } from "solid-js";
 
+import { headFor } from "~/lib/head";
+
 export const Route = createFileRoute("/pie-chart")({
+  head: () => headFor("/pie-chart"),
   component: PieChartDemo,
 });
 

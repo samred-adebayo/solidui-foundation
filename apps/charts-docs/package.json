@@ -15,10 +15,11 @@
     "og:build": "rsvg-convert -w 1200 -h 630 scripts/art/og.svg -o public/og.png && rsvg-convert -w 180 -h 180 public/favicon.svg -o public/apple-touch-icon.png"
   },
   "dependencies": {
+    "@ark-ui/solid": "^5.37.0",
     "@solidui/charts": "workspace:*",
     "@solidui/ui": "workspace:*",
-    "@ark-ui/solid": "^5.37.0",
     "@tanstack/solid-router": "^1.131.35",
+    "@tanstack/solid-start": "catalog:",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "echarts": "^6.1.0",
@@ -32,7 +33,6 @@
     "@mdx-js/rollup": "3.1.1",
     "@shikijs/rehype": "4.4.3",
     "@tailwindcss/vite": "^4.3.0",
-    "@tanstack/router-plugin": "^1.131.35",
     "@types/node": "catalog:",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
@@ -42,11 +42,10 @@
     "remark-gfm": "4.0.1",
     "remark-mdx-frontmatter": "^5.2.0",
     "shiki": "4.4.3",
-    "solid-devtools": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "catalog:",
-    "vite-plugin-solid": "^2.11.12",
     "vite": "catalog:",
+    "vite-plugin-solid": "^2.11.12",
     "vite-plus": "catalog:"
   }
 }

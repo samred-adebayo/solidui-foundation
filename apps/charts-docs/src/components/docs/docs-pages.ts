@@ -1,4 +1,4 @@
-import type { Component } from "solid-js";
+import { type Component, lazy } from "solid-js";
 /**
  * The docs page registry.
  *
@@ -20,6 +20,13 @@ export type DocsPage = {
   group?: string;
   headings: DocsHeading[];
   load: () => Promise<LazyModule>;
+  /**
+   * The page as a lazy component. Rendering through `lazy()` rather than
+   * holding the loaded module in a resource matters for prerendering: Solid
+   * serializes resource values into the HTML for hydration, and a module's
+   * `default` export is a function, which cannot be serialized.
+   */
+  Content: LazyModule["default"];
 };
 
 export const DOCS_PAGES: DocsPage[] = DOCS_INDEX.map((entry) => {
@@ -35,6 +42,7 @@ export const DOCS_PAGES: DocsPage[] = DOCS_INDEX.map((entry) => {
     group: entry.group,
     headings: entry.headings,
     load,
+    Content: lazy(load),
   };
 });
 

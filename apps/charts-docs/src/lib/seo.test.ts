@@ -1,19 +1,15 @@
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vite-plus/test";
 
 import {
-  SEO_END,
-  SEO_START,
   allRoutes,
-  headTags,
-  injectHead,
   outputPath,
   robotsTxt,
   sitemapXml,
 } from "../../scripts/build-seo.mts";
 import { buildDocsIndex } from "../plugins/docs-index.ts";
+import { headFor } from "./head.ts";
 import { CHART_LINKS } from "./nav.ts";
 import { documentTitle, routeFor } from "./seo.ts";
 import { SITE_URL } from "./site.ts";
@@ -27,13 +23,14 @@ import { SITE_URL } from "./site.ts";
  */
 
 const ROOT = resolve(import.meta.dirname, "../..");
-const SHELL = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const DOCS = buildDocsIndex(resolve(ROOT, "src/content/docs"));
 const ROUTES = allRoutes();
 
-/** Counts non-overlapping occurrences — duplicates are the whole risk here. */
-const occurrences = (haystack: string, needle: string) =>
-  haystack.split(needle).length - 1;
+/** How many tags in a head() result carry this key/value. */
+const count = (tags: readonly object[], key: string, value?: string) =>
+  tags.filter(
+    (tag) => key in tag && (value === undefined || Reflect.get(tag, key) === value),
+  ).length;
 
 describe("the route table", () => {
   it("found the docs on disk (or every assertion below is vacuous)", () => {
@@ -98,58 +95,32 @@ describe("titles", () => {
   });
 });
 
-describe("head injection", () => {
+describe("route heads", () => {
   const route = routeFor(ROUTES, "/docs/charts/line-chart");
-  const page = injectHead(SHELL, route);
+  const head = headFor("/docs/charts/line-chart");
 
-  it("index.html still carries the markers the script replaces", () => {
-    expect(SHELL).toContain(SEO_START);
-    expect(SHELL).toContain(SEO_END);
+  it("carries exactly one of each tag", () => {
+    expect(count(head.meta, "title")).toBe(1);
+    expect(count(head.meta, "name", "description")).toBe(1);
+    expect(count(head.meta, "property", "og:title")).toBe(1);
+    expect(count(head.links, "rel", "canonical")).toBe(1);
   });
 
-  it("leaves exactly one of each tag", () => {
-    for (const tag of [
-      "<title>",
-      'property="og:title"',
-      'rel="canonical"',
-      'name="description"',
-    ]) {
-      expect(occurrences(page, tag), tag).toBe(1);
-    }
-  });
-
-  it("writes this route's own title, description and canonical", () => {
-    expect(page).toContain(`<title>${documentTitle(route)}</title>`);
-    expect(page).toContain(`content="${route.description}"`);
-    expect(page).toContain(`href="${SITE_URL}/docs/charts/line-chart"`);
-  });
-
-  it("keeps the app's script tag and mount point intact", () => {
-    expect(page).toContain('<div id="app">');
-    expect(occurrences(page, "<script")).toBe(occurrences(SHELL, "<script"));
-  });
-
-  it("escapes markup in a description rather than emitting it", () => {
-    const tags = headTags({
-      path: "/x",
-      title: 'A "quoted" <b>title</b>',
-      description: "Bars & lines",
-      indexable: true,
+  it("uses this route's own title, description and canonical", () => {
+    expect(head.meta).toContainEqual({ title: documentTitle(route) });
+    expect(head.meta).toContainEqual({ name: "description", content: route.description });
+    expect(head.links).toContainEqual({
+      rel: "canonical",
+      href: `${SITE_URL}/docs/charts/line-chart`,
     });
-    expect(tags).toContain("&quot;quoted&quot;");
-    expect(tags).toContain("&lt;b&gt;");
-    expect(tags).toContain("Bars &amp; lines");
   });
 
   it("marks a non-indexable route noindex, and leaves indexable ones unmarked", () => {
-    expect(headTags(routeFor(ROUTES, "/previews"))).toContain(
-      'content="noindex, follow"',
-    );
-    expect(headTags(routeFor(ROUTES, "/"))).not.toContain('name="robots"');
-  });
-
-  it("says loudly when the markers are gone", () => {
-    expect(() => injectHead("<html><head></head></html>", route)).toThrow(/seo:start/);
+    expect(headFor("/previews").meta).toContainEqual({
+      name: "robots",
+      content: "noindex, follow",
+    });
+    expect(count(headFor("/").meta, "name", "robots")).toBe(0);
   });
 });
 
@@ -174,7 +145,7 @@ describe("sitemap and robots", () => {
 });
 
 describe("output paths", () => {
-  it("writes the home route as the shell itself, and others as flat .html files", () => {
+  it("expects the home page at index.html, and others as flat .html files", () => {
     expect(outputPath("/dist", routeFor(ROUTES, "/"))).toBe("/dist/index.html");
     // Not `line-chart/index.html` — that form makes Cloudflare Pages 308 to a
     // trailing slash the canonical tag denies. See outputPath's comment.

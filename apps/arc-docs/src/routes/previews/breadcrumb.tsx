@@ -51,7 +51,7 @@ function RouteComponent() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink asChild={(p) => <a href="/components" {...p()} />}>
+              <BreadcrumbLink asChild={(p) => <a href="/previews" {...p()} />}>
                 Components
               </BreadcrumbLink>
             </BreadcrumbItem>
@@ -153,7 +153,7 @@ function RouteComponent() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink asChild={(p) => <a href="/components" {...p()} />}>
+              <BreadcrumbLink asChild={(p) => <a href="/previews" {...p()} />}>
                 Components
               </BreadcrumbLink>
             </BreadcrumbItem>

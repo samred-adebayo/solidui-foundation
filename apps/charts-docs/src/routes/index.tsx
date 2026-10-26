@@ -2,6 +2,8 @@ import { Link, createFileRoute } from "@tanstack/solid-router";
 import { For, Suspense, createSignal } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
+import { headFor } from "~/lib/head";
+
 import { CHART_PREVIEWS } from "../components/chart-previews";
 import { CommandBlock } from "../components/docs/command-block";
 import { CHART_LINKS } from "../lib/nav";
@@ -25,6 +27,7 @@ const CTA =
   "rounded-md px-4 py-2 font-medium transition-colors";
 
 export const Route = createFileRoute("/")({
+  head: () => headFor("/"),
   component: Home,
 });
 

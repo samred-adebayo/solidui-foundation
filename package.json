@@ -9,8 +9,9 @@
     "dev:charts": "vp run charts-docs#dev"
   },
   "devDependencies": {
-    "vite-plus": "catalog:",
-    "eslint-plugin-solid": "^0.14.5"
+    "eslint-plugin-solid": "^0.14.5",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {

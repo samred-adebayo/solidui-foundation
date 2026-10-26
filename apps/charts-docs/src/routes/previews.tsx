@@ -23,7 +23,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@solidui/ui/tooltip";
 import { createFileRoute } from "@tanstack/solid-router";
 import { For, createSignal, onMount, type JSX } from "solid-js";
 
+import { headFor } from "~/lib/head";
+
 export const Route = createFileRoute("/previews")({
+  head: () => headFor("/previews"),
   component: Previews,
 });
 

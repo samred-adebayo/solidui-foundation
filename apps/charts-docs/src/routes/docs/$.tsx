@@ -1,13 +1,15 @@
 import { createFileRoute, notFound } from "@tanstack/solid-router";
-import { Show, Suspense, createResource } from "solid-js";
+import { Show, Suspense } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
 import { findDocsPage } from "../../components/docs/docs-pages";
 import { DocsSidebar } from "../../components/docs/docs-sidebar";
 import { mdxComponents } from "../../components/docs/mdx-components";
 import { OnThisPage } from "../../components/docs/on-this-page";
+import { headFor } from "../../lib/head";
 
 export const Route = createFileRoute("/docs/$")({
+  head: ({ params }) => headFor(`/docs/${params._splat ?? ""}`),
   component: DocsPageRoute,
   loader: ({ params }) => {
     const page = findDocsPage(params._splat ?? "");
@@ -20,10 +22,6 @@ function DocsPageRoute() {
   const params = Route.useParams();
   const page = () => findDocsPage(params()._splat ?? "");
 
-  // createResource keyed on the page keeps the lazy import per-slug; without
-  // the key, navigating between docs pages reuses the first module.
-  const [mod] = createResource(page, (p) => p.load());
-
   return (
     <div class="mx-auto flex w-full max-w-7xl gap-10 px-6 py-10">
       <DocsSidebar />
@@ -33,13 +31,11 @@ function DocsPageRoute() {
             <>
               <h1 class="sr-only">{p().title}</h1>
               <Suspense fallback={<p class="text-sm text-muted-foreground">Loading…</p>}>
-                <Show when={mod()}>
-                  {(m) => (
-                    <article class="docs-prose">
-                      <Dynamic component={m().default} components={mdxComponents} />
-                    </article>
-                  )}
-                </Show>
+                {/* Each page has its own lazy component, so navigating between
+                    docs pages swaps components rather than reusing the first. */}
+                <article class="docs-prose">
+                  <Dynamic component={p().Content} components={mdxComponents} />
+                </article>
               </Suspense>
             </>
           )}

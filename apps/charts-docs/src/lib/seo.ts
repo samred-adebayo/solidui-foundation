@@ -1,16 +1,14 @@
 /**
  * One route table, two consumers.
  *
- * `scripts/build-seo.mts` walks it after `vite build` and writes a real HTML
- * file per route with the right <head> baked in; `site-head.tsx` reads the same
- * table at runtime and keeps the live document in step as you navigate.
+ * Every route's head() reads it through `./head.ts`, so the prerendered HTML
+ * and the live document after a navigation carry the same tags.
+ * `scripts/build-seo.mts` walks it after the build to write sitemap.xml and
+ * robots.txt, and to check that every route in it was prerendered.
  *
- * Why both: crawlers do not run JavaScript. Reddit, X, Discord, Slack and
- * Google's first pass all read the HTML as served — and a Vite SPA serves the
- * same 800-byte shell for every URL, so every link shared anywhere carried one
- * title, no description and no image. The static pass fixes what crawlers see;
- * the runtime pass fixes the browser tab. They must agree, which is why neither
- * side owns the strings.
+ * Why it matters: crawlers do not run JavaScript. Reddit, X, Discord, Slack and
+ * Google's first pass all read the HTML as served, so a page whose head is not
+ * in that HTML unfurls as a bare title with no description and no image.
  */
 import { CHART_LINKS, OTHER_LINKS } from "./nav.ts";
 import { SITE_NAME, SITE_TAGLINE } from "./site.ts";

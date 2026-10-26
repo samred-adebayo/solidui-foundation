@@ -1,8 +1,7 @@
 import { resolve } from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
-import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import devtools from "solid-devtools/vite";
+import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
@@ -12,27 +11,48 @@ import { shikiRaw } from "./src/plugins/shiki.ts";
 
 const ui = resolve(import.meta.dirname, "../../packages/ui/src");
 
-// `command` is "serve" during `vp dev` and "build" during `vp build`.
-// Code-splitting routes breaks solid HMR (each route becomes a ?tsr-split
-// chunk that isn't a refresh boundary), so we only enable it for builds.
-//
-// Under `vp test` (mode "test") the router plugin and devtools stay out: the
-// router plugin regenerates routeTree.gen.ts and devtools inject a client
-// runtime, neither of which belongs in a test run. The docs tests compile the
-// same .mdx the app does, through the same plugin definition — see
-// src/plugins/mdx.ts for why that sharing matters.
-export default defineConfig(({ command, mode }) => {
+// Under `vp test` (mode "test") Start and Tailwind stay out: Start generates
+// routeTree.gen.ts and wires a server entry, neither of which belongs in a test
+// run. The docs tests compile the same .mdx the app does, through the same
+// plugin definition — see src/plugins/mdx.ts for why that sharing matters.
+export default defineConfig(({ mode }) => {
   const isTest = mode === "test";
   return {
     plugins: lazyPlugins(() => [
-      ...(isTest ? [] : [devtools(), tailwindcss()]),
+      ...(isTest ? [] : [tailwindcss()]),
       docsIndex(resolve(import.meta.dirname, "src/content/docs")),
       ...(isTest
         ? []
-        : [tanstackRouter({ target: "solid", autoCodeSplitting: command === "build" })]),
+        : [
+            tanstackStart({
+              // Every page is static, so the build writes HTML for each one
+              // and the site deploys as plain files (dist/client). Links in the
+              // rendered HTML are followed, so a dead link fails the build.
+              prerender: {
+                enabled: true,
+                // `/docs/x.html`, not `/docs/x/index.html`. Cloudflare Pages
+                // 308s a directory index to a trailing slash, and every
+                // canonical URL and sitemap entry here is slash-free.
+                autoSubfolderIndex: false,
+                crawlLinks: true,
+                failOnError: true,
+                // A route that throws while rendering still comes back 200,
+                // with the root errorComponent in it, so failOnError never sees
+                // it. Fail on the marker that component renders instead.
+                onSuccess: ({ page, html }) => {
+                  if (html.includes("data-route-error")) {
+                    throw new Error(
+                      `Prerendering ${page.path} rendered the route error component`,
+                    );
+                  }
+                },
+              },
+            }),
+          ]),
       shikiRaw(),
       mdxPlugin(),
-      solid({ extensions: [".mdx"] }),
+      // Must come after tanstackStart.
+      solid({ extensions: [".mdx"], ssr: !isTest }),
     ]),
     resolve: {
       // Without these, solid-js resolves to its server build under Vitest and
