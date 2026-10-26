@@ -346,7 +346,7 @@ export const BLOCKS: BlockMeta[] = [
     name: "navbar-06",
     title: "Minimal White Navbar",
     description:
-      "A plain white bar with quiet links, a text log-in and a dark rounded CTA; a hairline appears once the page scrolls.",
+      "A plain white bar with quiet links, a text log-in and a tactile brand-coloured CTA; a hairline appears once the page scrolls.",
     category: "page-chrome",
   },
   {

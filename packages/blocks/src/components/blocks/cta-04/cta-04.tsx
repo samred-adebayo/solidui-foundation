@@ -11,6 +11,7 @@ import ArrowRight from "lucide-solid/icons/arrow-right";
 import ShoppingBag from "lucide-solid/icons/shopping-bag";
 import { For } from "solid-js";
 
+import { surfaceButton } from "@/components/effects/surface-button";
 import { Button } from "@/components/ui/button";
 
 const ORDERS = [
@@ -59,7 +60,7 @@ export function Cta04() {
           </p>
           <Button
             size="lg"
-            class="mt-8 h-12 rounded-full px-6 text-base"
+            class={`mt-8 h-12 rounded-[10px] px-6 text-base ${surfaceButton}`}
             asChild={(p) => <a href="#start" {...p()} />}
           >
             Start building

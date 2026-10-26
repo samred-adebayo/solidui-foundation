@@ -97,4 +97,10 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "Soft, overlapping colour pools with film grain, a warm photographic surface without a photo.",
   },
+  {
+    name: "surface-button",
+    title: "Surface Button",
+    description:
+      "A tactile primary-button look from the brand colour: soft gradient, darker edge, top highlight, tinted shadow and a gentle press.",
+  },
 ];

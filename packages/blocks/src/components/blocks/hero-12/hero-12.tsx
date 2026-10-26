@@ -15,6 +15,7 @@ import Sparkles from "lucide-solid/icons/sparkles";
 import { For, type JSX, Show, createSignal, onCleanup, onMount } from "solid-js";
 
 import { ShimmerText } from "@/components/effects/shimmer-text";
+import { surfaceButton } from "@/components/effects/surface-button";
 import { WindowFrame } from "@/components/effects/window-frame";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -286,7 +287,7 @@ export function Hero12() {
                 </button>
               )}
             </For>
-            <Button type="submit" class="ml-auto rounded-full">
+            <Button type="submit" class={`ml-auto rounded-[10px] ${surfaceButton}`}>
               <Sparkles /> Build my store
             </Button>
           </div>

@@ -1,7 +1,8 @@
 /**
  * Navbar 06 — a minimal white bar: a mark and name, a few quiet links, a text
- * "Log in" and a dark rounded call to action. A hairline appears under it
- * once the page scrolls. Below md the links move into a sheet from the right.
+ * "Log in" and a tactile brand-coloured call to action (the Surface Button
+ * look). A hairline appears under it once the page scrolls. Below md the
+ * links move into a sheet from the right.
  *
  * Use Navbar06 in your layout; Navbar06Preview only gives the catalog preview
  * a page to sit over. Placeholder links for a made-up product, Storefront AI.
@@ -9,6 +10,7 @@
 import Menu from "lucide-solid/icons/menu";
 import { For, createSignal, onCleanup, onMount } from "solid-js";
 
+import { surfaceButton } from "@/components/effects/surface-button";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -93,7 +95,10 @@ export function Navbar06() {
           >
             Log in
           </a>
-          <Button class="rounded-full" asChild={(p) => <a href="#start" {...p()} />}>
+          <Button
+            class={`rounded-[10px] ${surfaceButton}`}
+            asChild={(p) => <a href="#start" {...p()} />}
+          >
             Start building
           </Button>
         </div>
@@ -139,7 +144,7 @@ export function Navbar06() {
                 Log in
               </Button>
               <Button
-                class="w-full rounded-full"
+                class={`w-full rounded-[10px] ${surfaceButton}`}
                 asChild={(p) => <a href="#start" {...p()} />}
               >
                 Start building

@@ -1,0 +1,46 @@
+/* Unlayered on purpose: beats the button's own colour utilities, while the
+   button keeps its size, radius and layout. */
+.surface-button {
+  --surface-top: color-mix(in oklch, var(--brand), white 16%);
+  --surface-edge: color-mix(in oklch, var(--brand), black 22%);
+  --surface-shade: color-mix(in oklch, var(--brand), black 55%);
+  --surface-shadow:
+    0 0 0 1px var(--surface-edge), inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -3px 6px -3px color-mix(in oklch, var(--surface-shade) 18%, transparent),
+    0 1px 1px color-mix(in oklch, var(--surface-shade) 12%, transparent),
+    0 2px 4px color-mix(in oklch, var(--surface-shade) 16%, transparent);
+
+  border-color: transparent;
+  background-color: var(--brand);
+  background-image: linear-gradient(var(--surface-top), var(--brand));
+  color: var(--brand-foreground);
+  box-shadow: var(--surface-shadow);
+  transition:
+    filter 150ms ease-out,
+    scale 150ms ease-out;
+}
+
+.surface-button:hover {
+  filter: brightness(1.06);
+}
+
+.surface-button:active {
+  scale: 0.97;
+}
+
+/* The focus ring is a box-shadow too, so it's added to the stack. */
+.surface-button:focus-visible {
+  box-shadow:
+    var(--surface-shadow),
+    0 0 0 4px color-mix(in oklch, var(--brand) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-button {
+    transition: none;
+  }
+
+  .surface-button:active {
+    scale: none;
+  }
+}
