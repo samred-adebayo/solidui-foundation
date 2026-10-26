@@ -1,0 +1,13 @@
+/* Shellwork's palette: an electric blue brand, lighter in dark mode with dark
+   text on it. The hero and CTA panels mix this into their deep gradients, so
+   changing these two lines recolours the whole page. */
+.page-shellwork {
+  --brand: oklch(0.52 0.21 263);
+  --brand-foreground: oklch(0.98 0.01 263);
+}
+
+.dark .page-shellwork,
+.page-shellwork .dark {
+  --brand: oklch(0.7 0.16 258);
+  --brand-foreground: oklch(0.18 0.05 263);
+}

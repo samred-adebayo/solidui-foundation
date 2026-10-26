@@ -61,4 +61,16 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "Words fade and sharpen into place, one after another, when scrolled into view.",
   },
+  {
+    name: "terminal-session",
+    title: "Terminal Session",
+    description:
+      "A terminal transcript that plays itself: commands type out, output lines appear in turn, optionally looping.",
+  },
+  {
+    name: "orbit-diagram",
+    title: "Orbit Diagram",
+    description:
+      "Outlined-circle diagrams (sequence, orbit, focus) with slow motion, for how-it-works steps.",
+  },
 ];

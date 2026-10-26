@@ -1,0 +1,44 @@
+.terminal-line[data-kind="cmd"] {
+  color: var(--foreground);
+}
+.terminal-line[data-kind="out"] {
+  color: var(--muted-foreground);
+}
+.terminal-line[data-kind="ok"] {
+  color: var(--success);
+}
+.terminal-line[data-kind="warn"] {
+  color: var(--warning);
+}
+.terminal-line[data-kind="dim"] {
+  color: color-mix(in oklch, var(--muted-foreground) 60%, transparent);
+}
+
+/* Lines keep their space while hidden, so nothing below them jumps. */
+.terminal-session[data-ready] .terminal-line-hidden {
+  visibility: hidden;
+}
+
+/* Before the script runs, hide the transcript only if a script will run to
+   play it; otherwise (no JS, or reduced motion) it stays readable. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .terminal-session:not([data-ready]) .terminal-line {
+    visibility: hidden;
+  }
+}
+
+.terminal-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: terminal-caret 1s steps(2) infinite;
+}
+
+@keyframes terminal-caret {
+  50% {
+    opacity: 0;
+  }
+}

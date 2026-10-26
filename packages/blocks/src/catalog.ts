@@ -224,6 +224,54 @@ export const BLOCKS: BlockMeta[] = [
       "One quote with its key phrase in serif beside three stacked results, divided by dashed lines.",
     category: "social-proof",
   },
+  {
+    name: "announcement-01",
+    title: "Announcement Bar",
+    description:
+      "A thin inverted bar above the navbar for one piece of news, in spaced mono capitals.",
+    category: "page-chrome",
+  },
+  {
+    name: "navbar-03",
+    title: "Minimal Developer Navbar",
+    description:
+      "A square-cornered bar with a prompt mark, centred links and one solid call to action, with a mobile sheet.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-09",
+    title: "Terminal Hero with Agent Fleet",
+    description:
+      "A centred serif headline over two deep brand-tinted panels: a terminal that plays an agent session, and a live fleet of agents.",
+    category: "hero",
+  },
+  {
+    name: "ticker-01",
+    title: "Capability Ticker",
+    description: "Capabilities in spaced mono capitals scrolling between two rules.",
+    category: "features",
+  },
+  {
+    name: "features-05",
+    title: "Sticky Intro with Terminal Cards",
+    description:
+      "A sticky serif intro beside a stack of capability cards, each with a small terminal showing it.",
+    category: "features",
+  },
+  {
+    name: "steps-01",
+    title: "How It Works with Orbit Diagrams",
+    description:
+      "An always-dark section of three numbered steps, each above an animated outlined-circle diagram.",
+    category: "features",
+  },
+  {
+    name: "cta-02",
+    title: "Install Command CTA",
+    description:
+      "A deep brand-tinted panel with a serif headline and a copyable one-line install command.",
+    category: "conversion",
+  },
 ];
 
 export type PageMeta = {
@@ -266,6 +314,24 @@ export const PAGES: PageMeta[] = [
       "pricing-01",
       "faq-01",
       "cta-01",
+      "footer-01",
+    ],
+  },
+  {
+    name: "shellwork-01",
+    title: "Developer Tool Landing Page",
+    description:
+      "A page for a CLI agent runtime: serif headlines, mono details, deep brand panels with a live terminal, and an always-dark how-it-works.",
+    blocks: [
+      "announcement-01",
+      "navbar-03",
+      "hero-09",
+      "ticker-01",
+      "logos-01",
+      "features-05",
+      "steps-01",
+      "faq-01",
+      "cta-02",
       "footer-01",
     ],
   },

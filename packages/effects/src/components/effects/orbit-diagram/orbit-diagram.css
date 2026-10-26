@@ -1,0 +1,53 @@
+.orbit-diagram .orbit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-pulse 2s ease-in-out infinite;
+}
+
+.orbit-diagram .orbit-spin {
+  transform-origin: 120px 60px;
+  animation: orbit-spin 24s linear infinite;
+}
+
+.orbit-diagram .orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-ring 2.6s ease-out infinite;
+}
+
+@keyframes orbit-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-diagram .orbit-pulse,
+  .orbit-diagram .orbit-spin,
+  .orbit-diagram .orbit-ring {
+    animation: none;
+  }
+}
