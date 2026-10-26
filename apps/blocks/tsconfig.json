@@ -16,6 +16,7 @@
       "~/*": ["./src/*"],
       "@/components/blocks/*": ["../../packages/blocks/src/components/blocks/*"],
       "@/components/effects/*": ["../../packages/effects/src/components/effects/*"],
+      "@/components/solid-charts/*": ["../../packages/charts/src/*"],
       "@/components/ui/*": ["../../packages/ui/src/components/ui/*"],
       "@/lib/utils": ["../../packages/ui/src/lib/utils.ts"]
     },

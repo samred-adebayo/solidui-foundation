@@ -28,4 +28,39 @@ export const BLOCKS: BlockMeta[] = [
       "Announcement pill, gradient headline and two calls to action over a faded grid, with a pointer spotlight and a scrolling logo row.",
     category: "hero",
   },
+  {
+    name: "hero-02",
+    title: "Split Hero with Live Dashboard",
+    description:
+      "Copy on the left, a live analytics dashboard (KPI tiles and an area chart) in an app window on the right, over a drifting fluid gradient.",
+    category: "hero",
+  },
+  {
+    name: "hero-03",
+    title: "Hero with Hub Diagram",
+    description:
+      "Centred copy above an SVG hub: sources flow through a central node to destinations along animated dashed paths.",
+    category: "hero",
+  },
+  {
+    name: "hero-04",
+    title: "Hero with Framed Product and Logos",
+    description:
+      "A tilted app window holding a real product UI (sidebar, bar chart, transactions) that fades into a row of logos.",
+    category: "hero",
+  },
+  {
+    name: "hero-05",
+    title: "Hero with Dither Field and Signup",
+    description:
+      "Left-aligned copy and an email signup over a full-bleed, slowly moving ordered-dither field in the brand colour.",
+    category: "hero",
+  },
+  {
+    name: "hero-06",
+    title: "Hero with Rulers and Measured Stats",
+    description:
+      "A measured canvas with rulers and margin guides, and stat tiles that each sit on a scale with a marker at its value.",
+    category: "hero",
+  },
 ];

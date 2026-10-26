@@ -23,6 +23,7 @@ import { BLOCKS } from "../../../packages/blocks/src/catalog.ts";
 import { EFFECTS } from "../../../packages/effects/src/catalog.ts";
 import {
   ARC_REGISTRY_URL,
+  CHARTS_REGISTRY_URL,
   REGISTRY_URL as SITE_REGISTRY_URL,
   SITE_NAME,
   SITE_URL,
@@ -78,6 +79,10 @@ function buildItem(
           regDeps.add(`${ARC_REGISTRY_URL}/${spec.split("/")[3]}.json`);
         else if (spec.startsWith("@/components/effects/"))
           regDeps.add(`${REGISTRY_URL}/${spec.split("/")[3]}.json`);
+        // `@/components/solid-charts/charts/<name>`: one item per chart, and
+        // each chart item pulls in charts-core itself.
+        else if (spec.startsWith("@/components/solid-charts/charts/"))
+          regDeps.add(`${CHARTS_REGISTRY_URL}/${spec.split("/")[4]}.json`);
         else if (spec.startsWith("@/"))
           throw new Error(`${meta.name}/${f}: no registry for "${spec}"`);
         else if (!IMPLICIT.has(packageName(spec))) deps.add(packageName(spec));

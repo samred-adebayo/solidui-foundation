@@ -1,0 +1,36 @@
+.hero-03-flow {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  animation: hero-03-flow 1.2s linear infinite;
+}
+
+.hero-03-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-03-halo 2.4s ease-out infinite;
+}
+
+@keyframes hero-03-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes hero-03-halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-03-flow,
+  .hero-03-halo {
+    animation: none;
+  }
+}

@@ -28,4 +28,25 @@ export const EFFECTS: EffectMeta[] = [
     description:
       "An endlessly scrolling row that pauses on hover and stops for reduced motion.",
   },
+  {
+    name: "fluid-gradient",
+    title: "Fluid Gradient",
+    description: "Large, blurred colour fields drifting slowly behind a section.",
+  },
+  {
+    name: "dither-background",
+    title: "Dither Background",
+    description:
+      "A moving field rendered through a 4×4 ordered dither, in the current text colour.",
+  },
+  {
+    name: "window-frame",
+    title: "Window Frame",
+    description: "App-window chrome for framing live UI instead of a screenshot.",
+  },
+  {
+    name: "ruler",
+    title: "Ruler",
+    description: "A measuring scale of minor and major ticks along one edge.",
+  },
 ];

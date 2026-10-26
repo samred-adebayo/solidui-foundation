@@ -1,0 +1,29 @@
+.fluid-gradient-field {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  opacity: 0.55;
+  filter: blur(var(--fluid-blur));
+  animation: fluid-gradient-drift var(--fluid-duration) ease-in-out infinite;
+}
+
+@keyframes fluid-gradient-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(12%, 8%) scale(1.1);
+  }
+  66% {
+    transform: translate(-8%, 14%) scale(0.95);
+  }
+  100% {
+    transform: translate(6%, -6%) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-gradient-field {
+    animation: none;
+  }
+}

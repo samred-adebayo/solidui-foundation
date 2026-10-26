@@ -47,6 +47,8 @@ export default defineConfig({
         find: /^@\/components\/effects\//,
         replacement: `${pkg("effects")}/components/effects/`,
       },
+      // The chart registry installs charts into components/solid-charts/.
+      { find: /^@\/components\/solid-charts\//, replacement: `${pkg("charts")}/` },
       { find: /^@\/components\/ui\//, replacement: `${pkg("ui")}/components/ui/` },
       { find: /^@\/lib\/utils$/, replacement: `${pkg("ui")}/lib/utils.ts` },
     ],

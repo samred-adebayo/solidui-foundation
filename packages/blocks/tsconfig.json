@@ -14,6 +14,7 @@
     "paths": {
       "@/components/blocks/*": ["./src/components/blocks/*"],
       "@/components/effects/*": ["../effects/src/components/effects/*"],
+      "@/components/solid-charts/*": ["../charts/src/*"],
       "@/components/ui/*": ["../ui/src/components/ui/*"],
       "@/lib/utils": ["../ui/src/lib/utils.ts"]
     },

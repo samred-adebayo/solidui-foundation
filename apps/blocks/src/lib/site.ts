@@ -12,3 +12,6 @@ export const REGISTRY_URL = `${SITE_URL}/r`;
 
 /** Where Solid Arc serves its items, which blocks and effects build on. */
 export const ARC_REGISTRY_URL = "https://solid-arc.brimble.app/r";
+
+/** Where Solid EvilCharts serves its items, for blocks that embed a chart. */
+export const CHARTS_REGISTRY_URL = "https://solid-evilcharts.pages.dev/r";

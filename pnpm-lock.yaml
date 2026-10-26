@@ -275,6 +275,9 @@ importers:
       '@solidui/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
+      '@solidui/charts':
+        specifier: workspace:*
+        version: link:../../packages/charts
       '@solidui/effects':
         specifier: workspace:*
         version: link:../../packages/effects
@@ -431,6 +434,9 @@ importers:
         specifier: ^1.17.0
         version: 1.61.0(solid-js@1.9.17)
     devDependencies:
+      '@solidui/charts':
+        specifier: workspace:*
+        version: link:../charts
       '@solidui/effects':
         specifier: workspace:*
         version: link:../effects

@@ -23,6 +23,7 @@
     "@solidui/ui": "workspace:*",
     "@types/node": "catalog:",
     "solid-js": "^1.9.13",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@solidui/charts": "workspace:*"
   }
 }
