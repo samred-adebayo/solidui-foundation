@@ -1,7 +1,8 @@
 /**
  * Navbar 03 — a minimal, square-cornered bar for a developer tool: a prompt
- * mark and name, centred links, and one solid call to action. Below md the
- * links move into a sheet from the right.
+ * mark and name, centred links, and one tactile brand-coloured call to action
+ * (the Surface Button look). Below md the links move into a sheet from the
+ * right.
  *
  * Use Navbar03 in your layout; Navbar03Preview only gives the catalog preview
  * a page to sit over. Placeholder links for a made-up product, Shellwork.
@@ -9,6 +10,7 @@
 import Menu from "lucide-solid/icons/menu";
 import { For } from "solid-js";
 
+import { surfaceButton } from "@/components/effects/surface-button";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -71,7 +73,7 @@ export function Navbar03() {
           </For>
         </nav>
         <Button
-          class="hidden rounded-none md:inline-flex"
+          class={`hidden rounded-none md:inline-flex ${surfaceButton}`}
           asChild={(p) => <a href="#install" {...p()} />}
         >
           Get started
@@ -111,7 +113,7 @@ export function Navbar03() {
             </nav>
             <SheetFooter>
               <Button
-                class="w-full rounded-none"
+                class={`w-full rounded-none ${surfaceButton}`}
                 asChild={(p) => <a href="#install" {...p()} />}
               >
                 Get started

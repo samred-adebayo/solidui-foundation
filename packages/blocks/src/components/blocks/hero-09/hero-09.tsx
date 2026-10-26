@@ -12,6 +12,7 @@
 import { For, type JSX } from "solid-js";
 
 import { PatternBackground } from "@/components/effects/pattern-background";
+import { surfaceButton } from "@/components/effects/surface-button";
 import {
   TerminalSession,
   type TerminalLine,
@@ -70,7 +71,7 @@ export function Hero09() {
         <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Button
             size="lg"
-            class="h-11 rounded-none px-6 text-base"
+            class={`h-11 rounded-none px-6 text-base ${surfaceButton}`}
             asChild={(p) => <a href="#install" {...p()} />}
           >
             Install Shellwork

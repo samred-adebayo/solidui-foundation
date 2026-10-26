@@ -235,7 +235,7 @@ export const BLOCKS: BlockMeta[] = [
     name: "navbar-03",
     title: "Minimal Developer Navbar",
     description:
-      "A square-cornered bar with a prompt mark, centred links and one solid call to action, with a mobile sheet.",
+      "A square-cornered bar with a prompt mark, centred links and one tactile brand-coloured call to action, with a mobile sheet.",
     category: "page-chrome",
   },
   {
