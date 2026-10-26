@@ -1,0 +1,17 @@
+/* Data running along the flow's connectors. */
+@keyframes hero-13-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.hero-13-edge {
+  stroke-dasharray: 4 6;
+  animation: hero-13-flow 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-13-edge {
+    animation: none;
+  }
+}

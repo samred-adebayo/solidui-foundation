@@ -370,6 +370,34 @@ export const BLOCKS: BlockMeta[] = [
       "A two-tone closing headline between a coral panel of incoming orders and a mint panel of the week's sales.",
     category: "conversion",
   },
+  {
+    name: "navbar-07",
+    title: "Capsule Links Navbar",
+    description:
+      "Links grouped in one muted capsule like tab chips, between the logo and a rounded call to action, with a mobile sheet.",
+    category: "page-chrome",
+  },
+  {
+    name: "hero-13",
+    title: "Gradient Panel Hero with Flow Builder",
+    description:
+      "A split headline over a big multi-colour gradient panel holding a working agent flow builder: flow tabs, selectable nodes, an inspector and live connectors.",
+    category: "hero",
+  },
+  {
+    name: "services-01",
+    title: "Numbered Service Cards",
+    description:
+      "Four numbered service cards with an icon, description and deliverable tags, lifting into the brand colour on hover.",
+    category: "features",
+  },
+  {
+    name: "stats-02",
+    title: "Big Numbers Row",
+    description:
+      "Very large numbers over short labels, split by hairlines, counting up once when scrolled into view.",
+    category: "stats",
+  },
 ];
 
 export type PageMeta = {
@@ -479,6 +507,23 @@ export const PAGES: PageMeta[] = [
       "pricing-01",
       "faq-01",
       "cta-04",
+      "footer-01",
+    ],
+  },
+  {
+    name: "lattice-01",
+    title: "AI Studio Landing Page",
+    description:
+      "A page for an AI agency: a big multi-colour gradient panel holding a working flow builder, capsule navigation, service cards and a row of big numbers.",
+    blocks: [
+      "navbar-07",
+      "hero-13",
+      "logos-01",
+      "services-01",
+      "stats-02",
+      "testimonials-01",
+      "faq-01",
+      "cta-01",
       "footer-01",
     ],
   },

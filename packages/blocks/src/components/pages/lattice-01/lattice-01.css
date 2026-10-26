@@ -1,0 +1,12 @@
+/* Lattice's palette: a magenta brand, the middle colour of the hero's
+   gradient, lighter in dark mode with dark text on it. */
+.page-lattice {
+  --brand: oklch(0.56 0.22 345);
+  --brand-foreground: oklch(0.99 0.01 345);
+}
+
+.dark .page-lattice,
+.page-lattice .dark {
+  --brand: oklch(0.72 0.17 345);
+  --brand-foreground: oklch(0.2 0.06 345);
+}
