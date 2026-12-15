@@ -7,7 +7,8 @@
     "ready": "vp check && vp run -r test && vp run -r build",
     "dev:arc": "vp run arc-docs#dev",
     "dev:charts": "vp run charts-docs#dev",
-    "dev:blocks": "vp run blocks#dev"
+    "dev:blocks": "vp run blocks#dev",
+    "prepare": "vp config"
   },
   "devDependencies": {
     "eslint-plugin-solid": "catalog:",
