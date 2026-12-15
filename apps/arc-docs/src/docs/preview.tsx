@@ -6,7 +6,7 @@
 import CheckIcon from "lucide-solid/icons/check";
 import ChevronRightIcon from "lucide-solid/icons/chevron-right";
 import CopyIcon from "lucide-solid/icons/copy";
-import { createResource, createSignal, For, type JSX, Show } from "solid-js";
+import { children, createResource, createSignal, For, type JSX, Show } from "solid-js";
 
 import { Button } from "@/components/ui/button/button";
 import {
@@ -80,6 +80,10 @@ export function PreviewPage(props: {
   children: JSX.Element;
 }) {
   const item = () => getItem(props.name);
+  // Resolve `intro` once. Reading a JSX prop builds its elements again each
+  // time, so reading it in `when` and again as the child made the client look
+  // for an element the server never sent, and hydration threw.
+  const intro = children(() => props.intro);
 
   return (
     <div class="flex max-w-3xl flex-col gap-10 p-4 sm:p-8">
@@ -87,8 +91,8 @@ export function PreviewPage(props: {
         <div>
           <h1 class="text-lg font-semibold">{item()?.title ?? props.name}</h1>
           <p class="mt-1 text-sm text-muted-foreground">{item()?.description}</p>
-          <Show when={props.intro}>
-            <p class="mt-1 text-sm text-muted-foreground">{props.intro}</p>
+          <Show when={intro()}>
+            <p class="mt-1 text-sm text-muted-foreground">{intro()}</p>
           </Show>
         </div>
         <Show when={item()}>

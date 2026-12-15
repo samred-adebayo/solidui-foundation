@@ -17,7 +17,7 @@
 import { Clipboard as ClipboardPrimitive } from "@ark-ui/solid/clipboard";
 import CheckIcon from "lucide-solid/icons/check";
 import CopyIcon from "lucide-solid/icons/copy";
-import { type ComponentProps, splitProps } from "solid-js";
+import { type ComponentProps, children, splitProps } from "solid-js";
 
 import { buttonVariants } from "@/components/ui/button/button";
 import { cn } from "@/lib/utils";
@@ -89,22 +89,25 @@ function ClipboardInput(props: ComponentProps<typeof ClipboardPrimitive.Input>) 
 /** Copy button. Swaps to a check while `copied`; pass children to override. */
 function ClipboardTrigger(props: ComponentProps<typeof ClipboardPrimitive.Trigger>) {
   const [local, rest] = splitProps(props, ["class", "children"]);
+  // Resolve children once: each read of `local.children` builds the elements
+  // again, and the extra copies break hydration when the page is server-rendered.
+  const content = children(() => local.children);
   return (
     <ClipboardPrimitive.Trigger
       data-slot="clipboard-trigger"
-      aria-label={local.children ? undefined : "Copy to clipboard"}
+      aria-label={content() ? undefined : "Copy to clipboard"}
       class={cn(
         // Icon-sized for the default glyph; regular width for custom content.
         buttonVariants({
           variant: "outline",
-          size: local.children ? "default" : "icon",
+          size: content() ? "default" : "icon",
         }),
         "data-copied:text-success",
         local.class,
       )}
       {...rest}
     >
-      {local.children ?? (
+      {content() ?? (
         <ClipboardPrimitive.Indicator copied={<CheckIcon />}>
           <CopyIcon />
         </ClipboardPrimitive.Indicator>
