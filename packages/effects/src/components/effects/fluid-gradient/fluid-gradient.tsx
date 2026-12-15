@@ -55,6 +55,7 @@ export function FluidGradient(props: FluidGradientProps) {
         "--fluid-duration": `${local.duration ?? 24}s`,
         ...(typeof local.style === "object" ? local.style : {}),
       }}
+      {...rest}
     >
       <For each={colors()}>
         {(color, i) => {
