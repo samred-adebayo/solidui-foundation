@@ -40,6 +40,7 @@ export function Badge(props: BadgeProps) {
   const [local, rest] = splitProps(props, ["class", "variant"]);
   const variant = () => local.variant ?? "default";
   return (
+    // oxlint-disable-next-line solid/reactivity -- known limit: BadgeContext carries a plain string, so a BadgeDot keeps the variant its Badge mounted with
     <BadgeContext.Provider value={variant()}>
       <span
         data-slot="badge"

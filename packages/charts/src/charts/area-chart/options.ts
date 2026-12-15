@@ -727,7 +727,7 @@ export function computePlottedTops(ctx: OptionBuildContext): Record<string, numb
   const rowTotals = isExpanded
     ? data.map((row) => seriesKeys.reduce((sum, key) => sum + (Number(row[key]) || 0), 0))
     : [];
-  const running: number[] = new Array(data.length).fill(0);
+  const running: number[] = Array.from({ length: data.length }, () => 0);
   const tops: Record<string, number[]> = {};
 
   for (const area of areas) {

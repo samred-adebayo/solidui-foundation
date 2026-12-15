@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "ready": "vp check && vp run -r test && vp run -r build",
+    "ready": "vp run -r build && vp check && vp run -r test",
     "dev:arc": "vp run arc-docs#dev",
     "dev:charts": "vp run charts-docs#dev",
     "dev:blocks": "vp run blocks#dev",

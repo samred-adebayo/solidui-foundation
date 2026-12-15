@@ -296,6 +296,7 @@ function EChartsRadarChartRoot<TData extends Record<string, unknown>>(
     if (shouldReveal) live.hasRevealed = true;
     push(animation && shouldReveal && !reduce);
 
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, keys);
       push(false);

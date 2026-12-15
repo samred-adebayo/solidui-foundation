@@ -383,6 +383,7 @@ function Anatomy() {
             <DemoStage id={demo()} />
           </div>
 
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- clears the pointer highlight; the buttons inside do the same on blur */}
           <ul
             class="border-t border-border p-3 font-mono text-xs lg:border-t-0 lg:border-l"
             aria-label="Parts"

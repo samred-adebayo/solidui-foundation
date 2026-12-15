@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import { createSignal, type JSX } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -115,6 +115,21 @@ describe("LegendIndicator variants", () => {
     expect((outline.firstElementChild as HTMLElement).className).toContain("p-[1.5px]");
     expect((solid.firstElementChild as HTMLElement).className).not.toContain("p-[");
   });
+
+  it("changes shape when the variant changes after mount", () => {
+    const [variant, setVariant] = createSignal<LegendVariant>("circle");
+    const host = mount(() => (
+      <LegendIndicator variant={variant()} dataKey="d" colorsCount={1} />
+    ));
+    const el = () => host.firstElementChild as HTMLElement;
+    expect(el().className).toContain("rounded-full");
+    expect(el().className).not.toContain("p-[");
+
+    setVariant("rounded-square-outline");
+    expect(el().className).toContain("rounded-[3px]");
+    expect(el().className).toContain("p-[1.5px]");
+    expect(el().getAttribute("style")).toContain("mask");
+  });
 });
 
 describe("LegendOverlay", () => {
@@ -197,6 +212,41 @@ describe("LegendOverlay", () => {
     expect(entry.className).toContain("cursor-pointer");
     entry.click();
     expect(onToggle).toHaveBeenCalledWith("desktop");
+  });
+
+  it("makes a clickable entry a keyboard-operable button", () => {
+    const onToggle = vi.fn();
+
+    const inert = mount(() => (
+      <LegendOverlay {...base} onToggle={onToggle} seriesKeys={["desktop"]} />
+    ));
+    const plain = inert.firstElementChild!.firstElementChild as HTMLElement;
+    expect(plain.hasAttribute("role")).toBe(false);
+    expect(plain.hasAttribute("tabindex")).toBe(false);
+    plain.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    expect(onToggle).not.toHaveBeenCalled();
+
+    const clickable = mount(() => (
+      <LegendOverlay
+        {...base}
+        isClickable
+        selectedKey="desktop"
+        onToggle={onToggle}
+        seriesKeys={["desktop", "mobile"]}
+      />
+    ));
+    const [first, second] = [...clickable.firstElementChild!.children] as HTMLElement[];
+    expect(first!.getAttribute("role")).toBe("button");
+    expect(first!.getAttribute("tabindex")).toBe("0");
+    expect(first!.getAttribute("aria-pressed")).toBe("true");
+    expect(second!.getAttribute("aria-pressed")).toBe("false");
+
+    second!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    expect(onToggle).toHaveBeenLastCalledWith("mobile");
+    first!.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    expect(onToggle).toHaveBeenLastCalledWith("desktop");
+    first!.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+    expect(onToggle).toHaveBeenCalledTimes(2);
   });
 
   it("applies the positioning style the chart passes in", () => {

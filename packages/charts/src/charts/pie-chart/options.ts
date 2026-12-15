@@ -198,6 +198,23 @@ export function buildTooltipOption(ctx: OptionBuildContext): TooltipComponentOpt
 // Pie series
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Text for a data cell shown as a sector label. A string, number, bigint or
+ * boolean prints as written. Anything else (an object, a missing cell) prints
+ * as nothing, where String() would print "[object Object]".
+ */
+function cellText(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (
+    typeof value === "number" ||
+    typeof value === "bigint" ||
+    typeof value === "boolean"
+  ) {
+    return String(value);
+  }
+  return "";
+}
+
 export function buildPieSeries(ctx: OptionBuildContext): PieSeriesOption[] {
   const { data, config, nameKey, dataKey, pie, selectedSector, legendSlot, resolved } =
     ctx;
@@ -238,14 +255,14 @@ export function buildPieSeries(ctx: OptionBuildContext): PieSeriesOption[] {
     name?: string;
     value?: unknown;
   }) => {
-    if (explicitKey) return String(data[labelParams.dataIndex]?.[explicitKey] ?? "");
+    if (explicitKey) return cellText(data[labelParams.dataIndex]?.[explicitKey]);
     if (isOutside) {
       const item = config[String(labelParams.name ?? "")];
       return typeof item?.label === "string"
         ? item.label
         : String(labelParams.name ?? "");
     }
-    return String(data[labelParams.dataIndex]?.[dataKey] ?? labelParams.value ?? "");
+    return cellText(data[labelParams.dataIndex]?.[dataKey] ?? labelParams.value);
   };
 
   return [

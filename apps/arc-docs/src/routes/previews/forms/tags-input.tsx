@@ -44,7 +44,7 @@ function BasicForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >
@@ -97,7 +97,7 @@ function RequiredForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >
@@ -158,7 +158,7 @@ function EmailListForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >
@@ -227,7 +227,7 @@ function ValidationLayersForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >
@@ -291,7 +291,7 @@ function MaxTagsForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >
@@ -353,7 +353,7 @@ function ConditionalForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-md flex-col gap-4"
     >

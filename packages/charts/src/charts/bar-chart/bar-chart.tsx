@@ -725,6 +725,7 @@ function EChartsBarChartRoot<TData extends Record<string, unknown>>(
     const revealEnabled = animation && shouldReveal && animType !== "none" && !reduce;
     push(revealEnabled);
 
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, keys);
       push(false);

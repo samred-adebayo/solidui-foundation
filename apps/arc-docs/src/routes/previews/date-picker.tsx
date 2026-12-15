@@ -246,8 +246,8 @@ function RouteComponent() {
           class="flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
-            const data = new FormData(e.currentTarget);
-            setSubmitted(String(data.get("appointment") ?? "(none)"));
+            const appointment = new FormData(e.currentTarget).get("appointment");
+            setSubmitted(typeof appointment === "string" ? appointment : "(none)");
           }}
         >
           <DatePicker

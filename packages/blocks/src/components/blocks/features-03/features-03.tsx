@@ -186,13 +186,13 @@ export function Features03() {
                 each={[
                   {
                     when: "Message mentions “refund”",
-                    then: "Assign to Billing",
+                    action: "Assign to Billing",
                     on: true,
                   },
-                  { when: "No reply for 2 hours", then: "Escalate to lead", on: true },
+                  { when: "No reply for 2 hours", action: "Escalate to lead", on: true },
                   {
                     when: "Customer is on Enterprise",
-                    then: "Set priority to High",
+                    action: "Set priority to High",
                     on: false,
                   },
                 ]}
@@ -204,7 +204,8 @@ export function Features03() {
                         <span class="font-medium text-foreground">When</span> {rule.when}
                       </p>
                       <p class="mt-1 text-muted-foreground">
-                        <span class="font-medium text-foreground">Then</span> {rule.then}
+                        <span class="font-medium text-foreground">Then</span>{" "}
+                        {rule.action}
                       </p>
                     </div>
                     <Switch defaultChecked={rule.on}>

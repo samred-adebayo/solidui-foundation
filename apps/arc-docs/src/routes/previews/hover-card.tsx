@@ -64,7 +64,11 @@ function RouteComponent() {
             Liked by{" "}
             <HoverCardTrigger
               asChild={(p) => (
-                <a href="#" class="font-medium underline underline-offset-4" {...p()}>
+                <a
+                  href="#sarah-chen"
+                  class="font-medium underline underline-offset-4"
+                  {...p()}
+                >
                   @sarah_chen
                 </a>
               )}
@@ -83,7 +87,11 @@ function RouteComponent() {
             Fast open —{" "}
             <HoverCardTrigger
               asChild={(p) => (
-                <a href="#" class="font-medium underline underline-offset-4" {...p()}>
+                <a
+                  href="#profile"
+                  class="font-medium underline underline-offset-4"
+                  {...p()}
+                >
                   hover me
                 </a>
               )}
@@ -99,7 +107,11 @@ function RouteComponent() {
             Slow open —{" "}
             <HoverCardTrigger
               asChild={(p) => (
-                <a href="#" class="font-medium underline underline-offset-4" {...p()}>
+                <a
+                  href="#profile"
+                  class="font-medium underline underline-offset-4"
+                  {...p()}
+                >
                   hover me
                 </a>
               )}
@@ -116,7 +128,7 @@ function RouteComponent() {
           <HoverCardTrigger
             asChild={(p) => (
               <a
-                href="#"
+                href="#right"
                 class="flex items-center gap-1.5 text-sm font-medium underline underline-offset-4"
                 {...p()}
               >
@@ -136,7 +148,7 @@ function RouteComponent() {
           <HoverCardTrigger
             asChild={(p) => (
               <a
-                href="#"
+                href="#above"
                 class="flex items-center gap-1.5 text-sm font-medium underline underline-offset-4"
                 {...p()}
               >
@@ -157,7 +169,7 @@ function RouteComponent() {
             Published on{" "}
             <HoverCardTrigger
               asChild={(p) => (
-                <a href="#" class="font-medium underline underline-offset-4" {...p()}>
+                <a href="#blog" class="font-medium underline underline-offset-4" {...p()}>
                   Argus Blog
                 </a>
               )}

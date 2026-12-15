@@ -195,7 +195,10 @@ function EChartsLineChartRoot<TData extends Record<string, unknown>>(
       selectedDataKey: props.defaultSelectedDataKey,
       brushFormatLabel: undefined,
       seriesKeys: [],
+      // Seeds only: the handlers effect below rewrites both before a listener can run.
+      // oxlint-disable-next-line solid/reactivity
       enableHoverHighlight: props.enableHoverHighlight,
+      // oxlint-disable-next-line solid/reactivity
       enableHoverReveal: props.enableHoverReveal,
     },
     repush: () => {},
@@ -727,6 +730,7 @@ function EChartsLineChartRoot<TData extends Record<string, unknown>>(
     push(revealEnabled);
 
     // Theme flips and resizes re-enter here without touching the reactive graph.
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, keys);
       push(false);

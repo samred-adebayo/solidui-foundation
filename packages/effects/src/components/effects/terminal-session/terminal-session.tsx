@@ -57,7 +57,7 @@ export function TerminalSession(props: TerminalSessionProps) {
   let el!: HTMLDivElement;
 
   // Until the script takes over, every line counts as shown (the no-JS view).
-  const [shown, setShown] = createSignal(local.lines.length);
+  const [shown, setShown] = createSignal(Number.POSITIVE_INFINITY);
   const [typed, setTyped] = createSignal<number | null>(null);
 
   onMount(() => {

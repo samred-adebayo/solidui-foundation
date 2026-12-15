@@ -35,14 +35,14 @@ const STEPS = [
 ];
 
 function Step(props: { index: number }) {
-  const step = STEPS[props.index]!;
+  const step = () => STEPS[props.index]!;
   return (
     <div class="relative rounded-2xl border border-border bg-background p-6 shadow-xs">
       <p class="font-mono text-[11px] tracking-[0.2em] text-brand uppercase">
         Step 0{props.index + 1}
       </p>
-      <h3 class="mt-3 text-xl font-semibold text-foreground">{step.title}</h3>
-      <p class="mt-2 text-sm text-pretty text-muted-foreground">{step.description}</p>
+      <h3 class="mt-3 text-xl font-semibold text-foreground">{step().title}</h3>
+      <p class="mt-2 text-sm text-pretty text-muted-foreground">{step().description}</p>
     </div>
   );
 }

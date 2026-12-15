@@ -101,7 +101,7 @@ function RouteComponent() {
       <Section title="As link">
         <Button
           asChild={(p) => (
-            <a href="#" {...p()}>
+            <a href="#somewhere" {...p()}>
               Go somewhere
             </a>
           )}

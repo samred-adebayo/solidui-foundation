@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/unbound-method -- `filterFn().contains` is Ark's documented idiom: useFilter() returns plain closures that its types declare with method syntax */
 import { useAsyncList } from "@ark-ui/solid/collection";
 import {
   type ComboboxInputValueChangeDetails,

@@ -23,6 +23,7 @@ function InputGroup(props: ComponentProps<"div">) {
 function InputGroupAddon(props: ComponentProps<"span">) {
   const [local, rest] = splitProps(props, ["class", "onClick"]);
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: clicking the addon focuses the input, which the keyboard reaches directly
     <span
       data-slot="input-group-addon"
       class={cn(

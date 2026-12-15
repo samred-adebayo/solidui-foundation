@@ -40,7 +40,7 @@ function MonitorNameForm() {
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        void form.handleSubmit();
       }}
       class="flex max-w-sm flex-col gap-5"
     >

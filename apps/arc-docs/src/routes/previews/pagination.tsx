@@ -14,9 +14,7 @@ import {
 import {
   Pagination,
   PaginationContext,
-  PaginationFirstTrigger,
   PaginationItems,
-  PaginationLastTrigger,
   PaginationNextTrigger,
   PaginationPrevTrigger,
   PaginationRoot,
@@ -111,7 +109,7 @@ function RouteComponent() {
   const [pageClient, setPageClient] = createSignal(1);
   const [pageSizeClient, setPageSizeClient] = createSignal(10);
   const [pageServer, setPageServer] = createSignal(1);
-  const [pageSizeServer, setPageSizeServer] = createSignal(10);
+  const [pageSizeServer] = createSignal(10);
 
   // server-side simulation
   const serverQuery = useFakeServerQuery(() => ({

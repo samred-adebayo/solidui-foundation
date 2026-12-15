@@ -92,7 +92,16 @@ export type ButtonGroupProps = ComponentProps<"div"> &
 export function ButtonGroup(props: ButtonGroupProps) {
   const [local, rest] = splitProps(props, ["class", "orientation", "variant", "size"]);
   return (
-    <ButtonContext.Provider value={{ variant: local.variant, size: local.size }}>
+    <ButtonContext.Provider
+      value={{
+        get variant() {
+          return local.variant;
+        },
+        get size() {
+          return local.size;
+        },
+      }}
+    >
       <div
         role="group"
         data-slot="button-group"

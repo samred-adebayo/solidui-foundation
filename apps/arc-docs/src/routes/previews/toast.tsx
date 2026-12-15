@@ -32,7 +32,8 @@ function Section(props: { title: string; description?: string; children: any }) 
 const uploadFile = () =>
   new Promise<void>((resolve, reject) => {
     setTimeout(() => {
-      Math.random() > 0.5 ? resolve() : reject(new Error("Upload failed"));
+      if (Math.random() > 0.5) resolve();
+      else reject(new Error("Upload failed"));
     }, 1500);
   });
 
@@ -182,7 +183,7 @@ function RouteComponent() {
                 <span>
                   View it at{" "}
                   <a
-                    href="#"
+                    href="#deployment"
                     class="underline underline-offset-2 hover:no-underline"
                     onClick={(e) => e.preventDefault()}
                   >

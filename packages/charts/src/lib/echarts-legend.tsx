@@ -45,35 +45,42 @@ export function legendOutlineStyle(key: string, colorsCount: number): JSX.CSSPro
   return { ...legendFillStyle(key, colorsCount), ...mask };
 }
 
+/** The box each variant draws. The outline variants paint through a mask. */
+const INDICATOR_SHAPES: Record<LegendVariant, { class: string; outline?: true }> = {
+  square: { class: "h-2 w-2 shrink-0" },
+  circle: { class: "h-2 w-2 shrink-0 rounded-full" },
+  "circle-outline": {
+    class: "h-2.5 w-2.5 shrink-0 rounded-full p-[1.5px]",
+    outline: true,
+  },
+  "rounded-square": { class: "h-2 w-2 shrink-0 rounded-[2px]" },
+  "rounded-square-outline": {
+    class: "h-2.5 w-2.5 shrink-0 rounded-[3px] p-[1.5px]",
+    outline: true,
+  },
+  "vertical-bar": { class: "h-3 w-1 shrink-0 rounded-[2px]" },
+  "horizontal-bar": { class: "h-1 w-3 shrink-0 rounded-[2px]" },
+};
+
 export function LegendIndicator(props: {
   variant: LegendVariant;
   dataKey: string;
   colorsCount: number;
 }): JSX.Element {
-  const fill = () => legendFillStyle(props.dataKey, props.colorsCount);
-  const outline = () => legendOutlineStyle(props.dataKey, props.colorsCount);
-
-  switch (props.variant) {
-    case "square":
-      return <div class="h-2 w-2 shrink-0" style={fill()} />;
-    case "circle":
-      return <div class="h-2 w-2 shrink-0 rounded-full" style={fill()} />;
-    case "circle-outline":
-      return (
-        <div class="h-2.5 w-2.5 shrink-0 rounded-full p-[1.5px]" style={outline()} />
-      );
-    case "vertical-bar":
-      return <div class="h-3 w-1 shrink-0 rounded-[2px]" style={fill()} />;
-    case "horizontal-bar":
-      return <div class="h-1 w-3 shrink-0 rounded-[2px]" style={fill()} />;
-    case "rounded-square-outline":
-      return (
-        <div class="h-2.5 w-2.5 shrink-0 rounded-[3px] p-[1.5px]" style={outline()} />
-      );
-    case "rounded-square":
-    default:
-      return <div class="h-2 w-2 shrink-0 rounded-[2px]" style={fill()} />;
-  }
+  // One element whose class and style follow `variant`, so the indicator
+  // changes shape when the legend's variant changes after mount.
+  const shape = () =>
+    INDICATOR_SHAPES[props.variant] ?? INDICATOR_SHAPES["rounded-square"];
+  return (
+    <div
+      class={shape().class}
+      style={
+        shape().outline
+          ? legendOutlineStyle(props.dataKey, props.colorsCount)
+          : legendFillStyle(props.dataKey, props.colorsCount)
+      }
+    />
+  );
 }
 
 export type LegendOverlayProps = {
@@ -123,12 +130,22 @@ export function LegendOverlay(props: LegendOverlayProps): JSX.Element {
             // No entrance animation here — the Recharts legend appears
             // instantly, and a fade-in reads as disconnected from the canvas
             // draw-in.
+            // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- role and tabindex are set whenever the entry is clickable
             <div
               class={`flex items-center gap-1.5 transition-opacity ${
                 !isSelected(key) ? "opacity-30" : ""
               } ${props.isClickable ? "cursor-pointer" : ""}`}
+              role={props.isClickable ? "button" : undefined}
+              tabindex={props.isClickable ? 0 : undefined}
+              aria-pressed={props.isClickable ? props.selectedKey === key : undefined}
               onClick={() => {
                 if (props.isClickable) props.onToggle(key);
+              }}
+              onKeyDown={(event) => {
+                if (!props.isClickable) return;
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                props.onToggle(key);
               }}
             >
               <LegendIndicator
