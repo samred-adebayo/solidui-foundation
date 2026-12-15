@@ -9,8 +9,8 @@ catalog:
   # Toolchain. vite-plus and the vite core alias are a pair: bump them together.
   "@types/node": ^24
   typescript: ^7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
   eslint-plugin-solid: ^0.14.5
   jsdom: ^25.0.1
 
@@ -36,11 +36,3 @@ catalog:
 
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
-allowBuilds:
-  # esbuild ships its platform binary through a postinstall script.
-  esbuild: true
