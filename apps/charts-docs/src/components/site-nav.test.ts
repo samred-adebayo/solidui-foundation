@@ -16,7 +16,7 @@ import { CHART_LINKS, OTHER_LINKS } from "./site-nav";
 const ROUTES_DIR = join(import.meta.dirname, "../routes");
 
 /** Route files that are not chart demos. */
-const NON_CHART_ROUTES = new Set(["__root", "index", "previews"]);
+const NON_CHART_ROUTES = new Set(["__root", "index"]);
 
 const entries = readdirSync(ROUTES_DIR, { withFileTypes: true });
 

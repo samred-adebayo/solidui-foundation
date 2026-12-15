@@ -33,7 +33,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
  * DOM — which is what actually breaks when vendoring across repos.
  *
  * Colour correctness is covered statically by styles/tokens.test.ts and
- * ui/vendored-tokens.test.ts. Visual confirmation is the /previews route.
+ * ui/vendored-tokens.test.ts.
  */
 
 const disposers: Array<() => void> = [];

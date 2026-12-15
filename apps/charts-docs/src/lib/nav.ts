@@ -59,12 +59,5 @@ export const CHART_LINKS: NavItem[] = [
   },
 ];
 
-/** Not a chart — the docs, and the vendored design-system component gallery. */
-export const OTHER_LINKS: NavItem[] = [
-  { to: "/docs/introduction", label: "Docs" },
-  {
-    to: "/previews",
-    label: "UI previews",
-    blurb: "The vendored shadcn-style primitives the docs chrome is built from.",
-  },
-];
+/** Not a chart — the docs. */
+export const OTHER_LINKS: NavItem[] = [{ to: "/docs/introduction", label: "Docs" }];

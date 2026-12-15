@@ -11,7 +11,7 @@ import {
 import { buildDocsIndex } from "../plugins/docs-index.ts";
 import { headFor } from "./head.ts";
 import { CHART_LINKS } from "./nav.ts";
-import { documentTitle, routeFor } from "./seo.ts";
+import { documentTitle, routeFor, type SiteRoute } from "./seo.ts";
 import { SITE_URL } from "./site.ts";
 
 /**
@@ -74,11 +74,6 @@ describe("the route table", () => {
       "docs pages missing frontmatter description",
     ).toEqual([]);
   });
-
-  it("keeps the UI gallery out of the index", () => {
-    const previews = ROUTES.find((route) => route.path === "/previews");
-    expect(previews?.indexable).toBe(false);
-  });
 });
 
 describe("titles", () => {
@@ -115,32 +110,36 @@ describe("route heads", () => {
     });
   });
 
-  it("marks a non-indexable route noindex, and leaves indexable ones unmarked", () => {
-    expect(headFor("/previews").meta).toContainEqual({
-      name: "robots",
-      content: "noindex, follow",
-    });
+  it("adds no robots tag to an indexable route", () => {
     expect(count(headFor("/").meta, "name", "robots")).toBe(0);
   });
 });
 
 describe("sitemap and robots", () => {
-  const sitemap = sitemapXml(ROUTES);
+  // No real route opts out today, so a made-up one keeps the opt-out path tested.
+  const hidden: SiteRoute = {
+    path: "/hidden",
+    title: "Hidden",
+    description: "A page that opted out of the index.",
+    indexable: false,
+  };
+  const routes = [...ROUTES, hidden];
+  const sitemap = sitemapXml(routes);
 
   it("lists every indexable route, absolutely", () => {
-    for (const route of ROUTES.filter((r) => r.indexable)) {
+    for (const route of routes.filter((r) => r.indexable)) {
       expect(sitemap).toContain(`<loc>${SITE_URL}${route.path}</loc>`);
     }
   });
 
   it("lists nothing that opted out", () => {
-    expect(sitemap).not.toContain("/previews");
+    expect(sitemap).not.toContain("/hidden");
   });
 
   it("points robots.txt at the sitemap and disallows the opt-outs", () => {
-    const robots = robotsTxt(ROUTES);
+    const robots = robotsTxt(routes);
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
-    expect(robots).toContain("Disallow: /previews");
+    expect(robots).toContain("Disallow: /hidden");
   });
 });
 

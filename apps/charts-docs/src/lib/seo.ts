@@ -10,7 +10,7 @@
  * Google's first pass all read the HTML as served, so a page whose head is not
  * in that HTML unfurls as a bare title with no description and no image.
  */
-import { CHART_LINKS, OTHER_LINKS } from "./nav.ts";
+import { CHART_LINKS } from "./nav.ts";
 import { SITE_NAME, SITE_TAGLINE } from "./site.ts";
 
 /** The subset of a docs-index entry this module needs. */
@@ -62,16 +62,7 @@ export function siteRoutes(docs: DocsMeta[]): SiteRoute[] {
     indexable: true,
   }));
 
-  // `/previews` is a gallery of vendored UI primitives — useful to us, not
-  // something anyone should land on from a search for Solid charts.
-  const previews = OTHER_LINKS.filter((item) => item.to === "/previews").map((item) => ({
-    path: item.to,
-    title: item.label,
-    description: item.blurb ?? SITE_TAGLINE,
-    indexable: false,
-  }));
-
-  return [home, ...docsRoutes, ...chartRoutes, ...previews];
+  return [home, ...docsRoutes, ...chartRoutes];
 }
 
 /**
