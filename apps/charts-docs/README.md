@@ -88,7 +88,8 @@ pnpm lint
 
 ### Node version
 
-`.node-version` pins 24.12.0, and `engines` sets the real floor at **22.18.0**.
+`devEngines.runtime` in the root `package.json` pins Node ^26, which `vp` downloads on
+install. The real floor is **22.18.0**.
 
 That floor is not arbitrary: `scripts/build-seo.mts` imports `../src/lib/seo.ts` and two
 other `.ts` files directly, so `node` has to strip the types itself. Native type stripping
