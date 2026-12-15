@@ -217,8 +217,8 @@ function RouteComponent() {
           class="flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
-            const data = new FormData(e.currentTarget);
-            setSubmitted(String(data.get("accent") ?? "(none)"));
+            const accent = new FormData(e.currentTarget).get("accent");
+            setSubmitted(typeof accent === "string" ? accent : "(none)");
           }}
         >
           <ColorPicker

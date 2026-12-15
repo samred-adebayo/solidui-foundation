@@ -183,7 +183,7 @@ function RouteComponent() {
                 <span>
                   View it at{" "}
                   <a
-                    href="#"
+                    href="#deployment"
                     class="underline underline-offset-2 hover:no-underline"
                     onClick={(e) => e.preventDefault()}
                   >
