@@ -102,6 +102,10 @@ type CommandContextValue = {
   loading: () => boolean;
   shouldFilter: () => boolean;
   disablePointerSelection: () => boolean;
+  /** Id of the CommandList element, for CommandInput's `aria-controls`. */
+  listId: () => string;
+  /** CommandList reports an `id` passed by the caller, which then wins. */
+  setListId: (id: string | undefined) => void;
 };
 
 const CommandCtx = createContext<CommandContextValue | undefined>();
@@ -179,6 +183,8 @@ function Command(props: CommandProps) {
     });
   };
   const [query, setQuery] = createSignal("");
+  const defaultListId = `command-list-${createUniqueId()}`;
+  const [customListId, setListId] = createSignal<string>();
   // Initial value (if controlled) is applied by the sync effect below, which
   // runs on mount before paint — so start null and let it populate.
   const [highlighted, setHighlighted] = createSignal<string | null>(null);
@@ -221,10 +227,6 @@ function Command(props: CommandProps) {
     onCleanup(() => cancelAnimationFrame(raf));
   });
 
-  const filterFn =
-    props.filter ??
-    ((label: string, q: string, keywords?: string[]) => commandScore(label, q, keywords));
-
   // Visibility = matches the query (or no query, or filtering is off). Disabled
   // is a SEPARATE dimension — disabled items still render, greyed and skipped
   // by keyboard nav. `orderedValues` is DOM order, so `visibleValues` reflects
@@ -233,10 +235,11 @@ function Command(props: CommandProps) {
     const q = query();
     const ordered = orderedValues();
     if (!q || !shouldFilter()) return ordered;
+    const score = props.filter ?? commandScore;
     return ordered.filter((v) => {
       const item = registry.get(v);
       if (!item) return false;
-      return filterFn(item.label, q, item.keywords) > 0;
+      return score(item.label, q, item.keywords) > 0;
     });
   });
 
@@ -315,6 +318,8 @@ function Command(props: CommandProps) {
     setHighlighted,
     ready,
     loading: () => props.loading ?? false,
+    listId: () => customListId() ?? defaultListId,
+    setListId,
     shouldFilter,
     disablePointerSelection: () => props.disablePointerSelection ?? false,
   };
@@ -430,6 +435,7 @@ function Command(props: CommandProps) {
 
   return (
     <CommandCtx.Provider value={ctx}>
+      {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- keys typed in CommandInput bubble here; the wrapper itself is never focused */}
       <div
         data-slot="command"
         class={cn(
@@ -461,6 +467,7 @@ function CommandInput(props: ComponentProps<"input">) {
         type="text"
         role="combobox"
         aria-expanded="true"
+        aria-controls={ctx.listId()}
         autocomplete="off"
         autocorrect="off"
         spellcheck={false}
@@ -483,9 +490,13 @@ function CommandInput(props: ComponentProps<"input">) {
 // ─── CommandList ──────────────────────────────────────────────────────────────
 
 function CommandList(props: ComponentProps<"div">) {
-  const [local, rest] = splitProps(props, ["class", "children"]);
+  const [local, rest] = splitProps(props, ["class", "children", "id"]);
+  const ctx = useCommandCtx();
   let wrapperRef: HTMLDivElement | undefined;
   let sizerRef: HTMLDivElement | undefined;
+
+  // CommandInput points `aria-controls` at this element. An `id` passed here wins.
+  createEffect(() => ctx.setListId(local.id));
 
   // Publish the intrinsic content height as `--cmdk-list-height` so consumers
   // can animate the list container (e.g. `height: var(--cmdk-list-height)`).
@@ -512,6 +523,7 @@ function CommandList(props: ComponentProps<"div">) {
   return (
     <div
       ref={wrapperRef}
+      id={ctx.listId()}
       data-slot="command-list"
       role="listbox"
       class={cn(
@@ -657,6 +669,7 @@ function CommandItem(props: CommandItemProps) {
   // CSS-hide, not <Show> — see file header. forceMount keeps it visible even
   // when filtered out (you'd prune it yourself if you didn't want it).
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- focus stays in CommandInput; Command's key handler moves the highlight and selects with Enter
     <div
       ref={itemRef}
       data-slot="command-item"
