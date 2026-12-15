@@ -1,5 +1,11 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, type ComponentProps, splitProps, useContext } from "solid-js";
+import {
+  type Accessor,
+  createContext,
+  type ComponentProps,
+  splitProps,
+  useContext,
+} from "solid-js";
 
 import { Spinner } from "@/components/ui/spinner/spinner";
 import { cn } from "@/lib/utils";
@@ -31,7 +37,10 @@ export const badgeVariants = cva(
 export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 export type BadgeVariant = NonNullable<BadgeVariantProps["variant"]>;
 
-const BadgeContext = createContext<BadgeVariant>("default");
+// An accessor, not the string: a provider reads its value once, so a plain
+// string would freeze the variant a BadgeDot sees at the one Badge mounted with.
+const defaultVariant: Accessor<BadgeVariant> = () => "default";
+const BadgeContext = createContext(defaultVariant);
 const useBadgeVariant = () => useContext(BadgeContext);
 
 export type BadgeProps = ComponentProps<"span"> & BadgeVariantProps;
@@ -40,8 +49,7 @@ export function Badge(props: BadgeProps) {
   const [local, rest] = splitProps(props, ["class", "variant"]);
   const variant = () => local.variant ?? "default";
   return (
-    // oxlint-disable-next-line solid/reactivity -- known limit: BadgeContext carries a plain string, so a BadgeDot keeps the variant its Badge mounted with
-    <BadgeContext.Provider value={variant()}>
+    <BadgeContext.Provider value={variant}>
       <span
         data-slot="badge"
         class={cn(badgeVariants({ variant: local.variant }), local.class)}
@@ -64,7 +72,7 @@ export type BadgeDotProps = ComponentProps<"span"> & {
 export function BadgeDot(props: BadgeDotProps) {
   const [local, rest] = splitProps(props, ["class", "variant"]);
   const ctxVariant = useBadgeVariant();
-  const variant = () => local.variant ?? ctxVariant;
+  const variant = () => local.variant ?? ctxVariant();
   const dotClass = () => DOT_CLASSES[variant()] ?? "bg-current";
   return (
     <span
