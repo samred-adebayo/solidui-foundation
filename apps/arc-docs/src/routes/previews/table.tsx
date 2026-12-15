@@ -171,6 +171,7 @@ function RouteComponent() {
   const sorted = createMemo(() => {
     const k = sortKey();
     if (!k) return monitors;
+    const dir = sortDir();
     return [...monitors].sort((a, b) => {
       const av = a[k];
       const bv = b[k];
@@ -178,7 +179,7 @@ function RouteComponent() {
         typeof av === "number" && typeof bv === "number"
           ? av - bv
           : String(av).localeCompare(String(bv));
-      return sortDir() === "asc" ? cmp : -cmp;
+      return dir === "asc" ? cmp : -cmp;
     });
   });
 
