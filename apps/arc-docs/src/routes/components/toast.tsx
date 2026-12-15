@@ -1,0 +1,358 @@
+import { createFileRoute } from "@tanstack/solid-router";
+import ExternalLinkIcon from "lucide-solid/icons/external-link";
+import SparklesIcon from "lucide-solid/icons/sparkles";
+import UndoIcon from "lucide-solid/icons/undo";
+import { createSignal } from "solid-js";
+
+import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
+import { Example, PreviewPage } from "@/docs/preview";
+
+export const Route = createFileRoute("/components/toast")({
+  component: RouteComponent,
+});
+
+// Simulated async operation — resolves or rejects randomly after a delay
+const uploadFile = () =>
+  new Promise<void>((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() > 0.5) resolve();
+      else reject(new Error("Upload failed"));
+    }, 1500);
+  });
+
+function RouteComponent() {
+  const [updateId, setUpdateId] = createSignal<string | undefined>();
+
+  return (
+    <PreviewPage
+      name="toast"
+      intro={
+        <>
+          The Toaster mounts once in{" "}
+          <code class="rounded bg-muted px-1 py-0.5 text-xs">__root.tsx</code>; toggle{" "}
+          <strong>richColors</strong> there for the bolder variant.
+        </>
+      }
+    >
+      {/* ── Basic ─────────────────────────────────────────────────────────── */}
+      <Example class="flex flex-wrap gap-2" title="Basic">
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.create({
+              title: "Scheduled for tomorrow",
+              description: "Your meeting has been scheduled for 10am.",
+            })
+          }
+        >
+          Default
+        </Button>
+        <Button variant="outline" onClick={() => toast.create({ title: "Just a title" })}>
+          Title only
+        </Button>
+      </Example>
+
+      {/* ── Types ─────────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Types"
+        description="success · error · warning · info · loading — each gets a matching icon."
+      >
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.success({
+              title: "Changes saved",
+              description: "Your monitor configuration has been updated.",
+              duration: Infinity,
+            })
+          }
+        >
+          Success
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.error({
+              title: "Couldn't save",
+              description: "The server rejected your changes. Please retry.",
+            })
+          }
+        >
+          Error
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.warning({
+              title: "Low quota",
+              description: "You've used 90% of your monthly check budget.",
+            })
+          }
+        >
+          Warning
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.info({
+              title: "Update available",
+              description: "Version 0.3.0 is ready to deploy.",
+            })
+          }
+        >
+          Info
+        </Button>
+      </Example>
+
+      {/* ── Promise ───────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Promise"
+        description="One call covers loading → success/error transitions. The killer feature for mutations."
+      >
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.promise(uploadFile(), {
+              loading: {
+                title: "Uploading...",
+                description: "Sending your file to the server.",
+              },
+              success: {
+                title: "Upload complete",
+                description: "Your file is now live.",
+              },
+              error: {
+                title: "Upload failed",
+                description: "Try again in a moment.",
+              },
+            })
+          }
+        >
+          Run promise (50/50)
+        </Button>
+      </Example>
+
+      {/* ── Rich content (JSX in title/description/action) ───────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Rich content"
+        description="title, description, and action.label all render whatever you pass — strings or JSX. Cast as any to satisfy Ark's string-only types."
+      >
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.success({
+              title: (
+                <span class="inline-flex items-center gap-1.5">
+                  <SparklesIcon class="size-3.5" />
+                  Welcome back, Samuel
+                </span>
+              ) as any,
+              description: (
+                <span>
+                  You have <strong>3 monitors</strong> reporting in.
+                </span>
+              ) as any,
+            })
+          }
+        >
+          Title with icon
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.info({
+              title: "Deployment complete",
+              description: (
+                <span>
+                  View it at{" "}
+                  <a
+                    href="#deployment"
+                    class="underline underline-offset-2 hover:no-underline"
+                    onClick={(e) => e.preventDefault()}
+                  >
+                    example.com/v0.3
+                  </a>
+                </span>
+              ) as any,
+            })
+          }
+        >
+          Description with link
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.create({
+              title: "Monitor deleted",
+              description: (
+                <span class="font-mono text-xs">api.example.com/health</span>
+              ) as any,
+              action: {
+                label: (
+                  <span class="inline-flex items-center gap-1">
+                    <UndoIcon class="size-3" />
+                    Undo
+                  </span>
+                ) as any,
+                onClick: () => toast.success({ title: "Restored" }),
+              },
+            })
+          }
+        >
+          Action with icon
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.create({
+              title: (
+                <span class="inline-flex items-center gap-1.5">
+                  New release
+                  <span class="rounded bg-foreground/10 px-1.5 py-0.5 text-xs font-medium">
+                    v0.3.0
+                  </span>
+                </span>
+              ) as any,
+              description: "Includes the new dashboard view.",
+              action: {
+                label: (
+                  <span class="inline-flex items-center gap-1">
+                    Open
+                    <ExternalLinkIcon class="size-3" />
+                  </span>
+                ) as any,
+                onClick: () => console.log("open release"),
+              },
+            })
+          }
+        >
+          Inline badge in title
+        </Button>
+      </Example>
+
+      {/* ── Action ────────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Action"
+        description="Add an action button — perfect for Undo or View patterns."
+      >
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.create({
+              title: "Monitor deleted",
+              description: "api.example.com/health was removed.",
+              type: "info",
+              action: {
+                label: "Undo",
+                onClick: () => {
+                  toast.success({ title: "Restored" });
+                },
+              },
+            })
+          }
+        >
+          Delete with Undo
+        </Button>
+      </Example>
+
+      {/* ── Update ────────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Update"
+        description="Start as loading, then update in place — useful when you have your own progress signals."
+      >
+        <Button
+          variant="outline"
+          onClick={() =>
+            setUpdateId(
+              toast.create({
+                title: "Sending invitation...",
+                description: "Please wait.",
+                type: "loading",
+              }),
+            )
+          }
+        >
+          Start loading
+        </Button>
+        <Button
+          variant="outline"
+          disabled={!updateId()}
+          onClick={() => {
+            const id = updateId();
+            if (!id) return;
+            toast.update(id, {
+              title: "Invitation sent",
+              description: "samuel@example.com will get an email shortly.",
+              type: "success",
+            });
+            setUpdateId(undefined);
+          }}
+        >
+          Mark complete
+        </Button>
+      </Example>
+
+      {/* ── Duration ──────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Duration"
+        description="Use Infinity to keep the toast until manually dismissed."
+      >
+        <Button
+          variant="outline"
+          onClick={() => toast.create({ title: "Quick (1s)", duration: 1000 })}
+        >
+          1s
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => toast.create({ title: "Default (~5s)" })}
+        >
+          Default
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.create({
+              title: "Sticky",
+              description: "Won't auto-dismiss — click X to close.",
+              duration: Infinity,
+            })
+          }
+        >
+          Sticky (∞)
+        </Button>
+      </Example>
+
+      {/* ── Stacking ──────────────────────────────────────────────────────── */}
+      <Example
+        class="flex flex-wrap gap-2"
+        title="Stacking"
+        description="Max is set to 5. Fire 7 to see queueing — extras appear as previous ones dismiss."
+      >
+        <Button
+          variant="outline"
+          onClick={() => {
+            for (let i = 1; i <= 7; i++) {
+              toast.info({
+                title: `Notification ${i}`,
+                description: `Item ${i} of 7.`,
+              });
+            }
+          }}
+        >
+          Fire 7 toasts
+        </Button>
+        <Button variant="ghost" onClick={() => toast.dismiss()}>
+          Dismiss all
+        </Button>
+      </Example>
+    </PreviewPage>
+  );
+}

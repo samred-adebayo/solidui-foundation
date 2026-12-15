@@ -1,6 +1,6 @@
 /**
  * Docs-side view of registry.json — the single source of truth for which
- * components exist. Drives the sidebar, the landing page and preview headers.
+ * components exist. Drives the sidebar, the landing page and the component pages.
  */
 import registry from "@solidui/ui/registry.json";
 
@@ -50,6 +50,11 @@ export const catalogByCategory = (Object.keys(categoryLabels) as Category[])
   }))
   .filter((group) => group.items.length > 0);
 
+/** Every component in the order the sidebar lists them. */
+export const catalogInOrder: CatalogItem[] = catalogByCategory.flatMap(
+  (group) => group.items,
+);
+
 export function getItem(name: string): CatalogItem | undefined {
   return catalog.find((item) => item.name === name);
 }
@@ -79,4 +84,4 @@ export async function loadSource(path: string): Promise<string> {
   return load ? load() : "";
 }
 
-export const previewPath = (name: string): string => `/previews/${name}`;
+export const componentPath = (name: string): string => `/components/${name}`;

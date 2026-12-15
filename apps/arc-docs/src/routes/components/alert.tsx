@@ -1,0 +1,119 @@
+import { createFileRoute } from "@tanstack/solid-router";
+import CheckCircle2Icon from "lucide-solid/icons/circle-check";
+import InfoIcon from "lucide-solid/icons/info";
+import TerminalIcon from "lucide-solid/icons/terminal";
+import AlertTriangleIcon from "lucide-solid/icons/triangle-alert";
+
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Example, PreviewPage } from "@/docs/preview";
+
+export const Route = createFileRoute("/components/alert")({
+  component: RouteComponent,
+});
+
+function RouteComponent() {
+  return (
+    <PreviewPage
+      name="alert"
+      intro={
+        <>
+          Inline contextual feedback. Children can be in any order — icon, title,
+          description, action — the grid arranges them.
+        </>
+      }
+    >
+      {/* ── Default ───────────────────────────────────────────────────────── */}
+      <Example fill title="Default">
+        <Alert>
+          <TerminalIcon />
+          <AlertTitle>Heads up!</AlertTitle>
+          <AlertDescription>
+            You can add components and dependencies to your app using the CLI.
+          </AlertDescription>
+        </Alert>
+      </Example>
+
+      {/* ── Without icon ──────────────────────────────────────────────────── */}
+      <Example
+        fill
+        title="Without icon"
+        description="The icon column collapses when no svg child is present."
+      >
+        <Alert>
+          <AlertTitle>Update available</AlertTitle>
+          <AlertDescription>Version 1.2.0 is ready to install.</AlertDescription>
+        </Alert>
+      </Example>
+
+      {/* ── Title only ────────────────────────────────────────────────────── */}
+      <Example fill title="Title only">
+        <Alert>
+          <CheckCircle2Icon />
+          <AlertTitle>Changes saved.</AlertTitle>
+        </Alert>
+      </Example>
+
+      {/* ── With action ───────────────────────────────────────────────────── */}
+      <Example
+        fill
+        title="With action"
+        description="Action sits in the last column, vertically centered. Long titles wrap naturally."
+      >
+        <Alert>
+          <InfoIcon />
+          <AlertTitle>New monitor detected</AlertTitle>
+          <AlertDescription>
+            A new endpoint was added to your account. Enable monitoring to start tracking
+            uptime.
+          </AlertDescription>
+          <AlertAction>
+            <Button variant="outline" size="sm">
+              Enable
+            </Button>
+          </AlertAction>
+        </Alert>
+      </Example>
+
+      {/* ── Destructive ───────────────────────────────────────────────────── */}
+      <Example fill title="Destructive">
+        <Alert variant="destructive">
+          <AlertTriangleIcon />
+          <AlertTitle>Monitor is down</AlertTitle>
+          <AlertDescription>
+            api.example.com hasn't responded in 8 minutes. Last successful check was at
+            14:32.
+          </AlertDescription>
+          <AlertAction>
+            <Button variant="outline" size="sm">
+              Investigate
+            </Button>
+          </AlertAction>
+        </Alert>
+      </Example>
+
+      {/* ── Long content wrapping with action ─────────────────────────────── */}
+      <Example
+        fill
+        title="Long title with action"
+        description="Demonstrates the flex/grid layout — action stays put, title wraps cleanly without being hidden behind the button."
+      >
+        <Alert>
+          <InfoIcon />
+          <AlertTitle>
+            This is a deliberately long title that should wrap nicely without being
+            overlapped by the action button on the right
+          </AlertTitle>
+          <AlertDescription>
+            Notice how the action stays in its column regardless of title length.
+          </AlertDescription>
+          <AlertAction>
+            <Button variant="outline" size="sm">
+              OK
+            </Button>
+          </AlertAction>
+        </Alert>
+      </Example>
+    </PreviewPage>
+  );
+}

@@ -26,7 +26,7 @@ type FooterLink = { label: string; path: string };
 /** Pages worth a footer link on each site. Each path must exist on that site. */
 const SECTION_LINKS: Record<SectionId, FooterLink[]> = {
   components: [
-    { label: "All components", path: "/previews" },
+    { label: "All components", path: "/components" },
     { label: "Installation", path: "/docs/installation" },
     { label: "Theming", path: "/docs/theming" },
     { label: "Composition", path: "/docs/composition" },

@@ -23,7 +23,7 @@ export function SiteHeader(props: { contained?: boolean }) {
           <Link to="/docs" class={siteNavLinkClass}>
             Docs
           </Link>
-          <Link to="/previews" class={siteNavLinkClass}>
+          <Link to="/components" class={siteNavLinkClass}>
             All components
           </Link>
         </>

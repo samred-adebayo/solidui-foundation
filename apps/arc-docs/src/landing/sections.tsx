@@ -36,7 +36,7 @@ function Count(props: { value: number; children: JSX.Element }) {
 export function FamilyCounts() {
   return (
     <div class="grid grid-cols-2 *:min-w-0 lg:grid-cols-4">
-      <Link to="/previews" class={`${cellClass} border-r border-b lg:border-b-0`}>
+      <Link to="/components" class={`${cellClass} border-r border-b lg:border-b-0`}>
         <Count value={catalog.length}>components, each with live examples</Count>
       </Link>
       <a

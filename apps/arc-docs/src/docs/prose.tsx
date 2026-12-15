@@ -6,14 +6,8 @@ import { type JSX, Show } from "solid-js";
 
 import { cn } from "@/lib/utils";
 
-import { CodeBlock } from "./preview";
-
-export const docsNav: { to: string; title: string }[] = [
-  { to: "/docs", title: "Introduction" },
-  { to: "/docs/installation", title: "Installation" },
-  { to: "/docs/theming", title: "Theming" },
-  { to: "/docs/composition", title: "Composition" },
-];
+import { CodeBlock } from "./code";
+import { guides as docsNav } from "./side-nav";
 
 export function DocPage(props: {
   path: string;
@@ -43,7 +37,7 @@ export function DocPage(props: {
         <Show
           when={next()}
           fallback={
-            <Link to="/previews" class="text-muted-foreground hover:text-foreground">
+            <Link to="/components" class="text-muted-foreground hover:text-foreground">
               Next: <span class="font-medium text-foreground">Components</span>
             </Link>
           }

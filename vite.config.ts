@@ -128,7 +128,7 @@ export default defineConfig({
         files: [
           "packages/blocks/src/components/blocks/**",
           "apps/blocks/src/components/**",
-          "apps/arc-docs/src/routes/previews/**",
+          "apps/arc-docs/src/routes/components/**",
         ],
         rules: { "jsx-a11y/anchor-has-content": "off" },
       },

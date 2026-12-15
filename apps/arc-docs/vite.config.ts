@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -5,13 +6,52 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
-const ui = fileURLToPath(new URL("../../packages/ui/src", import.meta.url));
-const effects = fileURLToPath(new URL("../../packages/effects/src", import.meta.url));
+import { exampleCode } from "./plugins/example-code.ts";
+
+const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+const ui = here("../../packages/ui/src");
+const effects = here("../../packages/effects/src");
+
+// Component pages moved from /previews to /components. Nothing links to the
+// old addresses any more, so the crawl would never find them: list them, and
+// src/routes/previews/$.tsx builds each as a page that forwards.
+const registry = JSON.parse(
+  readFileSync(here("../../packages/ui/registry.json"), "utf8"),
+) as {
+  items: { name: string; type: string }[];
+};
+const formExamples = [
+  "basic",
+  "validation-timing",
+  "custom-controls",
+  "select",
+  "date-picker",
+  "tags-input",
+  "array-fields",
+  "async-validation",
+  "slider",
+  "file-upload",
+];
+const movedPages = [
+  "/previews",
+  ...registry.items
+    .filter((item) => item.type === "registry:ui")
+    .map((item) => `/previews/${item.name}`),
+  "/previews/forms",
+  ...formExamples.map((name) => `/previews/forms/${name}`),
+].map((path) => ({ path }));
 
 export default defineConfig({
   plugins: lazyPlugins(() => [
+    // Before everything else: it reads the pages as they are written.
+    exampleCode({
+      routes: here("./src/routes/components"),
+      components: `${ui}/components/ui`,
+      registry: here("./public/r"),
+    }),
     tailwindcss(),
     tanstackStart({
+      pages: movedPages,
       // Every page is static, so the build writes HTML for each one and the
       // site deploys as plain files (dist/client). Routes are discovered from
       // the route tree, and links found in the rendered HTML are followed too,
@@ -50,7 +90,7 @@ export default defineConfig({
       { find: /^@\/lib\/utils$/, replacement: `${ui}/lib/utils.ts` },
       {
         find: /^@\//,
-        replacement: `${fileURLToPath(new URL("./src", import.meta.url))}/`,
+        replacement: `${here("./src")}/`,
       },
     ],
   },

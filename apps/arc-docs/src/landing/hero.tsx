@@ -56,10 +56,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
-import { catalog, catalogByCategory, previewPath } from "@/docs/registry";
+import { InstallCommand } from "@/docs/install-command";
+import { catalog, catalogByCategory, componentPath } from "@/docs/registry";
 import { cn } from "@/lib/utils";
-
-import { InstallCommand } from "./install-command";
 
 export function Hero() {
   return (
@@ -90,7 +89,7 @@ export function Hero() {
             variant="outline"
             size="lg"
             asChild={(p) => (
-              <Link to="/previews" {...p()}>
+              <Link to="/components" {...p()}>
                 Browse {catalog.length} components
               </Link>
             )}
@@ -144,7 +143,7 @@ function Cell(props: {
         <For each={props.uses}>
           {(name) => (
             <Link
-              to={previewPath(name)}
+              to={componentPath(name)}
               class="underline-offset-4 hover:text-foreground hover:underline"
             >
               {name}
@@ -251,7 +250,7 @@ function ComponentSearch() {
                   <CommandItem
                     value={item.name}
                     label={item.title}
-                    onSelect={() => navigate({ to: previewPath(item.name) })}
+                    onSelect={() => navigate({ to: componentPath(item.name) })}
                   >
                     {item.title}
                   </CommandItem>

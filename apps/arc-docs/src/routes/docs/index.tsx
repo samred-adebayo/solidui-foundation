@@ -35,7 +35,7 @@ function Introduction() {
       <H2 id="what-you-get">What you get</H2>
       <List>
         <li>
-          <Link to="/previews" class="font-medium underline underline-offset-4">
+          <Link to="/components" class="font-medium underline underline-offset-4">
             {catalog.length} components
           </Link>{" "}
           — forms, overlays, navigation, layout, feedback and chat — each with a live

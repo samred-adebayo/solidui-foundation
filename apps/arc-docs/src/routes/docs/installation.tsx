@@ -129,7 +129,7 @@ npm install tailwindcss @tailwindcss/vite`}
       </P>
       <P>
         Every component's command is on its page under{" "}
-        <Link to="/previews" class="font-medium underline underline-offset-4">
+        <Link to="/components" class="font-medium underline underline-offset-4">
           Components
         </Link>
         .
