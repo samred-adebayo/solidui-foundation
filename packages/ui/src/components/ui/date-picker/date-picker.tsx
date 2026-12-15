@@ -40,7 +40,14 @@ import { DatePicker as DatePickerPrimitive } from "@ark-ui/solid/date-picker";
 import CalendarIcon from "lucide-solid/icons/calendar";
 import ChevronLeftIcon from "lucide-solid/icons/chevron-left";
 import ChevronRightIcon from "lucide-solid/icons/chevron-right";
-import { type ComponentProps, type JSX, Index, Show, splitProps } from "solid-js";
+import {
+  type ComponentProps,
+  type JSX,
+  Index,
+  Show,
+  children,
+  splitProps,
+} from "solid-js";
 import { Portal } from "solid-js/web";
 
 import { cn } from "@/lib/utils";
@@ -602,11 +609,21 @@ function DatePicker(props: DatePickerProps) {
   ]);
   const isRange = () => local.selectionMode === "range";
 
+  // Resolve `label` once, inside the root. Reading a JSX prop builds its
+  // elements again each time, and the extra copy breaks hydration when an
+  // element is passed as the label on a server-rendered page.
+  const Label = () => {
+    const label = children(() => local.label);
+    return (
+      <Show when={label()}>
+        <DatePickerLabel>{label()}</DatePickerLabel>
+      </Show>
+    );
+  };
+
   return (
     <DatePickerRoot selectionMode={local.selectionMode} inline={local.inline} {...rest}>
-      <Show when={local.label}>
-        <DatePickerLabel>{local.label}</DatePickerLabel>
-      </Show>
+      <Label />
 
       <Show when={!local.inline}>
         <DatePickerControl>

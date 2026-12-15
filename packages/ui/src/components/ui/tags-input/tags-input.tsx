@@ -44,7 +44,14 @@
  */
 import { TagsInput as TagsInputPrimitive } from "@ark-ui/solid/tags-input";
 import XIcon from "lucide-solid/icons/x";
-import { type ComponentProps, type JSX, Index, Show, splitProps } from "solid-js";
+import {
+  type ComponentProps,
+  type JSX,
+  Index,
+  Show,
+  children,
+  splitProps,
+} from "solid-js";
 
 import { cn } from "@/lib/utils";
 
@@ -267,11 +274,21 @@ function TagsInput(props: TagsInputProps) {
     "showClear",
     "renderTag",
   ]);
+  // Resolve `label` once, inside the root. Reading a JSX prop builds its
+  // elements again each time, and the extra copy breaks hydration when an
+  // element is passed as the label on a server-rendered page.
+  const Label = () => {
+    const label = children(() => local.label);
+    return (
+      <Show when={label()}>
+        <TagsInputLabel>{label()}</TagsInputLabel>
+      </Show>
+    );
+  };
+
   return (
     <TagsInputRoot {...rest}>
-      <Show when={local.label}>
-        <TagsInputLabel>{local.label}</TagsInputLabel>
-      </Show>
+      <Label />
       <TagsInputControl>
         <TagsInputContext>
           {(api) => (

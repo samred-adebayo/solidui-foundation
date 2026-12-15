@@ -44,7 +44,7 @@
 import { ColorPicker as ColorPickerPrimitive } from "@ark-ui/solid/color-picker";
 import CheckIcon from "lucide-solid/icons/check";
 import PipetteIcon from "lucide-solid/icons/pipette";
-import { type ComponentProps, type JSX, For, Show, splitProps } from "solid-js";
+import { type ComponentProps, type JSX, For, Show, children, splitProps } from "solid-js";
 import { Portal } from "solid-js/web";
 
 import { cn } from "@/lib/utils";
@@ -557,11 +557,21 @@ function ColorPicker(props: ColorPickerProps) {
     </>
   );
 
+  // Resolve `label` once, inside the root. Reading a JSX prop builds its
+  // elements again each time, and the extra copy breaks hydration when an
+  // element is passed as the label on a server-rendered page.
+  const Label = () => {
+    const label = children(() => local.label);
+    return (
+      <Show when={label()}>
+        <ColorPickerLabel>{label()}</ColorPickerLabel>
+      </Show>
+    );
+  };
+
   return (
     <ColorPickerRoot inline={local.inline} {...rest}>
-      <Show when={local.label}>
-        <ColorPickerLabel>{local.label}</ColorPickerLabel>
-      </Show>
+      <Label />
 
       <Show when={!local.inline}>
         <ColorPickerControl>
