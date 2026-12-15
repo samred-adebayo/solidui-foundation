@@ -97,7 +97,18 @@ export const useButtonContext = () => useContext(ButtonContext);
 
 export function Button(rawProps: ButtonProps) {
   const ctx = useButtonContext();
-  const props = mergeProps({ variant: ctx?.variant, size: ctx?.size }, rawProps);
+  // Getters, so a Button follows its group when the group's variant or size changes.
+  const props = mergeProps(
+    {
+      get variant() {
+        return ctx?.variant;
+      },
+      get size() {
+        return ctx?.size;
+      },
+    },
+    rawProps,
+  );
 
   const [local, others] = splitProps(props, [
     "class",
