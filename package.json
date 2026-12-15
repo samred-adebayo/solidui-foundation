@@ -2,6 +2,8 @@
   "name": "solidui-foundation",
   "version": "0.0.0",
   "private": true,
+  "description": "SolidJS building blocks: components, charts, effects, page sections and design tokens",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
