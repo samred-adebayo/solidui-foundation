@@ -175,7 +175,17 @@ interface TableSortableHeadProps extends Omit<ComponentProps<"th">, "children"> 
 function TableSortableHead(props: TableSortableHeadProps) {
   const [local, rest] = splitProps(props, ["class", "direction", "onSort", "children"]);
   return (
-    <TableHead class={local.class} {...rest}>
+    <TableHead
+      class={local.class}
+      aria-sort={
+        local.direction === "asc"
+          ? "ascending"
+          : local.direction === "desc"
+            ? "descending"
+            : "none"
+      }
+      {...rest}
+    >
       <button
         type="button"
         onClick={() => local.onSort}
@@ -187,13 +197,6 @@ function TableSortableHead(props: TableSortableHeadProps) {
           "data-[active=true]:text-foreground",
         )}
         data-active={local.direction !== false}
-        aria-sort={
-          local.direction === "asc"
-            ? "ascending"
-            : local.direction === "desc"
-              ? "descending"
-              : "none"
-        }
       >
         {local.children}
         <Show
