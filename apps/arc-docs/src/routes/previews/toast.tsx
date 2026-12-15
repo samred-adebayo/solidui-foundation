@@ -32,7 +32,8 @@ function Section(props: { title: string; description?: string; children: any }) 
 const uploadFile = () =>
   new Promise<void>((resolve, reject) => {
     setTimeout(() => {
-      Math.random() > 0.5 ? resolve() : reject(new Error("Upload failed"));
+      if (Math.random() > 0.5) resolve();
+      else reject(new Error("Upload failed"));
     }, 1500);
   });
 

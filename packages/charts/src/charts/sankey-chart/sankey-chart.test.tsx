@@ -24,7 +24,6 @@ import {
   sampleStops,
   windowedPaint,
   type OptionBuildContext,
-  type Paint,
 } from "./options";
 import { collectConfig } from "./parts";
 import { EChartsSankeyChart } from "./sankey-chart";

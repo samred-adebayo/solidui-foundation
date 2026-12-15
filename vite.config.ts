@@ -90,6 +90,8 @@ export default defineConfig({
       // deprecated
       "solid/prefer-classlist": 0,
 
+      // `({ content, ...file }) => file` names a key only to leave it out.
+      "no-unused-vars": ["warn", { ignoreRestSiblings: true }],
       // The components build ARIA widgets (group, listbox, option, status,
       // separator, img) on divs, spans and SVGs on purpose. The native tag the
       // rule suggests would change the markup the styles are written against.

@@ -16,7 +16,7 @@ const errText = (e: unknown): string | undefined => {
 };
 import { Button } from "@/components/ui/button";
 import { DatePicker, parseDate } from "@/components/ui/date-picker";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/previews/forms/date-picker")({

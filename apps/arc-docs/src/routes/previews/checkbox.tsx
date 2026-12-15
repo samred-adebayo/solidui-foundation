@@ -1,7 +1,4 @@
-import { Checkbox as CheckboxPrimitive } from "@ark-ui/solid/checkbox";
 import { createFileRoute } from "@tanstack/solid-router";
-import CheckIcon from "lucide-solid/icons/check";
-import { For } from "solid-js";
 
 import {
   Checkbox,
@@ -10,7 +7,6 @@ import {
   CheckboxContext,
 } from "@/components/ui/checkbox";
 import { PreviewPage } from "@/docs/preview";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/previews/checkbox")({
   component: RouteComponent,
