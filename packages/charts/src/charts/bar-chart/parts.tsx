@@ -46,13 +46,13 @@ export const Legend = createMarker<"legend", LegendProps>("legend");
 
 export { Brush };
 
-function axisSlot(props: XAxisProps | YAxisProps): AxisSlot {
+function axisSlot(axis: XAxisProps | YAxisProps): AxisSlot {
   return {
     present: true,
-    dataKey: props.dataKey,
-    tickFormatter: props.tickFormatter,
-    label: props.label,
-    hideDots: props.hideDots ?? false,
+    dataKey: axis.dataKey,
+    tickFormatter: axis.tickFormatter,
+    label: axis.label,
+    hideDots: axis.hideDots ?? false,
   };
 }
 

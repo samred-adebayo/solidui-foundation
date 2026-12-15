@@ -303,6 +303,7 @@ function EChartsSankeyChartRoot(rawProps: EChartsSankeyChartProps): JSX.Element 
 
     // A theme flip mid-cascade carries the CURRENT frame, so it retints the
     // entrance rather than interrupting it.
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, names);
       push(false);

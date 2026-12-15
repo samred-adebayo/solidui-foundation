@@ -507,6 +507,7 @@ function EChartsComposedChartRoot<TData extends Record<string, unknown>>(
     if (revealEnabled) live.revealEndsAt = performance.now() + REVEAL_DURATION;
     push(revealEnabled);
 
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, keys);
       push(false);

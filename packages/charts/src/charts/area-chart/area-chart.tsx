@@ -178,7 +178,10 @@ function EChartsAreaChartRoot<TData extends Record<string, unknown>>(
       selectedDataKey: props.defaultSelectedDataKey,
       brushFormatLabel: undefined,
       seriesKeys: [],
+      // Seeds only: the handlers effect below rewrites both before a listener can run.
+      // oxlint-disable-next-line solid/reactivity
       enableHoverHighlight: props.enableHoverHighlight,
+      // oxlint-disable-next-line solid/reactivity
       enableHoverReveal: props.enableHoverReveal,
     },
     repush: () => {},
@@ -716,6 +719,7 @@ function EChartsAreaChartRoot<TData extends Record<string, unknown>>(
     if (revealEnabled) live.revealEndsAt = performance.now() + REVEAL_DURATION;
     push(revealEnabled);
 
+    // oxlint-disable-next-line solid/reactivity -- called later by the resize and theme observers; reads current values on purpose
     live.repush = () => {
       live.resolved = resolveColors(containerRef, config, keys);
       push(false);
