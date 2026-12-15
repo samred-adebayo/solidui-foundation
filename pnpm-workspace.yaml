@@ -11,7 +11,7 @@ catalog:
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
-  eslint-plugin-solid: ^0.14.5
+  eslint-plugin-solid: ~0.20.0
   jsdom: ^25.0.1
 
   # Solid. These track the Solid major: for a major bump (Solid 2, Ark UI 6)
