@@ -325,13 +325,11 @@ describe("loading skeleton", () => {
       paddingAngle: 0,
     });
     // Middle sector sits at the window centre; the first is far from it.
-    const alphas = sectors.map((s) =>
-      Number(
-        String(s.itemStyle.color)
-          .match(/[\d.]+\)$/)![0]
-          .slice(0, -1),
-      ),
-    );
+    const alphas = sectors.map((s) => {
+      const color = s.itemStyle.color;
+      if (typeof color !== "string") throw new Error("expected a CSS colour string");
+      return Number(color.match(/[\d.]+\)$/)![0].slice(0, -1));
+    });
     expect(alphas[2]!).toBeGreaterThan(alphas[0]!);
   });
 });
