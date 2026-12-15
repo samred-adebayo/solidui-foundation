@@ -36,7 +36,11 @@ const SECTION_LINKS: Record<SectionId, FooterLink[]> = {
     { label: "Installation", path: "/docs/installation" },
     { label: "Chart config", path: "/docs/chart-config" },
   ],
-  blocks: [{ label: "Pages, blocks and effects", path: "/" }],
+  blocks: [
+    { label: "Pages", path: "/pages" },
+    { label: "All blocks", path: "/blocks" },
+    { label: "Effects", path: "/effects" },
+  ],
 };
 
 const linkClass =

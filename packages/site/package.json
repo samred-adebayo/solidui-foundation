@@ -2,14 +2,17 @@
   "name": "@solidui/site",
   "version": "0.0.0",
   "private": true,
-  "description": "Chrome shared by the three SolidUI sites: header, footer, theme toggle and the links between them.",
+  "description": "What the three SolidUI sites share: header, footer, theme toggle, code block, install command and the links between them.",
   "type": "module",
   "exports": {
     "./config": "./src/config.ts",
     "./brand": "./src/brand.tsx",
     "./header": "./src/site-header.tsx",
     "./footer": "./src/site-footer.tsx",
-    "./theme-toggle": "./src/theme-toggle.tsx"
+    "./theme-toggle": "./src/theme-toggle.tsx",
+    "./code": "./src/code.tsx",
+    "./install-command": "./src/install-command.tsx",
+    "./section-heading": "./src/section-heading.tsx"
   },
   "dependencies": {
     "@solidui/tokens": "workspace:*",
