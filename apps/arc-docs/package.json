@@ -11,6 +11,10 @@
   },
   "dependencies": {
     "@ark-ui/solid": "catalog:",
+    "@solidui/blocks": "workspace:*",
+    "@solidui/charts": "workspace:*",
+    "@solidui/effects": "workspace:*",
+    "@solidui/site": "workspace:*",
     "@solidui/tokens": "workspace:*",
     "@solidui/ui": "workspace:*",
     "@tanstack/solid-form": "^1.33.0",

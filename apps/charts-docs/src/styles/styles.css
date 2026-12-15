@@ -6,6 +6,7 @@
    point it at the sources explicitly. */
 @source "../../../../packages/ui/src";
 @source "../../../../packages/charts/src";
+@source "../../../../packages/site/src";
 
 /* Per-component CSS for the @solidui/ui components that need it. */
 @import "@solidui/ui/components/ui/accordion/accordion.css";
@@ -243,12 +244,13 @@
    * it or it scrolls underneath — which is what the docs sidebar and "On this
    * page" rail were doing, clipping their own headings.
    *
-   * The nav is text-xs (16px line) with py-2 (16px) plus a 1px border ≈ 33px;
-   * this adds ~23px of breathing room. Declared once so the two rails cannot
-   * drift apart. Heading anchors are handled separately by `scroll-m-20` in
-   * mdx-components.tsx, which is already larger than the nav.
+   * The shared header is h-14 (56px) plus a 1px border; this adds ~23px of
+   * breathing room. The row of chart links under it is not sticky. Declared
+   * once so the two rails cannot drift apart. Heading anchors are handled
+   * separately by `scroll-m-20` in mdx-components.tsx, which is already larger
+   * than the header.
    */
-  --docs-sticky-top: 3.5rem;
+  --docs-sticky-top: 5rem;
 }
 
 /* ── Shiki, dual-theme ──────────────────────────────────────────────────────

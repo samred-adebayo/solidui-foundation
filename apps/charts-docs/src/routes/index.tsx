@@ -52,7 +52,7 @@ function Home() {
 
   return (
     <main class="mx-auto max-w-3xl px-8 pt-14 pb-20">
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Solid EvilCharts</h1>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">SolidUI Charts</h1>
 
       <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
         Eight chart types for SolidJS, built on Apache ECharts. The CLI copies the source

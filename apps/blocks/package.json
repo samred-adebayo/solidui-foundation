@@ -13,6 +13,7 @@
     "@ark-ui/solid": "catalog:",
     "@solidui/blocks": "workspace:*",
     "@solidui/effects": "workspace:*",
+    "@solidui/site": "workspace:*",
     "@solidui/tokens": "workspace:*",
     "@solidui/ui": "workspace:*",
     "@tanstack/solid-router": "catalog:",

@@ -6,6 +6,7 @@ import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 const ui = fileURLToPath(new URL("../../packages/ui/src", import.meta.url));
+const effects = fileURLToPath(new URL("../../packages/effects/src", import.meta.url));
 
 export default defineConfig({
   plugins: lazyPlugins(() => [
@@ -36,11 +37,16 @@ export default defineConfig({
     solid({ ssr: true }),
   ]),
   resolve: {
-    // @solidui/ui components import each other through the shadcn registry
-    // form (`@/components/ui/…`, `@/lib/utils`), so those two prefixes map into
-    // the package; every other `@/` import is this app's own src.
+    // The packages import each other through the shadcn registry form
+    // (`@/components/ui/…`, `@/components/effects/…`, `@/lib/utils`), so those
+    // prefixes map into the packages; every other `@/` import is this app's
+    // own src.
     alias: [
       { find: /^@\/components\/ui\//, replacement: `${ui}/components/ui/` },
+      {
+        find: /^@\/components\/effects\//,
+        replacement: `${effects}/components/effects/`,
+      },
       { find: /^@\/lib\/utils$/, replacement: `${ui}/lib/utils.ts` },
       {
         find: /^@\//,

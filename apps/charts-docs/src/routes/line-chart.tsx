@@ -52,15 +52,8 @@ function Demo(props: { title: string; note?: string; children: JSX.Element }) {
 }
 
 function LineChartDemo() {
-  const [dark, setDark] = createSignal(false);
   const [renderer, setRenderer] = createSignal<EChartsRenderer>("canvas");
   const [loading, setLoading] = createSignal(false);
-
-  const toggleTheme = () => {
-    const next = !dark();
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-  };
 
   return (
     <div class="mx-auto flex max-w-3xl flex-col gap-8 p-8">
@@ -72,9 +65,6 @@ function LineChartDemo() {
           </p>
         </div>
         <div class="flex shrink-0 gap-2">
-          <Button variant="outline" onClick={toggleTheme}>
-            {dark() ? "Light" : "Dark"}
-          </Button>
           <Button
             variant="outline"
             onClick={() => setRenderer((r) => (r === "canvas" ? "svg" : "canvas"))}

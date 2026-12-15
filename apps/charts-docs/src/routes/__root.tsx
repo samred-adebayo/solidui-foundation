@@ -1,3 +1,4 @@
+import { THEME_SCRIPT } from "@solidui/tokens/theme";
 import {
   type ErrorComponentProps,
   HeadContent,
@@ -9,7 +10,7 @@ import {
 import { type JSX, Suspense } from "solid-js";
 import { HydrationScript } from "solid-js/web";
 
-import { SiteNav } from "../components/site-nav";
+import { SiteFooter, SiteNav } from "../components/site-nav";
 
 import appCss from "../styles/styles.css?url";
 
@@ -44,6 +45,7 @@ function RootComponent() {
     <RootDocument>
       <SiteNav />
       <Outlet />
+      <SiteFooter />
     </RootDocument>
   );
 }
@@ -94,6 +96,10 @@ function RootDocument(props: { children: JSX.Element }) {
   return (
     <html lang="en">
       <head>
+        {/* oxlint-disable-next-line solid/no-innerhtml -- THEME_SCRIPT is a fixed string from
+            @solidui/tokens, not user input. It must run inline, before paint, so the
+            page never flashes the wrong theme. */}
+        <script innerHTML={THEME_SCRIPT} />
         <HydrationScript />
       </head>
       <body>

@@ -1,12 +1,16 @@
 /**
- * Site navigation, rendered by the root route so every page carries it.
+ * Site chrome, rendered by the root route so every page carries it: the header
+ * and footer every SolidUI site shares, and under the header a row of links to
+ * the eight chart demos.
  *
- * Lives here rather than being repeated per route: with eight chart demos
- * coming, "add the new chart to every other page's nav" is exactly the kind of
- * chore that gets skipped once.
+ * The chart row lives here rather than being repeated per route: "add the new
+ * chart to every other page's nav" is exactly the kind of chore that gets
+ * skipped once.
  */
+import { SiteFooter as FamilyFooter } from "@solidui/site/footer";
+import { SiteHeader as FamilyHeader, siteNavLinkClass } from "@solidui/site/header";
 import { Link } from "@tanstack/solid-router";
-import { For, type JSX } from "solid-js";
+import { For } from "solid-js";
 
 import { CHART_LINKS, OTHER_LINKS } from "../lib/nav";
 
@@ -15,40 +19,42 @@ import { CHART_LINKS, OTHER_LINKS } from "../lib/nav";
 // have always found them.
 export { CHART_LINKS, OTHER_LINKS };
 
-function NavLink(props: { to: string; children: JSX.Element }) {
+export function SiteNav() {
   return (
-    <Link
-      to={props.to}
-      class="rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground"
-      activeProps={{ class: "text-foreground bg-muted" }}
-    >
-      {props.children}
-    </Link>
+    <>
+      <FamilyHeader
+        section="charts"
+        home={(link) => <Link to="/" {...link} />}
+        links={() => (
+          <For each={OTHER_LINKS}>
+            {(item) => (
+              <Link to={item.to} class={siteNavLinkClass}>
+                {item.label}
+              </Link>
+            )}
+          </For>
+        )}
+      />
+      <nav
+        class="flex items-center gap-1 overflow-x-auto border-b border-border px-4 py-2 text-sm sm:px-6"
+        aria-label="Charts"
+      >
+        <For each={CHART_LINKS}>
+          {(item) => (
+            <Link
+              to={item.to}
+              class="shrink-0 rounded-md px-2.5 py-1 text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ class: "text-foreground bg-muted" }}
+            >
+              {item.label}
+            </Link>
+          )}
+        </For>
+      </nav>
+    </>
   );
 }
 
-export function SiteNav() {
-  return (
-    <nav class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-      <div class="mx-auto flex max-w-3xl flex-wrap items-center gap-1 px-8 py-2 text-xs">
-        <Link
-          to="/"
-          class="mr-2 font-medium text-foreground"
-          activeOptions={{ exact: true }}
-        >
-          Solid EvilCharts
-        </Link>
-
-        <For each={CHART_LINKS}>
-          {(item) => <NavLink to={item.to}>{item.label}</NavLink>}
-        </For>
-
-        <span class="mx-1 h-4 w-px bg-border" aria-hidden="true" />
-
-        <For each={OTHER_LINKS}>
-          {(item) => <NavLink to={item.to}>{item.label}</NavLink>}
-        </For>
-      </div>
-    </nav>
-  );
+export function SiteFooter() {
+  return <FamilyFooter section="charts" />;
 }

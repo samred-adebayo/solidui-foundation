@@ -67,17 +67,10 @@ function Demo(props: { title: string; note?: string; children: JSX.Element }) {
 }
 
 function AreaChartDemo() {
-  const [dark, setDark] = createSignal(false);
   const [renderer, setRenderer] = createSignal<EChartsRenderer>("canvas");
   const [loading, setLoading] = createSignal(false);
   const [stackType, setStackType] = createSignal<StackType>("stacked");
   const [controlled, setControlled] = createSignal<string | null>(null);
-
-  const toggleTheme = () => {
-    const next = !dark();
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-  };
 
   const cycleStack = () =>
     setStackType((s) =>
@@ -94,9 +87,6 @@ function AreaChartDemo() {
           </p>
         </div>
         <div class="flex shrink-0 gap-2">
-          <Button variant="outline" onClick={toggleTheme}>
-            {dark() ? "Light" : "Dark"}
-          </Button>
           <Button
             variant="outline"
             onClick={() => setRenderer((r) => (r === "canvas" ? "svg" : "canvas"))}

@@ -157,10 +157,14 @@ npm install tailwindcss @tailwindcss/vite`}
         the packages the file imports — usually <C>@ark-ui/solid</C>, <C>lucide-solid</C>,{" "}
         <C>class-variance-authority</C>, <C>clsx</C>, <C>tailwind-merge</C> and{" "}
         <C>tw-animate-css</C>. Copy the tokens and base styles from{" "}
-        <A href={`${GITHUB_URL}/blob/main/src/styles/styles.css`}>
-          src/styles/styles.css
+        <A href={`${GITHUB_URL}/blob/main/packages/tokens/src/tokens.css`}>
+          packages/tokens/src/tokens.css
         </A>{" "}
-        and <C>src/styles/variants.css</C>.
+        and{" "}
+        <A href={`${GITHUB_URL}/blob/main/packages/ui/src/styles/variants.css`}>
+          packages/ui/src/styles/variants.css
+        </A>
+        .
       </P>
     </DocPage>
   );

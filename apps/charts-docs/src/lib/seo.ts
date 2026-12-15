@@ -25,7 +25,7 @@ export type SiteRoute = {
   indexable: boolean;
 };
 
-/** "Line Chart" → "Line Chart — Solid EvilCharts"; the home title stands alone. */
+/** "Line Chart" → "Line Chart — SolidUI Charts"; the home title stands alone. */
 export function documentTitle(route: SiteRoute): string {
   return route.path === "/"
     ? `${SITE_NAME} — charts for SolidJS`

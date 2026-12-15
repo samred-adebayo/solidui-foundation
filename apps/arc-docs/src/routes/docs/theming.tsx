@@ -171,9 +171,9 @@ function Theming() {
         change it, edit the component classes — they're in your codebase.
       </P>
       <P>
-        The full stylesheet is{" "}
-        <A href={`${GITHUB_URL}/blob/main/src/styles/styles.css`}>
-          src/styles/styles.css
+        The full token file is{" "}
+        <A href={`${GITHUB_URL}/blob/main/packages/tokens/src/tokens.css`}>
+          packages/tokens/src/tokens.css
         </A>
         .
       </P>

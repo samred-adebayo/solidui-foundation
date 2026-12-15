@@ -5,6 +5,8 @@
 /* Tailwind skips node_modules, and workspace packages resolve through it, so
    point it at the component sources explicitly. */
 @source "../../../../packages/ui/src";
+@source "../../../../packages/effects/src";
+@source "../../../../packages/site/src";
 
 /* Per-component CSS (keyframes, data-part rules, utilities). Each ships with
    its component in the registry; listed here so the gallery picks them up. */

@@ -80,8 +80,8 @@ describe("titles", () => {
   it("suffixes every page but the home page", () => {
     const home = routeFor(ROUTES, "/");
     const docs = routeFor(ROUTES, "/docs/introduction");
-    expect(documentTitle(home)).toBe("Solid EvilCharts — charts for SolidJS");
-    expect(documentTitle(docs)).toBe(`${docs.title} — Solid EvilCharts`);
+    expect(documentTitle(home)).toBe("SolidUI Charts — charts for SolidJS");
+    expect(documentTitle(docs)).toBe(`${docs.title} — SolidUI Charts`);
   });
 
   it("resolves a trailing slash, and falls back to home for anything unknown", () => {

@@ -1,8 +1,8 @@
-import { setTheme, currentTheme } from "@solidui/tokens/theme";
+import { currentTheme, setTheme } from "@solidui/tokens/theme";
 import Moon from "lucide-solid/icons/moon";
 import Sun from "lucide-solid/icons/sun";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 
 /**
  * Switches between light and dark. Both icons render and CSS shows the right
