@@ -188,7 +188,7 @@ function TableSortableHead(props: TableSortableHeadProps) {
     >
       <button
         type="button"
-        onClick={() => local.onSort}
+        onClick={() => local.onSort()}
         class={cn(
           // Compensate for negative margin so the hit area aligns visually with non-sortable headers
           "-ml-1.5 inline-flex items-center gap-1.5 rounded px-1.5 py-0.5",
