@@ -164,18 +164,60 @@ settings:
 
 catalogs:
   default:
+    '@ark-ui/solid':
+      specifier: ^5.37.0
+      version: 5.39.3
+    '@tailwindcss/vite':
+      specifier: ^4.3.0
+      version: 4.3.3
+    '@tanstack/solid-router':
+      specifier: ^1.131.35
+      version: 1.170.43
     '@tanstack/solid-start':
       specifier: 1.169.4
       version: 1.169.4
     '@types/node':
       specifier: ^24
       version: 24.19.2
+    class-variance-authority:
+      specifier: ^0.7.1
+      version: 0.7.1
+    clsx:
+      specifier: ^2.1.1
+      version: 2.1.1
+    echarts:
+      specifier: ^6.1.0
+      version: 6.1.0
+    eslint-plugin-solid:
+      specifier: ^0.14.5
+      version: 0.14.5
+    jsdom:
+      specifier: ^25.0.1
+      version: 25.0.1
+    lucide-solid:
+      specifier: ^1.17.0
+      version: 1.61.0
+    solid-js:
+      specifier: ^1.9.13
+      version: 1.9.17
+    tailwind-merge:
+      specifier: ^3.5.0
+      version: 3.7.0
+    tailwindcss:
+      specifier: ^4.3.0
+      version: 4.3.3
+    tw-animate-css:
+      specifier: ^1.4.0
+      version: 1.4.0
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@1.4.0
       version: 1.4.0
+    vite-plugin-solid:
+      specifier: ^2.11.12
+      version: 2.11.14
     vite-plus:
       specifier: 1.4.0
       version: 1.4.0
@@ -188,7 +230,7 @@ importers:
   .:
     devDependencies:
       eslint-plugin-solid:
-        specifier: ^0.14.5
+        specifier: 'catalog:'
         version: 0.14.5(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
@@ -200,7 +242,7 @@ importers:
   apps/arc-docs:
     dependencies:
       '@ark-ui/solid':
-        specifier: ^5.37.0
+        specifier: 'catalog:'
         version: 5.39.3(solid-js@1.9.17)
       '@solidui/tokens':
         specifier: workspace:*
@@ -212,35 +254,35 @@ importers:
         specifier: ^1.33.0
         version: 1.33.5(solid-js@1.9.17)
       '@tanstack/solid-router':
-        specifier: ^1.131.35
+        specifier: 'catalog:'
         version: 1.170.43(solid-js@1.9.17)
       '@tanstack/solid-start':
         specifier: 'catalog:'
         version: 1.169.4(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.65.0)(solid-js@1.9.17)(supports-color@7.2.0)(vite-plugin-solid@2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0))
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       lucide-solid:
-        specifier: ^1.17.0
+        specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       tailwind-merge:
-        specifier: ^3.5.0
+        specifier: 'catalog:'
         version: 3.7.0
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
       zod:
         specifier: ^4.4.3
         version: 4.6.7
     devDependencies:
       '@tailwindcss/vite':
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))
       '@tanstack/solid-devtools':
         specifier: ^0.8.5
@@ -252,7 +294,7 @@ importers:
         specifier: ^1.131.35
         version: 1.167.2(@tanstack/router-core@1.171.39)(@tanstack/solid-router@1.170.43(solid-js@1.9.17))(csstype@3.2.3)(solid-js@1.9.17)
       tailwindcss:
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3
       typescript:
         specifier: 'catalog:'
@@ -261,7 +303,7 @@ importers:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plugin-solid:
-        specifier: ^2.11.12
+        specifier: 'catalog:'
         version: 2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0)
       vite-plus:
         specifier: 'catalog:'
@@ -270,7 +312,7 @@ importers:
   apps/blocks:
     dependencies:
       '@ark-ui/solid':
-        specifier: ^5.37.0
+        specifier: 'catalog:'
         version: 5.39.3(solid-js@1.9.17)
       '@solidui/blocks':
         specifier: workspace:*
@@ -288,38 +330,38 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/solid-router':
-        specifier: ^1.131.35
+        specifier: 'catalog:'
         version: 1.170.43(solid-js@1.9.17)
       '@tanstack/solid-start':
         specifier: 'catalog:'
         version: 1.169.4(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.65.0)(solid-js@1.9.17)(supports-color@7.2.0)(vite-plugin-solid@2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0))
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       lucide-solid:
-        specifier: ^1.17.0
+        specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       tailwind-merge:
-        specifier: ^3.5.0
+        specifier: 'catalog:'
         version: 3.7.0
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
     devDependencies:
       '@tailwindcss/vite':
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
       tailwindcss:
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3
       typescript:
         specifier: 'catalog:'
@@ -328,7 +370,7 @@ importers:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plugin-solid:
-        specifier: ^2.11.12
+        specifier: 'catalog:'
         version: 2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0)
       vite-plus:
         specifier: 'catalog:'
@@ -337,7 +379,7 @@ importers:
   apps/charts-docs:
     dependencies:
       '@ark-ui/solid':
-        specifier: ^5.37.0
+        specifier: 'catalog:'
         version: 5.39.3(solid-js@1.9.17)
       '@solidui/charts':
         specifier: workspace:*
@@ -346,31 +388,31 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/solid-router':
-        specifier: ^1.131.35
+        specifier: 'catalog:'
         version: 1.170.43(solid-js@1.9.17)
       '@tanstack/solid-start':
         specifier: 'catalog:'
         version: 1.169.4(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.65.0)(solid-js@1.9.17)(supports-color@7.2.0)(vite-plugin-solid@2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0))
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       echarts:
-        specifier: ^6.1.0
+        specifier: 'catalog:'
         version: 6.1.0
       lucide-solid:
-        specifier: ^1.17.0
+        specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       tailwind-merge:
-        specifier: ^3.5.0
+        specifier: 'catalog:'
         version: 3.7.0
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
     devDependencies:
       '@mdx-js/mdx':
@@ -383,7 +425,7 @@ importers:
         specifier: 4.4.3
         version: 4.4.3
       '@tailwindcss/vite':
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))
       '@types/node':
         specifier: 'catalog:'
@@ -395,7 +437,7 @@ importers:
         specifier: ^4.0.3
         version: 4.0.3
       jsdom:
-        specifier: ^25.0.1
+        specifier: 'catalog:'
         version: 25.0.1(supports-color@7.2.0)
       rehype-slug:
         specifier: 6.0.0
@@ -413,7 +455,7 @@ importers:
         specifier: 4.4.3
         version: 4.4.3
       tailwindcss:
-        specifier: ^4.3.0
+        specifier: 'catalog:'
         version: 4.3.3
       typescript:
         specifier: 'catalog:'
@@ -422,7 +464,7 @@ importers:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plugin-solid:
-        specifier: ^2.11.12
+        specifier: 'catalog:'
         version: 2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0)
       vite-plus:
         specifier: 'catalog:'
@@ -431,7 +473,7 @@ importers:
   packages/blocks:
     dependencies:
       lucide-solid:
-        specifier: ^1.17.0
+        specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
     devDependencies:
       '@solidui/charts':
@@ -447,7 +489,7 @@ importers:
         specifier: 'catalog:'
         version: 24.19.2
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       typescript:
         specifier: 'catalog:'
@@ -456,17 +498,17 @@ importers:
   packages/charts:
     dependencies:
       echarts:
-        specifier: ^6.1.0
+        specifier: 'catalog:'
         version: 6.1.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
       jsdom:
-        specifier: ^25.0.1
+        specifier: 'catalog:'
         version: 25.0.1(supports-color@7.2.0)
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       typescript:
         specifier: 'catalog:'
@@ -475,7 +517,7 @@ importers:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)'
       vite-plugin-solid:
-        specifier: ^2.11.12
+        specifier: 'catalog:'
         version: 2.11.14(@voidzero-dev/vite-plus-core@1.4.0(@types/node@24.19.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(solid-js@1.9.17)(supports-color@7.2.0)
       vite-plus:
         specifier: 'catalog:'
@@ -487,7 +529,7 @@ importers:
         specifier: workspace:*
         version: link:../ui
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       typescript:
         specifier: 'catalog:'
@@ -498,29 +540,29 @@ importers:
   packages/ui:
     dependencies:
       '@ark-ui/solid':
-        specifier: ^5.37.0
+        specifier: 'catalog:'
         version: 5.39.3(solid-js@1.9.17)
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       lucide-solid:
-        specifier: ^1.17.0
+        specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
       tailwind-merge:
-        specifier: ^3.5.0
+        specifier: 'catalog:'
         version: 3.7.0
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
       solid-js:
-        specifier: ^1.9.13
+        specifier: 'catalog:'
         version: 1.9.17
       typescript:
         specifier: 'catalog:'

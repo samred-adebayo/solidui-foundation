@@ -10,7 +10,7 @@
     "dev:blocks": "vp run blocks#dev"
   },
   "devDependencies": {
-    "eslint-plugin-solid": "^0.14.5",
+    "eslint-plugin-solid": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },

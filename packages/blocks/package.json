@@ -13,16 +13,16 @@
     "registry:build": "node scripts/build-registry.ts"
   },
   "dependencies": {
-    "lucide-solid": "^1.17.0"
+    "lucide-solid": "catalog:"
   },
   "peerDependencies": {
-    "solid-js": "^1.9.13"
+    "solid-js": "catalog:"
   },
   "devDependencies": {
     "@solidui/effects": "workspace:*",
     "@solidui/ui": "workspace:*",
     "@types/node": "catalog:",
-    "solid-js": "^1.9.13",
+    "solid-js": "catalog:",
     "typescript": "catalog:",
     "@solidui/charts": "workspace:*"
   }

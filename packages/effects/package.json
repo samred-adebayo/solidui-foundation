@@ -10,11 +10,11 @@
     "./*": "./src/components/effects/*/index.ts"
   },
   "peerDependencies": {
-    "solid-js": "^1.9.13"
+    "solid-js": "catalog:"
   },
   "devDependencies": {
     "@solidui/ui": "workspace:*",
-    "solid-js": "^1.9.13",
+    "solid-js": "catalog:",
     "typescript": "catalog:"
   }
 }
