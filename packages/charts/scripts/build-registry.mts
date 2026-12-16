@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { assertInstallable } from "../../site/scripts/registry-dependencies.ts";
 import { deployedRegistryUrl, registryUrl } from "../../site/src/config.ts";
 
 /**
@@ -152,9 +153,14 @@ export function buildRegistry(url = DEFAULT_REGISTRY_URL) {
     .map((e) => e.name)
     .sort();
 
+  const items = [coreItem(), ...charts.map((name) => chartItem(url, name))];
+  // The committed manifest and the served items both come through here: no
+  // item may name a dependency npm cannot install.
+  assertInstallable("Charts", items);
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    items: [coreItem(), ...charts.map((name) => chartItem(url, name))],
+    items,
   };
 }
 

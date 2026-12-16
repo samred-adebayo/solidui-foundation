@@ -21,6 +21,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { assertInstallable } from "../../site/scripts/registry-dependencies.ts";
 import { DEPLOYED_URL, SECTIONS, registryUrl } from "../../site/src/config.ts";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -58,6 +59,9 @@ const registry = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8")) a
   [k: string]: unknown;
 };
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+// Only asked whether a package is declared. Items name their dependencies
+// without a version, so the `catalog:` these say never reaches the output;
+// assertInstallable() below holds that true.
 const versions: Record<string, string> = {
   ...pkg.dependencies,
   ...pkg.devDependencies,
@@ -279,6 +283,8 @@ function main() {
   const built = registry.items.map((item) =>
     item.name === "theme" ? buildTheme(item) : buildItem(item),
   );
+  // Before anything is written: no item may name a dependency npm cannot install.
+  assertInstallable("Components", built);
   for (const item of built) {
     const file = join(OUT, `${item.name}.json`);
     mkdirSync(dirname(file), { recursive: true });
