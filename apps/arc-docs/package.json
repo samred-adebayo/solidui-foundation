@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "REGISTRY_URL=http://localhost:9500/r node ../../packages/ui/scripts/build-registry.ts && vp dev",
-    "build": "node ../../packages/ui/scripts/build-registry.ts && vp build && tsc --noEmit",
+    "build": "node ../../packages/ui/scripts/build-registry.ts && vp build && node ../../packages/site/scripts/build-404.ts && tsc --noEmit",
     "preview": "vp preview",
     "registry:build": "node ../../packages/ui/scripts/build-registry.ts",
     "registry:check": "node ../../packages/ui/scripts/build-registry.ts --check"
