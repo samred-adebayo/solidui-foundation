@@ -31,6 +31,7 @@ function MessageGroup(props: ComponentProps<"div">) {
 // ─── Message (row) ────────────────────────────────────────────────────────────
 
 export type MessageProps = ComponentProps<"div"> & {
+  /** Which side the message sits on. `end` reverses the row, usually for the reader's own messages. */
   align?: "start" | "end";
 };
 

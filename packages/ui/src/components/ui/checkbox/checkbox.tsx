@@ -91,6 +91,7 @@ const checkboxRootClass = [
 ];
 
 interface CheckboxRootProps extends ComponentProps<typeof CheckboxPrimitive.Root> {
+  /** Fill with the brand colour when checked, in place of the text colour. */
   brand?: boolean;
 }
 
@@ -110,6 +111,7 @@ function CheckboxRoot(props: CheckboxRootProps) {
 interface CheckboxRootProviderProps extends ComponentProps<
   typeof CheckboxPrimitive.RootProvider
 > {
+  /** Fill with the brand colour when checked, in place of the text colour. */
   brand?: boolean;
 }
 

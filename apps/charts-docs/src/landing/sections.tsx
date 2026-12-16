@@ -97,6 +97,60 @@ const LINE_CODE: Record<LineLook, string> = {
   dots: '<Dot variant="border" />',
 };
 
+/**
+ * What each look is, in a few words, for the line above its code. Written
+ * from the charts as they draw on this page.
+ */
+const AREA_CAPTION: Record<AreaVariant, string> = {
+  gradient: "Fades from the line down to nothing",
+  "gradient-reverse": "Fades from the baseline up",
+  solid: "One flat tint",
+  dotted: "A field of dots",
+  lines: "Fine diagonal lines",
+  hatched: "Broad diagonal bands",
+  none: "The line alone",
+};
+
+const BAR_CAPTION: Record<BarVariant, string> = {
+  default: "Solid bars",
+  hatched: "Diagonal hatching",
+  duotone: "Dark half, then light",
+  "duotone-reverse": "Light half, then dark",
+  gradient: "Fades toward the baseline",
+  stripped: "A tint under a solid cap",
+  blocks: "Stacked blocks on a muted track",
+  expandable: "Thin until you point at one",
+};
+
+const LINE_CAPTION: Record<LineLook, string> = {
+  solid: "A plain stroke",
+  dashed: "A dashed stroke",
+  "animated-dashed": "Dashes that travel along the line",
+  glowing: "A soft halo around the stroke",
+  smooth: "Curved between points",
+  step: "Holds each value until the next",
+  buffer: "The last segment dashed, for an unfinished period",
+  dots: "A marker on every point",
+};
+
+const PIE_CAPTION: Partial<Record<BackgroundVariant, string>> = {
+  dots: "Dots",
+  grid: "A grid",
+  "cross-hatch": "Cross-hatching",
+  "diagonal-lines": "Diagonal lines",
+  plus: "Plus signs",
+  "falling-triangles": "Falling triangles",
+  "tiny-checkers": "Tiny checkers",
+  "wiggle-lines": "Wiggling lines",
+};
+
+const SANKEY_CAPTION: Record<LinkVariant, string> = {
+  gradient: "Blends from the source's colour to the target's",
+  solid: "Every band one neutral grey",
+  source: "Each band takes its source's colour",
+  target: "Each band takes its target's colour",
+};
+
 const SETS = [
   { id: "area", label: "Area", page: "charts/area-chart", count: AREA_FILLS.length },
   { id: "bar", label: "Bar", page: "charts/bar-chart", count: BAR_FILLS.length },
@@ -112,13 +166,23 @@ const SETS = [
 
 type SetId = (typeof SETS)[number]["id"];
 
-/** One look: the chart, and under it the code that produces it. */
-function Look(props: { code: string; tall?: boolean; children: JSX.Element }) {
+/** One look: the chart, and under it what it is and the code that produces it. */
+function Look(props: {
+  caption?: string;
+  code: string;
+  tall?: boolean;
+  children: JSX.Element;
+}) {
   return (
     <figure class={cn("flex flex-col", cellClass)}>
       <div class={cn("px-3 pt-4", props.tall ? "h-56" : "h-36")}>{props.children}</div>
-      <figcaption class="px-4 pt-2 pb-4 font-mono text-xs break-words text-muted-foreground">
-        {props.code}
+      <figcaption class="px-4 pt-2 pb-4">
+        <Show when={props.caption}>
+          <span class="block text-sm text-pretty">{props.caption}</span>
+        </Show>
+        <code class="mt-0.5 block font-mono text-xs break-words text-muted-foreground">
+          {props.code}
+        </code>
       </figcaption>
     </figure>
   );
@@ -190,7 +254,10 @@ export function Looks() {
           <Match when={set() === "area"}>
             <For each={AREA_FILLS}>
               {(variant) => (
-                <Look code={`<Area variant="${variant}" />`}>
+                <Look
+                  caption={AREA_CAPTION[variant]}
+                  code={`<Area variant="${variant}" />`}
+                >
                   <EChartsAreaChart
                     data={WEEK}
                     config={WEEK_CONFIG}
@@ -206,7 +273,10 @@ export function Looks() {
           <Match when={set() === "bar"}>
             <For each={BAR_FILLS}>
               {(variant) => (
-                <Look code={`<Bar variant="${variant}" />`}>
+                <Look
+                  caption={BAR_CAPTION[variant]}
+                  code={`<Bar variant="${variant}" />`}
+                >
                   <EChartsBarChart
                     data={WEEK}
                     config={WEEK_CONFIG}
@@ -222,7 +292,7 @@ export function Looks() {
           <Match when={set() === "line"}>
             <For each={LINE_LOOKS}>
               {(look) => (
-                <Look code={LINE_CODE[look]}>
+                <Look caption={LINE_CAPTION[look]} code={LINE_CODE[look]}>
                   <LineLookChart look={look} />
                 </Look>
               )}
@@ -231,7 +301,11 @@ export function Looks() {
           <Match when={set() === "pie"}>
             <For each={PIE_GROUNDS}>
               {(variant) => (
-                <Look code={`<Background variant="${variant}" />`} tall>
+                <Look
+                  caption={PIE_CAPTION[variant]}
+                  code={`<Background variant="${variant}" />`}
+                  tall
+                >
                   <EChartsPieChart
                     data={SHARES}
                     config={SHARE_CONFIG}
@@ -253,7 +327,11 @@ export function Looks() {
           <Match when={set() === "sankey"}>
             <For each={SANKEY_LINKS}>
               {(variant) => (
-                <Look code={`<Link variant="${variant}" />`} tall>
+                <Look
+                  caption={SANKEY_CAPTION[variant]}
+                  code={`<Link variant="${variant}" />`}
+                  tall
+                >
                   <EChartsSankeyChart
                     data={JOURNEY}
                     config={SANKEY_LOOK_CONFIG}

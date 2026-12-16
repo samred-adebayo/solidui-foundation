@@ -1,6 +1,6 @@
 ---
 title: Bar chart
-description: Eight fill styles, stacking, layout swap, and max-value highlighting.
+description: Amounts compared across categories. Eight fill styles, stacking, a horizontal layout and a highlight for the largest bar.
 order: 12
 group: Charts
 ---
@@ -73,7 +73,9 @@ your own `data` and `config`.
   <ApiRow name="renderer" type='"canvas" | "svg"' default='"canvas"' />
   <ApiRow name="stackType" type='"default" | "stacked" | "percent"' default='"default"' />
   <ApiRow name="layout" type='"vertical" | "horizontal"' default='"vertical"'>
-    `horizontal` swaps the axes for a bar-across layout.
+    `horizontal` turns the bars on their side. `<YAxis>` then describes the
+    categories and `<XAxis>` the values, so a formatter for the category labels
+    moves to `<YAxis>`.
   </ApiRow>
   <ApiRow name="barRadius" type="number" default="2">Corner radius each `<Bar>` inherits.</ApiRow>
   <ApiRow name="barGap" type="number">Gap between bars in the same category, in pixels.</ApiRow>

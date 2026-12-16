@@ -66,6 +66,7 @@ const DOT_CLASSES: Partial<Record<BadgeVariant, string>> = {
 };
 
 export type BadgeDotProps = ComponentProps<"span"> & {
+  /** The dot's colour. Inside a `Badge` it follows the badge's variant. */
   variant?: BadgeVariant;
 };
 

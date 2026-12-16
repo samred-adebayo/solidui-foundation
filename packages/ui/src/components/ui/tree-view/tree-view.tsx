@@ -215,7 +215,9 @@ function TreeViewNodes<T>(props: TreeViewNodesProps<T>) {
 }
 
 interface TreeViewNodeProps<T> extends TreeViewNodesProps<T> {
+  /** The node to render, from the tree's collection. */
   node: T;
+  /** Where the node sits: its index at each level, from the root down. */
   indexPath: number[];
 }
 

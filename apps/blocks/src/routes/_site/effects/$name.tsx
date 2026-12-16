@@ -1,6 +1,7 @@
 import { EFFECTS, type EffectMeta } from "@solidui/effects/catalog";
 import { GuideRails } from "@solidui/effects/guide-rails";
 import { CodeBlock } from "@solidui/site/code";
+import { InlineCode } from "@solidui/site/inline-code";
 import { InstallCommand } from "@solidui/site/install-command";
 import { Button } from "@solidui/ui/button";
 import { SegmentGroup, SegmentGroupItem } from "@solidui/ui/segment-group";
@@ -32,6 +33,7 @@ import {
 } from "~/components/site";
 import { SourceFiles } from "~/components/source-files";
 import { DEMOS } from "~/effects/demos";
+import { NOTES } from "~/effects/notes";
 import { type PropDoc, type Value, type Values, startingValues } from "~/effects/shared";
 import { blocksUsingEffect, findEffect, neighbours } from "~/lib/blocks";
 import { REGISTRY_URL, SITE_NAME } from "~/lib/site";
@@ -69,6 +71,7 @@ function EffectDetail(props: { effect: EffectMeta }) {
   // oxlint-disable-next-line solid/reactivity -- see above
   const { name, title } = props.effect;
   const demo = DEMOS[name];
+  const notes = NOTES[name];
   const controlled = demo?.props.filter((prop) => prop.control) ?? [];
 
   const [values, setValues] = createSignal<Values>(startingValues(demo?.props ?? []));
@@ -142,6 +145,29 @@ function EffectDetail(props: { effect: EffectMeta }) {
         )}
       </Show>
 
+      <Show when={notes}>
+        {(entry) => (
+          <GuideRails>
+            <SectionTitle
+              title="When to use it"
+              lede={<InlineCode text={entry().use} />}
+            />
+            <dl class="grid border-t border-dashed border-border sm:grid-cols-2 lg:grid-cols-4">
+              <For each={entry().facts}>
+                {(fact) => (
+                  <div class="border-b border-dashed border-border px-4 py-5 last:border-b-0 sm:border-r sm:px-6 lg:border-b-0 lg:last:border-r-0">
+                    <dt class="font-medium">{fact.label}</dt>
+                    <dd class="mt-1 text-sm text-pretty text-muted-foreground">
+                      <InlineCode text={fact.text} />
+                    </dd>
+                  </div>
+                )}
+              </For>
+            </dl>
+          </GuideRails>
+        )}
+      </Show>
+
       <Show when={demo && demo.props.length > 0}>
         <GuideRails>
           <SectionTitle
@@ -172,7 +198,7 @@ function EffectDetail(props: { effect: EffectMeta }) {
                         {prop.default ?? "required"}
                       </TableCell>
                       <TableCell class="text-sm text-pretty whitespace-normal">
-                        {prop.description}
+                        <InlineCode text={prop.description} />
                       </TableCell>
                     </TableRow>
                   )}

@@ -25,6 +25,7 @@ const switchRootClass = [
 
 interface SwitchRootProps extends ComponentProps<typeof SwitchPrimitive.Root> {
   size?: "sm" | "default";
+  /** Fill with the brand colour when on, in place of the text colour. */
   brand?: boolean;
 }
 
@@ -46,6 +47,7 @@ interface SwitchRootProviderProps extends ComponentProps<
   typeof SwitchPrimitive.RootProvider
 > {
   size?: "sm" | "default";
+  /** Fill with the brand colour when on, in place of the text colour. */
   brand?: boolean;
 }
 

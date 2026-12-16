@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 
 import { CodeBlock } from "./code";
 import { InstallCommand } from "./install-command";
+import { type ComponentDoc, type PartDoc, PartsReference } from "./parts";
 import {
   catalogInOrder,
   categoryLabels,
@@ -46,15 +47,29 @@ import { GITHUB_URL } from "./site";
 export type PageMeta = {
   /** Example titles, in order. */
   toc: string[];
-  /** The components the file exports. */
-  parts: string[];
+  /** The component's source files that export something. */
+  files: string[];
+  /** The components they export, what each is built on and adds. */
+  parts: PartDoc[];
+  /** The Ark UI components the file is built on. */
+  ark: ComponentDoc["ark"];
+  /** What else the file exports: hooks, variant functions, contexts. */
+  also: string[];
   /** npm packages the component needs. */
   npm: string[];
   /** Other registry items it pulls in. */
   requires: string[];
 };
 
-const noMeta: PageMeta = { toc: [], parts: [], npm: [], requires: [] };
+const noMeta: PageMeta = {
+  toc: [],
+  files: [],
+  parts: [],
+  ark: [],
+  also: [],
+  npm: [],
+  requires: [],
+};
 
 const slug = (title: string) =>
   title
@@ -154,21 +169,13 @@ export function PreviewPage(props: {
 
         <Show when={meta().parts.length > 0}>
           <section id="parts" class={sectionClass}>
-            <h2 class={sectionTitleClass}>Parts</h2>
-            <p class="mt-2 max-w-2xl text-pretty text-muted-foreground">
-              Everything <code class="font-mono text-[0.9em]">{props.name}.tsx</code>{" "}
-              exports. Each part is styled on its own, so you can use them as they are or
-              put them together differently.
-            </p>
-            <ul class="mt-5 flex flex-wrap gap-1.5">
-              <For each={meta().parts}>
-                {(part) => (
-                  <li class="rounded-md border border-border px-2 py-1 font-mono text-[13px]">
-                    {part}
-                  </li>
-                )}
-              </For>
-            </ul>
+            <h2 class={sectionTitleClass}>Parts and props</h2>
+            <PartsReference
+              files={meta().files}
+              parts={meta().parts}
+              ark={meta().ark}
+              also={meta().also}
+            />
           </section>
         </Show>
 
@@ -247,7 +254,9 @@ export function PreviewPage(props: {
         <OnThisPage
           sections={[
             ...meta().toc.map((title) => ({ id: slug(title), title })),
-            ...(meta().parts.length > 0 ? [{ id: "parts", title: "Parts" }] : []),
+            ...(meta().parts.length > 0
+              ? [{ id: "parts", title: "Parts and props" }]
+              : []),
             { id: "source", title: "Source" },
           ]}
         />

@@ -9,8 +9,9 @@
  *                           imports it uses, any helper or data from the same
  *                           file it refers to, then its JSX
  *   <PreviewPage meta={…}>  the example titles (for the on-this-page list),
- *                           the parts the component exports, and what the
- *                           registry says it depends on
+ *                           the parts the component exports with their
+ *                           props (see ./parts.ts), and what the registry
+ *                           says it depends on
  *
  * So the code shown is always the code that runs, and a page needs nothing
  * beyond its examples.
@@ -19,6 +20,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 import { parseAst, type Plugin } from "vite";
+
+import { componentDoc } from "./parts.ts";
 
 type Node = { type: string; start: number; end: number } & Record<string, any>;
 
@@ -97,27 +100,6 @@ function importLine(source: string, uses: Import[]): string {
   if (line.length <= 88 || named.length === 0) return line;
   const rest = [fallback?.local, namespace && `* as ${namespace.local}`].filter(Boolean);
   return `import ${[...rest, `{\n  ${named.join(",\n  ")},\n}`].join(", ")} from "${source}";`;
-}
-
-/** The value exports of a component file that are components (capitalised). */
-function partsOf(file: string): string[] {
-  if (!existsSync(file)) return [];
-  const parts: string[] = [];
-  for (const statement of parse(readFileSync(file, "utf8")).body as Node[]) {
-    if (statement.type !== "ExportNamedDeclaration" || statement.exportKind === "type") {
-      continue;
-    }
-    for (const specifier of statement.specifiers as Node[]) {
-      if (specifier.exportKind === "type") continue;
-      const name: string = specifier.exported.name;
-      if (/^[A-Z]/.test(name) && !name.endsWith("Context")) parts.push(name);
-    }
-    const declared = statement.declaration as Node | null;
-    if (declared?.type === "FunctionDeclaration" && /^[A-Z]/.test(declared.id.name)) {
-      parts.push(declared.id.name);
-    }
-  }
-  return parts;
 }
 
 function dependenciesOf(file: string): { npm: string[]; requires: string[] } {
@@ -254,7 +236,7 @@ export function transformPage(
     });
     const meta = {
       toc: titles,
-      parts: partsOf(join(options.components, name, `${name}.tsx`)),
+      ...componentDoc(join(options.components, name), name),
       ...dependenciesOf(join(options.registry, `${name}.json`)),
     };
     for (const page of pages) {

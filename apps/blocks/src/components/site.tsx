@@ -40,6 +40,7 @@ export function PageHeader(props: {
   // Resolved once: reading `props.children` for the test and again to render
   // would build the elements twice, which breaks hydration.
   const aside = children(() => props.children);
+  const lede = children(() => props.lede);
   return (
     <header class="grid gap-8 px-4 py-10 *:min-w-0 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:py-12">
       <div>
@@ -67,9 +68,9 @@ export function PageHeader(props: {
         <h1 class="text-4xl font-semibold tracking-[-0.03em] text-balance">
           {props.title}
         </h1>
-        <Show when={props.lede}>
+        <Show when={lede()}>
           <p class="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            {props.lede}
+            {lede()}
           </p>
         </Show>
       </div>
@@ -82,13 +83,16 @@ export function PageHeader(props: {
 
 /** A heading inside a page, over a grid of cards or a block of text. */
 export function SectionTitle(props: { title: string; lede?: JSX.Element; id?: string }) {
+  // Resolved once: reading a JSX prop builds its elements again each time, and
+  // doing that for the test and then the render breaks hydration.
+  const lede = children(() => props.lede);
   return (
     <div class="px-4 pt-10 pb-6 sm:px-6">
       <h2 id={props.id} class="text-2xl font-semibold tracking-[-0.02em]">
         {props.title}
       </h2>
-      <Show when={props.lede}>
-        <p class="mt-2 max-w-2xl text-pretty text-muted-foreground">{props.lede}</p>
+      <Show when={lede()}>
+        <p class="mt-2 max-w-2xl text-pretty text-muted-foreground">{lede()}</p>
       </Show>
     </div>
   );

@@ -87,7 +87,9 @@ const contentBySide: Record<SheetSide, string> = {
 // ─── Content ──────────────────────────────────────────────────────────────────
 
 interface SheetContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
+  /** The edge of the screen the sheet slides in from. */
   side?: SheetSide;
+  /** Draws a close button in the top corner. */
   showCloseButton?: boolean;
 }
 

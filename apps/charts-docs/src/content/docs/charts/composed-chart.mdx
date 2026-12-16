@@ -1,6 +1,6 @@
 ---
 title: Composed chart
-description: Bars and lines on shared axes.
+description: Bars and lines on shared axes, for two measures of the same categories, such as a total and a rate.
 order: 13
 group: Charts
 ---
@@ -38,8 +38,8 @@ import ComposedChartExamples from "../_examples/composed-chart";
   smaller surface than either: six bar fills rather than eight, no stacking, no
   layout swap, no hover-reveal. If you need those, use the dedicated chart.
 
-  **Order matters.** Bars and lines are drawn in the order their elements
-  appear, so a `<Line>` declared before a `<Bar>` is painted underneath it.
+  **Bars sit under lines.** Whatever order you write them in, every bar is
+  drawn beneath every line.
 </Callout>
 
 ## Examples
@@ -103,5 +103,6 @@ your own `data` and `config`.
   <ApiRow name="isClickable" type="boolean" default="false" />
 </ApiTable>
 
-Bars and lines glow by different mechanisms — a bar's is a canvas shadow, a
-line's is a wider translucent copy drawn beneath it. Both are `glow`.
+Bars and lines glow by different mechanisms. A bar's is a canvas shadow. A
+line's is a stack of wider, fainter, blurred copies of the stroke drawn beneath
+it, so the glow keeps the line's gradient. Both are `glow`.

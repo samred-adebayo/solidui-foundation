@@ -14,6 +14,7 @@
     "./code.css": "./src/code.css",
     "./code-langs": "./src/code-langs.ts",
     "./install-command": "./src/install-command.tsx",
+    "./inline-code": "./src/inline-code.tsx",
     "./on-this-page": "./src/on-this-page.tsx",
     "./search": "./src/search.tsx",
     "./section-heading": "./src/section-heading.tsx"
