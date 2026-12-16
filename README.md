@@ -57,6 +57,8 @@ it: before running `vp check` on its own in a fresh clone, run `vp run -r build`
 - **Registries are generated.** `registry.json` and `public/r` come from the
   `build-registry` scripts; `node scripts/build-registry.ts --check` in `packages/ui`
   verifies the committed file.
+- **Site and registry addresses are written once**, in `packages/site/src/config.ts`. See
+  [Deploying](#deploying).
 
 ## Commit hooks and CI
 
@@ -66,6 +68,90 @@ it: before running `vp check` on its own in a fresh clone, run `vp run -r build`
 - Skip once with `VP_GIT_HOOKS=0 git commit …`; turn off for a clone with `vp hooks disable`.
 - CI (`.github/workflows/ci.yml`) runs `vp run ready` on pushes to `main` and on pull
   requests. Dependabot keeps the Action versions current.
+
+## Deploying
+
+The three apps are static sites on Cloudflare Pages, one project each. Each also serves
+its registry at `/r`.
+
+| App                | Pages project        | Address                                |
+| ------------------ | -------------------- | -------------------------------------- |
+| `apps/arc-docs`    | `solidui-components` | `https://solidui-components.pages.dev` |
+| `apps/charts-docs` | `solidui-charts`     | `https://solidui-charts.pages.dev`     |
+| `apps/blocks`      | `solidui-blocks`     | `https://solidui-blocks.pages.dev`     |
+
+`.github/workflows/deploy.yml` runs on every push to `main` (and by hand from the Actions
+tab): it runs `vp run ready`, then uploads each `apps/<app>/dist/client` with Wrangler. It
+never runs for a pull request. Until the two secrets below exist it logs "Deploy skipped"
+and passes without uploading anything.
+
+**The addresses live in one file**, `packages/site/src/config.ts` (`DEPLOYED_URL`).
+Headers, footers, install commands, canonical tags, the sitemap and the registries'
+dependency URLs all read it. To move a site: change it there, run
+`vp run charts-docs#registry:build`, update `homepage` in `packages/ui/registry.json` (the
+Components build fails until it matches), and edit the READMEs and the project name in the
+workflow. To build one site for another address without editing anything, set
+`VITE_COMPONENTS_URL`, `VITE_CHARTS_URL` or `VITE_BLOCKS_URL` (a full origin, no trailing
+slash) for the build.
+
+Each build writes a `404.html` (`packages/site/scripts/build-404.ts`). Pages needs it: a
+site without one is treated as a single-page app, and every unknown address, a registry
+item that does not exist included, is answered with the home page and status 200.
+
+### One-time setup
+
+Only the account owner can do these. Do them in this order: with the secrets in place and
+a project missing, the workflow fails.
+
+1. **Create the three projects** as Direct Upload projects with `main` as the production
+   branch. From any folder:
+
+   ```bash
+   npx wrangler@4.174.0 login
+   ```
+
+   ```bash
+   npx wrangler@4.174.0 pages project create solidui-components --production-branch=main
+   ```
+
+   ```bash
+   npx wrangler@4.174.0 pages project create solidui-charts --production-branch=main
+   ```
+
+   ```bash
+   npx wrangler@4.174.0 pages project create solidui-blocks --production-branch=main
+   ```
+
+   Each command prints the project's address. If it is not the one in the table above
+   (Cloudflare adds a suffix when a `pages.dev` name is taken), put the address it gave in
+   `DEPLOYED_URL` before the first deploy. The dashboard can create a project too
+   (Workers & Pages, Create application, Get started, Drag and drop your files), but it
+   wants files uploaded on the spot and gives no control over the production branch.
+
+2. **Create an API token** that can do one thing. In the Cloudflare dashboard open
+   Account API tokens (`https://dash.cloudflare.com/?to=/:account/api-tokens`), select
+   Create Token, then Get started beside Custom Token. Under Permissions choose
+   _Account_, _Cloudflare Pages_, _Edit_, and nothing else. Continue to summary, Create
+   Token, and copy it: it is shown once.
+
+3. **Find the account ID**: it is in the table `npx wrangler@4.174.0 whoami` prints.
+
+4. **Add both as repository secrets** on GitHub, under Settings, Secrets and variables,
+   Actions, New repository secret: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Or
+   from a clone, which asks for each value without echoing it:
+
+   ```bash
+   gh secret set CLOUDFLARE_API_TOKEN
+   ```
+
+   ```bash
+   gh secret set CLOUDFLARE_ACCOUNT_ID
+   ```
+
+5. **Deploy**: push to `main`, or run the Deploy workflow from the Actions tab.
+
+The Wrangler version is pinned in the workflow (`WRANGLER_VERSION`); Dependabot does not
+update it.
 
 ## License
 
