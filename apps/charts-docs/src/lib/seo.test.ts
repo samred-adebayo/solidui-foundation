@@ -47,12 +47,12 @@ describe("the route table", () => {
     ).toEqual([]);
   });
 
-  it("has an entry for every chart demo", () => {
+  it("has a page for every chart", () => {
     const paths = new Set(ROUTES.map((route) => route.path));
     const missing = CHART_LINKS.filter((chart) => !paths.has(chart.to));
     expect(
       missing.map((chart) => chart.to),
-      "chart routes with no route entry",
+      "charts with no docs page",
     ).toEqual([]);
   });
 

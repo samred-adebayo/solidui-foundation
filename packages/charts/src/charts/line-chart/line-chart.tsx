@@ -893,11 +893,11 @@ function EChartsLineChartRoot<TData extends Record<string, unknown>>(
           {/* motion/react has no Solid port; tw-animate-css covers the same
               entrance, and reduced motion drops it entirely. */}
           <div
-            class={`text-primary flex items-center justify-center gap-2 rounded-md border bg-background px-2 py-0.5 text-sm ${
+            class={`flex items-center justify-center gap-2 rounded-md border bg-background px-2 py-0.5 text-sm text-primary ${
               reducedMotion() ? "" : "animate-in duration-200 zoom-in-95 fade-in"
             }`}
           >
-            <div class="border-t-primary h-3 w-3 animate-spin rounded-full border border-border" />
+            <div class="h-3 w-3 animate-spin rounded-full border border-border border-t-primary" />
             <span>Loading</span>
           </div>
         </div>

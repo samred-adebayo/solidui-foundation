@@ -20,11 +20,12 @@
     // verbatimModuleSyntax is deliberately OFF. It buys style, not safety, and
     // solid-foundation-design-system doesn't use it — enabling it here would
     // force an edit into every vendored component and guarantee drift.
-    // App code uses `~/*`. The other two mirror vite.config.ts: @solidui/ui
-    // components import each other in the shadcn registry form.
+    // App code uses `~/*`. The others mirror vite.config.ts: @solidui/ui and
+    // @solidui/effects components import each other in the shadcn registry form.
     "paths": {
       "~/*": ["./src/*"],
       "@/components/ui/*": ["../../packages/ui/src/components/ui/*"],
+      "@/components/effects/*": ["../../packages/effects/src/components/effects/*"],
       "@/lib/utils": ["../../packages/ui/src/lib/utils.ts"]
     },
 

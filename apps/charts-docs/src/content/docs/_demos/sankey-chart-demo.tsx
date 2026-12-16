@@ -35,8 +35,9 @@ export function SankeyChartDemo() {
         renderer={DOCS_RENDERER}
         class="h-full w-full"
       >
-        <EChartsSankeyChart.Node />
-        <EChartsSankeyChart.NodeLabel />
+        <EChartsSankeyChart.Node>
+          <EChartsSankeyChart.NodeLabel position="outside" />
+        </EChartsSankeyChart.Node>
         <EChartsSankeyChart.Link />
         <EChartsSankeyChart.Tooltip />
       </EChartsSankeyChart>

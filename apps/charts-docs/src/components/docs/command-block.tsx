@@ -1,4 +1,3 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 /**
  * A shell command, per package manager.
  *
@@ -10,11 +9,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
  * both from one table keeps a fifth package manager a one-line change instead
  * of an eight-place edit.
  */
-import { For, Show } from "solid-js";
+import { CopyButton } from "@solidui/site/code";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
+import { For, Show, createSignal } from "solid-js";
 
 import { SITE_URL } from "~/lib/site";
-
-import { CopyButton } from "./copy-button";
 
 /**
  * Where the registry items are served: this site's `public/r`, built by
@@ -41,24 +40,30 @@ function commandFor(pm: (typeof MANAGERS)[number], props: Props): string {
 }
 
 export function CommandBlock(props: Props) {
+  const [manager, setManager] = createSignal<string>(MANAGERS[0].id);
+  const current = () =>
+    commandFor(MANAGERS.find((pm) => pm.id === manager()) ?? MANAGERS[0], props);
+
   return (
-    <div class="my-4 overflow-hidden rounded-lg border border-border">
-      <Tabs defaultValue={MANAGERS[0].id}>
-        <div class="border-b border-border bg-muted/40 px-3 py-2">
-          <TabsList>
+    <div class="my-4 overflow-hidden rounded-lg border border-border bg-background">
+      <Tabs value={manager()} onValueChange={(e) => setManager(e.value)} class="gap-0">
+        <div class="flex items-center justify-between border-b border-border bg-muted/50 p-1">
+          <TabsList class="bg-transparent p-0 font-mono" aria-label="Package manager">
             <For each={MANAGERS}>
-              {(pm) => <TabsTrigger value={pm.id}>{pm.label}</TabsTrigger>}
+              {(pm) => (
+                <TabsTrigger value={pm.id} class="text-xs">
+                  {pm.label}
+                </TabsTrigger>
+              )}
             </For>
           </TabsList>
+          <CopyButton text={current} />
         </div>
         <For each={MANAGERS}>
           {(pm) => (
-            <TabsContent value={pm.id} class="relative m-0">
-              <div class="absolute top-2 right-2">
-                <CopyButton value={commandFor(pm, props)} />
-              </div>
-              <pre class="overflow-x-auto p-4 pr-20 text-sm">
-                <code class="font-mono">{commandFor(pm, props)}</code>
+            <TabsContent value={pm.id}>
+              <pre class="px-3 py-3 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap">
+                <code>{commandFor(pm, props)}</code>
               </pre>
             </TabsContent>
           )}

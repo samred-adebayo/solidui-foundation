@@ -6,6 +6,7 @@ group: Charts
 ---
 
 import { SankeyChartDemo } from "../_demos/sankey-chart-demo";
+import SankeyChartExamples from "../_examples/sankey-chart";
 
 # Sankey chart
 
@@ -36,8 +37,9 @@ const data: SankeyData = {
 };
 
 <EChartsSankeyChart data={data} config={config}>
-  <EChartsSankeyChart.Node radius={4} />
-  <EChartsSankeyChart.NodeLabel position="outside" showValues />
+  <EChartsSankeyChart.Node radius={4}>
+    <EChartsSankeyChart.NodeLabel position="outside" showValues />
+  </EChartsSankeyChart.Node>
   <EChartsSankeyChart.Link variant="gradient" />
   <EChartsSankeyChart.Tooltip />
 </EChartsSankeyChart>
@@ -48,6 +50,14 @@ const data: SankeyData = {
   without labels rather than falling back to one — the same presence-is-config
   rule as everywhere else, applied one level deeper.
 </Callout>
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<SankeyChartExamples />
 
 ## Root props
 

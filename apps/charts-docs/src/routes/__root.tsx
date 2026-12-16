@@ -21,7 +21,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { name: "theme-color", content: "#090909" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -31,7 +31,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap",
       },
     ],
   }),
@@ -43,9 +43,14 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <SiteNav />
-      <Outlet />
-      <SiteFooter />
+      {/* The guide rails' corner marks hang a few pixels outside the column,
+          which on a phone is outside the window; clipping keeps the page from
+          scrolling sideways. */}
+      <div class="min-h-screen overflow-x-clip bg-background">
+        <SiteNav />
+        <Outlet />
+        <SiteFooter />
+      </div>
     </RootDocument>
   );
 }

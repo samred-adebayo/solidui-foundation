@@ -6,6 +6,7 @@ group: Charts
 ---
 
 import { ComposedChartDemo } from "../_demos/composed-chart-demo";
+import ComposedChartExamples from "../_examples/composed-chart";
 
 # Composed chart
 
@@ -40,6 +41,14 @@ import { ComposedChartDemo } from "../_demos/composed-chart-demo";
   **Order matters.** Bars and lines are drawn in the order their elements
   appear, so a `<Line>` declared before a `<Bar>` is painted underneath it.
 </Callout>
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<ComposedChartExamples />
 
 ## Root props
 

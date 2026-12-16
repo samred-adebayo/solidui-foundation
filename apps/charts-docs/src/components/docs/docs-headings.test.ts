@@ -51,14 +51,37 @@ describe("docs headings", () => {
         // equal, and would prove nothing.
         expect(rendered.length).toBeGreaterThan(0);
 
+        // A chart page's examples are listed too. Their anchors are put on the
+        // page by the Example component, not by a heading in the .mdx, so they
+        // are checked against the example file instead.
+        const isExample = (id: string) => id.startsWith("example-");
+        const fromPage = source.headings.map((h) => h.id).filter((id) => !isExample(id));
+
         // Every advertised anchor must exist on the page...
-        const dangling = source.headings
-          .map((h) => h.id)
-          .filter((id) => !rendered.includes(id));
+        const dangling = fromPage.filter((id) => !rendered.includes(id));
         expect(dangling).toEqual([]);
 
         // ...and the list must not silently miss headings the page does have.
-        expect(source.headings.map((h) => h.id)).toEqual(rendered);
+        expect(fromPage).toEqual(rendered);
+
+        const examples = source.headings.filter((h) => isExample(h.id));
+        const imported = String(file).match(/from\s+"(\.\.?\/_examples\/[^"]+)"/);
+        if (!imported) {
+          expect(examples).toEqual([]);
+          return;
+        }
+        const exampleFile = readFileSync(
+          resolve(
+            import.meta.dirname,
+            `../../content/docs/${page.slug}/../${imported[1]}.tsx`,
+          ),
+          "utf8",
+        );
+        const titles = [...exampleFile.matchAll(/<Example\b/g)].length;
+        // One entry per example: an `<Example>` whose title is not the first
+        // attribute, or not a plain string, would be left out of the list.
+        expect(examples.length).toBe(titles);
+        expect(new Set(examples.map((h) => h.id)).size).toBe(titles);
       },
       COMPILE_TIMEOUT_MS,
     );

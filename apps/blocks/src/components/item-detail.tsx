@@ -148,7 +148,7 @@ export function ItemDetail(props: ItemDetailProps) {
                   <dd class="mt-2">
                     <Chips items={uses().charts}>
                       {(name, link) => (
-                        <a href={`${SECTIONS.charts.url}/${name}`} {...link}>
+                        <a href={`${SECTIONS.charts.url}/docs/charts/${name}`} {...link}>
                           {name}
                         </a>
                       )}

@@ -1,3 +1,4 @@
+import { CopyButton } from "@solidui/site/code";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 /**
  * The Preview / Code pair every docs page is built from.
@@ -11,7 +12,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 import { For, Show, createMemo, createResource, createSignal } from "solid-js";
 import type { JSX } from "solid-js";
 
-import { CopyButton } from "./copy-button";
 import { REGISTRY_SOURCES, sourceLabel } from "./registry-sources";
 
 export type ComponentPreviewProps = {
@@ -26,15 +26,15 @@ export function ComponentPreview(props: ComponentPreviewProps) {
 
   return (
     <div class="my-6 overflow-hidden rounded-lg border border-border">
-      <Tabs defaultValue="preview">
-        <div class="border-b border-border bg-muted/40 px-3 py-2">
-          <TabsList>
+      <Tabs defaultValue="preview" class="gap-0">
+        <div class="border-b border-border bg-muted/50 p-1">
+          <TabsList class="bg-transparent p-0">
             <TabsTrigger value="preview">Preview</TabsTrigger>
             <TabsTrigger value="code">Code</TabsTrigger>
           </TabsList>
         </div>
 
-        <TabsContent value="preview" class="p-6">
+        <TabsContent value="preview" class="p-3 sm:p-6">
           {props.children}
         </TabsContent>
 
@@ -81,9 +81,10 @@ function SourceView(props: { path: string }) {
       >
         {(m) => (
           <div class="relative">
-            <div class="absolute top-2 right-2 z-10">
-              <CopyButton value={m().code} />
-            </div>
+            <CopyButton
+              text={() => m().code}
+              class="absolute top-1.5 right-1.5 z-10 bg-muted hover:bg-border"
+            />
             {/* Shiki emits a complete <pre>; rendering it as HTML is the whole
                 point of highlighting at build time. The content is our own
                 source, read off disk by a Vite plugin — never user input. */}

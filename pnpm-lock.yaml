@@ -421,6 +421,9 @@ importers:
       '@solidui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
+      '@solidui/effects':
+        specifier: workspace:*
+        version: link:../../packages/effects
       '@solidui/site':
         specifier: workspace:*
         version: link:../../packages/site

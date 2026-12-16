@@ -7,26 +7,30 @@ import { describe, expect, it } from "vite-plus/test";
  * Every semantic color utility used by an @solidui/ui component this site
  * renders must resolve to a token this site actually defines.
  *
- * This exists because the components come from @solidui/ui but this site's
- * tokens are still EvilCharts', and the two vocabularies are not the same. On
- * the first pass this caught `bg-brand`, `bg-success` and `bg-warning` — real
- * in the design system, absent from EvilCharts — which would have rendered
- * Button's brand variant and three Badge variants with no background at all.
+ * The tokens are the shared ones in @solidui/tokens. This first existed when
+ * the site still carried EvilCharts' own tokens, where it caught `bg-brand`,
+ * `bg-success` and `bg-warning` missing: Button's brand variant and three Badge
+ * variants would have rendered with no background at all. It stays as the
+ * guard for the next time a component reaches for a token nobody defined.
  *
  * Only the components this site uses are checked (USED below). Add a name when
  * a page starts importing a new one. A failure means either add the token to
- * styles.css or drop the variant.
+ * the shared tokens or drop the variant.
  */
 
 const UI_DIR = resolve(
   import.meta.dirname,
   "../../../../../packages/ui/src/components/ui",
 );
-const CSS = readFileSync(resolve(import.meta.dirname, "../../styles/styles.css"), "utf8");
+const CSS = readFileSync(
+  resolve(import.meta.dirname, "../../../../../packages/tokens/src/tokens.css"),
+  "utf8",
+);
 
 /** The components this site renders, plus `spinner`, which button and badge import. */
 const USED = [
   "accordion",
+  "alert",
   "badge",
   "button",
   "card",
@@ -41,6 +45,7 @@ const USED = [
   "skeleton",
   "spinner",
   "tabs",
+  "toggle-group",
   "tooltip",
 ];
 
@@ -158,7 +163,7 @@ for (const file of USED.flatMap((name) => tsxFiles(join(UI_DIR, name)))) {
 describe("vendored components only use tokens we define", () => {
   it("finds tokens to check (guards against the scan silently matching nothing)", () => {
     expect(referenced.size).toBeGreaterThan(5);
-    expect(definedTokens.size).toBeGreaterThan(20);
+    expect(definedTokens.size).toBeGreaterThan(15);
   });
 
   it("references no undefined color token", () => {
@@ -170,7 +175,7 @@ describe("vendored components only use tokens we define", () => {
   });
 
   it.each(["brand", "brand-foreground", "success", "warning"])(
-    "%s is defined — added for the vendored components, absent from EvilCharts",
+    "%s is defined",
     (token) => {
       expect(definedTokens.has(token)).toBe(true);
     },

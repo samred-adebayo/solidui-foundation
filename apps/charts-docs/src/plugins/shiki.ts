@@ -57,11 +57,26 @@ export const SHIKI_LANGS = [
   "mdx",
 ] as const;
 
-export function shikiRaw(): Plugin {
-  // One highlighter for the whole build. Creating one per file re-parses every
-  // grammar, which turns a fast build into a slow one.
-  let highlighter: Promise<Highlighter> | undefined;
+/**
+ * One highlighter for the whole build. Creating one per file re-parses every
+ * grammar, which turns a fast build into a slow one.
+ */
+let highlighter: Promise<Highlighter> | undefined;
 
+/** `code` as dual-theme HTML. `lang` is one of SHIKI_LANGS. */
+export async function highlight(code: string, lang: string): Promise<string> {
+  highlighter ??= createHighlighter({
+    themes: Object.values(SHIKI_THEMES),
+    langs: [...SHIKI_LANGS],
+  });
+  return (await highlighter).codeToHtml(code, {
+    lang,
+    themes: SHIKI_THEMES,
+    defaultColor: false,
+  });
+}
+
+export function shikiRaw(): Plugin {
   return {
     name: "shiki-raw",
     async load(id) {
@@ -74,17 +89,8 @@ export function shikiRaw(): Plugin {
         throw new Error(`shiki-raw: no language mapping for ".${ext}" (${file})`);
       }
 
-      highlighter ??= createHighlighter({
-        themes: Object.values(SHIKI_THEMES),
-        langs: [...SHIKI_LANGS],
-      });
-
       const code = await readFile(file, "utf8");
-      const html = (await highlighter).codeToHtml(code, {
-        lang,
-        themes: SHIKI_THEMES,
-        defaultColor: false,
-      });
+      const html = await highlight(code, lang);
 
       // Both are exported: `html` to render, `code` for the copy button — which
       // must copy the source, not the markup.

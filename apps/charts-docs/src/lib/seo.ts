@@ -10,7 +10,6 @@
  * Google's first pass all read the HTML as served, so a page whose head is not
  * in that HTML unfurls as a bare title with no description and no image.
  */
-import { CHART_LINKS } from "./nav.ts";
 import { SITE_NAME, SITE_TAGLINE } from "./site.ts";
 
 /** The subset of a docs-index entry this module needs. */
@@ -25,7 +24,7 @@ export type SiteRoute = {
   indexable: boolean;
 };
 
-/** "Line Chart" → "Line Chart — SolidUI Charts"; the home title stands alone. */
+/** "Line chart" → "Line chart — SolidUI Charts"; the home title stands alone. */
 export function documentTitle(route: SiteRoute): string {
   return route.path === "/"
     ? `${SITE_NAME} — charts for SolidJS`
@@ -33,12 +32,16 @@ export function documentTitle(route: SiteRoute): string {
 }
 
 /**
- * Every URL the site answers with real content, built from the same tables the
- * nav and the docs sidebar use.
+ * Every URL the site answers with real content: the home page and the docs,
+ * read from the same index the sidebar uses. Each chart's page is one of the
+ * docs.
  *
- * Adding a chart or an .mdx page therefore adds a sitemap entry and a prebuilt
- * <head> for free — the failure mode this avoids is a new page that is live,
- * linked, and invisible to every crawler because nobody remembered a list.
+ * Adding an .mdx page therefore adds a sitemap entry and a prebuilt <head> for
+ * free — the failure mode this avoids is a new page that is live, linked, and
+ * invisible to every crawler because nobody remembered a list.
+ *
+ * The old demo addresses (`/line-chart` and so on) are not here: they only
+ * forward, so they stay out of the sitemap. See routes/$moved.tsx.
  */
 export function siteRoutes(docs: DocsMeta[]): SiteRoute[] {
   const home: SiteRoute = {
@@ -55,14 +58,7 @@ export function siteRoutes(docs: DocsMeta[]): SiteRoute[] {
     indexable: true,
   }));
 
-  const chartRoutes = CHART_LINKS.map((chart) => ({
-    path: chart.to,
-    title: `${chart.label} chart demo`,
-    description: chart.blurb ?? SITE_TAGLINE,
-    indexable: true,
-  }));
-
-  return [home, ...docsRoutes, ...chartRoutes];
+  return [home, ...docsRoutes];
 }
 
 /**

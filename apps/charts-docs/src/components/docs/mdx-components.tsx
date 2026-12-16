@@ -24,6 +24,7 @@
  * No MDXProvider: `solid-mdx` is at 0.0.7 and unmaintained, and passing
  * `components` explicitly costs one prop at the single call site.
  */
+import { CopyButton } from "@solidui/site/code";
 import { Show, splitProps } from "solid-js";
 import type { Component, JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
@@ -33,7 +34,7 @@ import { ApiHeading, ApiRow, ApiTable } from "./api-table";
 import { Callout } from "./callout";
 import { CommandBlock } from "./command-block";
 import { ComponentPreview } from "./component-preview";
-import { CopyButton } from "./copy-button";
+import { usePageLede } from "./lede";
 import { SourceBlock } from "./source-block";
 import { Step, StepContent, StepDescription, StepTitle, Steps } from "./steps";
 
@@ -137,15 +138,34 @@ function styled<T extends HTMLElement>(
 }
 
 const STYLED: Record<string, Component<never>> = {
-  h1: styled("h1", "mt-2 mb-4 scroll-m-20 text-3xl font-semibold tracking-tight"),
+  // The page's title, with its one-line description under it when the route
+  // supplies one (see lede.ts).
+  h1: (props: Props<HTMLHeadingElement>) => {
+    const lede = usePageLede();
+    return (
+      <>
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-[-0.03em] text-balance">
+          {props.children}
+        </h1>
+        <Show when={lede()}>
+          <p class="mt-3 mb-8 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
+            {lede()}
+          </p>
+        </Show>
+      </>
+    );
+  },
   h2: styled(
     "h2",
-    "border-border mt-10 mb-4 scroll-m-20 border-b pb-2 text-xl font-semibold tracking-tight",
+    "mt-12 mb-4 scroll-m-20 border-t border-dashed border-border pt-8 text-2xl font-semibold tracking-[-0.02em]",
   ),
   h3: styled("h3", "mt-8 mb-3 scroll-m-20 text-lg font-semibold tracking-tight"),
   h4: styled("h4", "mt-6 mb-2 scroll-m-20 font-semibold tracking-tight"),
   p: styled("p", "text-foreground/90 my-4 leading-7"),
-  a: styled("a", "text-primary font-medium underline underline-offset-4"),
+  a: styled(
+    "a",
+    "font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground",
+  ),
   strong: styled("strong", "font-semibold"),
   ul: styled("ul", "my-4 ml-6 list-disc space-y-2"),
   ol: styled("ol", "my-4 ml-6 list-decimal space-y-2"),
@@ -184,15 +204,19 @@ const STYLED: Record<string, Component<never>> = {
       "data-code",
     ]);
     return (
-      <div class="relative my-6 overflow-hidden rounded-lg border border-border">
+      <div class="relative my-6 overflow-hidden rounded-lg border border-border bg-muted/50">
         <Show when={local["data-code"]}>
           {(code) => (
-            <div class="absolute top-2 right-2 z-10">
-              <CopyButton value={code()} />
-            </div>
+            <CopyButton
+              text={code}
+              class="absolute top-1.5 right-1.5 z-10 bg-muted hover:bg-border"
+            />
           )}
         </Show>
-        <pre {...rest} class={cn("overflow-x-auto text-sm", local.class)} />
+        <pre
+          {...rest}
+          class={cn("overflow-x-auto p-4 text-[13px] leading-relaxed", local.class)}
+        />
       </div>
     );
   },
