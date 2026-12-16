@@ -19,6 +19,9 @@
     "./search": "./src/search.tsx",
     "./section-heading": "./src/section-heading.tsx"
   },
+  "scripts": {
+    "test": "vp test"
+  },
   "dependencies": {
     "@solidui/tokens": "workspace:*",
     "lucide-solid": "catalog:",
@@ -32,6 +35,7 @@
     "@types/node": "catalog:",
     "solid-js": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }
