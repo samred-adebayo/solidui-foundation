@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/docs/site";
 import { ComponentIndex } from "@/landing/component-index";
 import { Hero } from "@/landing/hero";
 import { PartsExplorer } from "@/landing/parts-explorer";
-import { FamilyCounts, HowItWorks, Sisters } from "@/landing/sections";
+import { Compared, FamilyCounts, HowItWorks, Sisters } from "@/landing/sections";
 import { Theming } from "@/landing/theming";
 
 export const Route = createFileRoute("/")({
@@ -41,6 +41,9 @@ function LandingPage() {
         </GuideRails>
         <GuideRails>
           <HowItWorks />
+        </GuideRails>
+        <GuideRails>
+          <Compared />
         </GuideRails>
         <GuideRails>
           <Sisters />

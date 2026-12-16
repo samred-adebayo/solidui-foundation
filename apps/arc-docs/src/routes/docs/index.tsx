@@ -32,6 +32,41 @@ function Introduction() {
         through a version bump.
       </P>
 
+      <H2 id="compared">How it compares</H2>
+      <P>
+        Solid has good component libraries already, and each is the right choice for
+        somebody.
+      </P>
+      <List>
+        <li>
+          <strong class="font-medium">A headless library.</strong>{" "}
+          <A href="https://kobalte.dev">Kobalte</A> and{" "}
+          <A href="https://ark-ui.com">Ark UI</A> give you behavior, focus management and
+          ARIA, and leave every style to you. Solid Arc is Ark UI with the styling written
+          and handed over as source. Go headless if you are building a design system from
+          nothing and want no starting point to undo.
+        </li>
+        <li>
+          <strong class="font-medium">A shadcn/ui port.</strong>{" "}
+          <A href="https://www.solid-ui.com">solid-ui.com</A> is the closest relative: an
+          unofficial port of shadcn/ui to Solid, which also copies source into your
+          project, through its own <C>solidui-cli</C>. Solid Arc differs in three ways. It
+          is built on Ark UI, it installs with the shadcn CLI and its registry format, and
+          its charts and page blocks are made from the same components.
+        </li>
+        <li>
+          <strong class="font-medium">A component package.</strong> A dependency decides
+          your markup and styling, and you change it from outside. Choose one if you want
+          updates to arrive with a version bump, which is the thing copying gives up.
+        </li>
+      </List>
+      <P>
+        On versions, as of December 2026: Solid Arc is written for Solid 1.9 and Tailwind
+        v4. The current releases of Kobalte and of solid-ui.com both target Solid 2, and
+        each keeps an older line for Solid 1 (Kobalte 0.13, and <C>solidui-cli@0.7.2</C>{" "}
+        with Tailwind v3). If you are on Solid 2, use one of them.
+      </P>
+
       <H2 id="what-you-get">What you get</H2>
       <List>
         <li>

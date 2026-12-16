@@ -1,4 +1,4 @@
-/** The landing page's smaller sections: the family counts, the install steps and the links to the other two sites. */
+/** The landing page's smaller sections: the family counts, the install steps, the comparison and the links to the other two sites. */
 import { BLOCKS, PAGES } from "@solidui/blocks/catalog";
 import chartRegistry from "@solidui/charts/src/registry.json";
 import { EFFECTS } from "@solidui/effects/catalog";
@@ -140,6 +140,96 @@ export function HowItWorks() {
           <CodeBlock lang="typescript" code={variants} class="mt-auto" />
         </Step>
       </ol>
+    </>
+  );
+}
+
+// ─── Next to the alternatives ─────────────────────────────────────────────────
+
+/**
+ * The other ways to get components into a Solid app: what each is, where Solid
+ * Arc differs, and when the other is the better choice. What is said of other
+ * projects is what their own docs said in December 2026; the Introduction
+ * guide carries the same comparison with the versions, so change both together.
+ */
+const ALTERNATIVES: {
+  name: string;
+  links: { name: string; href: string }[];
+  what: string;
+  here: string;
+  pick: string;
+}[] = [
+  {
+    name: "A headless library",
+    links: [
+      { name: "Kobalte", href: "https://kobalte.dev" },
+      { name: "Ark UI", href: "https://ark-ui.com" },
+    ],
+    what: "Behavior and accessibility with no styles. You write every class.",
+    here: "Solid Arc is that layer, Ark UI, with the styling already written and yours to edit.",
+    pick: "Pick headless when you are building a design system from nothing.",
+  },
+  {
+    name: "A shadcn/ui port",
+    links: [{ name: "solid-ui.com", href: "https://www.solid-ui.com" }],
+    what: "The closest relative. It also copies source into your app, through its own CLI.",
+    here: "Solid Arc is built on Ark UI, installs with the shadcn CLI, and comes with charts and page blocks made from the same components.",
+    pick: "Pick it when you are on Solid 2. Solid Arc is written for Solid 1.9.",
+  },
+  {
+    name: "A component package",
+    links: [],
+    what: "A dependency that decides your markup and styling. You change it from outside, with overrides.",
+    here: "Here a component is a file in your repository, so a change is an edit.",
+    pick: "Pick a package when you want updates to arrive with a version bump.",
+  },
+];
+
+export function Compared() {
+  return (
+    <>
+      <SectionHeading
+        title="How it compares"
+        lede="Solid has good component libraries already. This is what each one is, where Solid Arc differs, and when to choose the other."
+      >
+        <Link
+          to="/docs"
+          hash="compared"
+          class="text-sm font-medium underline underline-offset-4"
+        >
+          Read the comparison in full
+        </Link>
+      </SectionHeading>
+      <ul class="grid border-t border-dashed border-border *:min-w-0 lg:grid-cols-3">
+        <For each={ALTERNATIVES}>
+          {(entry) => (
+            <li class="flex flex-col gap-3 border-dashed border-border p-4 not-first:border-t sm:p-6 lg:not-first:border-t-0 lg:not-first:border-l">
+              <div>
+                <h3 class="font-medium">{entry.name}</h3>
+                <p class="mt-0.5 flex gap-3 text-sm empty:hidden">
+                  <For each={entry.links}>
+                    {(link) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+                      >
+                        {link.name}
+                      </a>
+                    )}
+                  </For>
+                </p>
+              </div>
+              <p class="text-pretty text-muted-foreground">{entry.what}</p>
+              <p class="text-pretty">{entry.here}</p>
+              <p class="mt-auto border-t border-dashed border-border pt-3 text-sm text-pretty text-muted-foreground">
+                {entry.pick}
+              </p>
+            </li>
+          )}
+        </For>
+      </ul>
     </>
   );
 }
