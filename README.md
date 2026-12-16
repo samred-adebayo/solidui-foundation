@@ -56,7 +56,9 @@ it: before running `vp check` on its own in a fresh clone, run `vp run -r build`
   package-level blocks.
 - **Registries are generated.** `registry.json` and `public/r` come from the
   `build-registry` scripts; `node scripts/build-registry.ts --check` in `packages/ui`
-  verifies the committed file.
+  verifies the committed file. A registry build fails if an item names an npm
+  dependency that only resolves inside this repository (`catalog:`, `workspace:`) or has an
+  empty version: `packages/site/scripts/registry-dependencies.ts`.
 - **Site and registry addresses are written once**, in `packages/site/src/config.ts`. See
   [Deploying](#deploying).
 
