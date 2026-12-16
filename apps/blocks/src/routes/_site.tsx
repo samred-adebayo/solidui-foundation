@@ -1,6 +1,6 @@
 import { SiteFooter } from "@solidui/site/footer";
 import { SiteHeader, siteNavLinkClass } from "@solidui/site/header";
-import { Link, Outlet, createFileRoute } from "@tanstack/solid-router";
+import { Link, Outlet, createFileRoute, useNavigate } from "@tanstack/solid-router";
 
 export const Route = createFileRoute("/_site")({
   component: SiteLayout,
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_site")({
  * continue, and a dashed divider where each section starts.
  */
 function SiteLayout() {
+  const navigate = useNavigate();
   return (
     // The rails' corner marks hang a few pixels outside the column, which on a
     // phone is outside the window; clipping keeps the page from scrolling sideways.
@@ -20,6 +21,8 @@ function SiteLayout() {
         section="blocks"
         contained
         home={(link) => <Link to="/" {...link} />}
+        // A search result on this site.
+        navigate={(path) => void navigate({ to: path })}
         links={() => (
           <>
             <Link to="/pages" class={siteNavLinkClass}>

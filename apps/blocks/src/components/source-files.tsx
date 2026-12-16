@@ -19,12 +19,17 @@ export function SourceFiles(props: { kind: ItemKind; name: string }) {
       }
     >
       <For each={sources()}>
-        {([file, code]) => (
+        {([file, source]) => (
           <section class="border-dashed border-border not-first:border-t">
             <h3 class="border-b border-dashed border-border px-4 py-2 font-mono text-xs text-muted-foreground sm:px-6">
               {file}
             </h3>
-            <CodeBlock flush code={code} class="max-h-[640px]" />
+            <CodeBlock
+              flush
+              code={source.code}
+              html={source.html}
+              class="max-h-[640px]"
+            />
           </section>
         )}
       </For>

@@ -6,6 +6,8 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+import { highlightCode, shikiRaw } from "../../packages/site/src/vite/highlight.ts";
+import { siteSearch } from "../../packages/site/src/vite/search.ts";
 import { exampleCode } from "./plugins/example-code.ts";
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -49,6 +51,14 @@ export default defineConfig({
       components: `${ui}/components/ui`,
       registry: here("./public/r"),
     }),
+    // After exampleCode, whose `code` attributes it highlights along with the
+    // guides' snippets.
+    highlightCode({
+      include: [here("./src")],
+      components: ["Example", "Code", "CodeBlock"],
+    }),
+    shikiRaw(),
+    siteSearch(here("../..")),
     tailwindcss(),
     tanstackStart({
       pages: movedPages,

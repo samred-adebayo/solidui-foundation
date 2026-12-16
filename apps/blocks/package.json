@@ -29,6 +29,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
+    "shiki": "4.4.3",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

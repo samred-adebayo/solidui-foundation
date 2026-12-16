@@ -353,6 +353,7 @@ export function Compose() {
       <div class="grid border-t border-dashed border-border *:min-w-0 lg:grid-cols-2">
         <CodeBlock
           flush
+          live
           code={composedCode(on)}
           class="border-b border-dashed border-border lg:border-r lg:border-b-0"
         />

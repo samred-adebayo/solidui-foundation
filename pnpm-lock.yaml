@@ -327,6 +327,9 @@ importers:
       '@tanstack/solid-router-devtools':
         specifier: ^1.131.35
         version: 1.167.2(@tanstack/router-core@1.171.39)(@tanstack/solid-router@1.170.43(solid-js@1.9.17))(csstype@3.2.3)(solid-js@1.9.17)
+      shiki:
+        specifier: 4.4.3
+        version: 4.4.3
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.3
@@ -397,6 +400,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      shiki:
+        specifier: 4.4.3
+        version: 4.4.3
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.3
@@ -589,10 +595,16 @@ importers:
       lucide-solid:
         specifier: 'catalog:'
         version: 1.61.0(solid-js@1.9.17)
+      shiki:
+        specifier: 4.4.3
+        version: 4.4.3
     devDependencies:
       '@solidui/ui':
         specifier: workspace:*
         version: link:../ui
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       solid-js:
         specifier: 'catalog:'
         version: 1.9.17

@@ -33,6 +33,7 @@
     "@tanstack/solid-devtools": "^0.8.5",
     "@tanstack/solid-form-devtools": "^0.2.29",
     "@tanstack/solid-router-devtools": "^1.131.35",
+    "shiki": "4.4.3",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

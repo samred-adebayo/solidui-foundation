@@ -5,6 +5,7 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+import { siteSearch } from "../../packages/site/src/vite/search.ts";
 import { MOVED_PAGES } from "./src/lib/nav.ts";
 import { docsIndex } from "./src/plugins/docs-index.ts";
 import { exampleCode } from "./src/plugins/example-code.ts";
@@ -57,6 +58,7 @@ export default defineConfig(({ mode }) => {
             }),
           ]),
       shikiRaw(),
+      siteSearch(resolve(import.meta.dirname, "../..")),
       exampleCode(resolve(import.meta.dirname, "src/content/docs/_examples")),
       mdxPlugin(),
       // Must come after tanstackStart.

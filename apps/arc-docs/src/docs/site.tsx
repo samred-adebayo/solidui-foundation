@@ -4,7 +4,7 @@
  */
 import { SiteFooter as FamilyFooter } from "@solidui/site/footer";
 import { SiteHeader as FamilyHeader, siteNavLinkClass } from "@solidui/site/header";
-import { Link } from "@tanstack/solid-router";
+import { Link, useNavigate } from "@tanstack/solid-router";
 
 export { GITHUB_URL } from "@solidui/site/config";
 
@@ -13,11 +13,18 @@ export const SITE_NAME = "Solid Arc";
 
 /** `contained` holds the bar to the page container, for pages laid out on rails. */
 export function SiteHeader(props: { contained?: boolean }) {
+  const navigate = useNavigate();
   return (
     <FamilyHeader
       section="components"
       contained={props.contained}
       home={(link) => <Link to="/" {...link} />}
+      // A search result on this site: its address, and the part of the page
+      // after a `#`.
+      navigate={(path) => {
+        const [to, hash] = path.split("#");
+        void navigate({ to, hash });
+      }}
       links={() => (
         <>
           <Link to="/docs" class={siteNavLinkClass}>

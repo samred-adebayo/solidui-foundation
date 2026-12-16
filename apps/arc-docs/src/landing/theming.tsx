@@ -12,6 +12,7 @@ import { PatternBackground } from "@/components/effects/pattern-background";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SegmentGroup, SegmentGroupItem } from "@/components/ui/segment-group";
+import { CodeBlock } from "@/docs/code";
 import { cn } from "@/lib/utils";
 
 import { MonitorForm } from "./hero";
@@ -205,9 +206,14 @@ export function Theming() {
           </div>
         </div>
 
-        <pre class="overflow-x-auto border-t border-dashed border-border bg-muted/40 p-6 font-mono text-[13px] leading-relaxed lg:border-t-0 lg:border-l">
-          <code>{css()}</code>
-        </pre>
+        {/* The CSS follows the controls, so it is highlighted in the browser. */}
+        <CodeBlock
+          flush
+          live
+          lang="css"
+          code={css()}
+          class="border-t border-dashed border-border lg:border-t-0 lg:border-l"
+        />
       </div>
     </>
   );

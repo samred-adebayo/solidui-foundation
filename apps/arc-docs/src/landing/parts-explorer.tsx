@@ -46,6 +46,7 @@ import {
   SwitchRoot,
   SwitchThumb,
 } from "@/components/ui/switch";
+import { CodeBlock } from "@/docs/code";
 import { cn } from "@/lib/utils";
 
 import { SectionHeading } from "./section";
@@ -254,9 +255,13 @@ export function PartsExplorer() {
           </For>
         </ul>
 
-        <pre class="overflow-x-auto border-t border-dashed border-border bg-muted/40 p-6 font-mono text-[13px] leading-relaxed lg:border-t-0 lg:border-l">
-          <code>{current().code}</code>
-        </pre>
+        {/* The code follows the tab, so it is highlighted in the browser. */}
+        <CodeBlock
+          flush
+          live
+          code={current().code}
+          class="border-t border-dashed border-border lg:border-t-0 lg:border-l"
+        />
       </div>
     </>
   );

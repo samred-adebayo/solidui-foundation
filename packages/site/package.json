@@ -11,18 +11,24 @@
     "./footer": "./src/site-footer.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./code": "./src/code.tsx",
+    "./code.css": "./src/code.css",
+    "./code-langs": "./src/code-langs.ts",
     "./install-command": "./src/install-command.tsx",
+    "./on-this-page": "./src/on-this-page.tsx",
+    "./search": "./src/search.tsx",
     "./section-heading": "./src/section-heading.tsx"
   },
   "dependencies": {
     "@solidui/tokens": "workspace:*",
-    "lucide-solid": "catalog:"
+    "lucide-solid": "catalog:",
+    "shiki": "4.4.3"
   },
   "peerDependencies": {
     "solid-js": "catalog:"
   },
   "devDependencies": {
     "@solidui/ui": "workspace:*",
+    "@types/node": "catalog:",
     "solid-js": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"

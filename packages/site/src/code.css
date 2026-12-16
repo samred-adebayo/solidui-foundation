@@ -1,0 +1,52 @@
+/* Highlighted code, on all three sites.
+ *
+ * Shiki renders both themes at once and puts each as a custom property on
+ * every token:
+ *
+ *   <span style="--shiki-light:#D32F2F;--shiki-dark:#A0A0A0">
+ *
+ * Nothing picks between them until these rules do, and without them code shows
+ * in the body colour and looks plausibly, silently unhighlighted. `.dark` is
+ * the theme class the tokens use.
+ *
+ * Each theme also names a background. It is left unused: code sits on the
+ * frame it is put in.
+ */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Shiki wraps the code in its own <pre>. Long lines scroll instead of
+   wrapping, which keeps the columns readable. */
+.shiki {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.shiki code {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+}
+
+/* Inside a CodeBlock the frame scrolls, both ways, so the <pre> must not: a
+   scrollbar of its own would sit at the bottom of a block taller than the
+   frame, out of sight. The room on the right is for the copy button. */
+.code-html > .shiki {
+  width: fit-content;
+  min-width: 100%;
+  overflow: visible;
+  padding-right: 3rem;
+}
+
+.code-html > .shiki:focus-visible {
+  outline: none;
+}

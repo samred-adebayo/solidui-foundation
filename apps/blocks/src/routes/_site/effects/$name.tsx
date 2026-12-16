@@ -134,6 +134,7 @@ function EffectDetail(props: { effect: EffectMeta }) {
             </div>
             <CodeBlock
               flush
+              live
               code={usage()}
               class="border-t border-dashed border-border"
             />

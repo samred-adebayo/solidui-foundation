@@ -8,6 +8,7 @@ import ArrowUpRightIcon from "lucide-solid/icons/arrow-up-right";
 import { For, type JSX } from "solid-js";
 
 import { Badge } from "@/components/ui/badge";
+import { CodeBlock } from "@/docs/code";
 import { catalog, registryUrl } from "@/docs/registry";
 
 import { SectionHeading } from "./section";
@@ -57,11 +58,10 @@ export function FamilyCounts() {
 
 // ─── How it works ─────────────────────────────────────────────────────────────
 
-const steps: { title: string; body: string; code: () => string }[] = [
-  {
-    title: "Point the CLI at your app",
-    body: "Add an @/ alias and a components.json so the CLI knows where files go.",
-    code: () => `// components.json
+// Written as constants so the build can highlight them: it reads a `code`
+// that is a string in this file. The command holds the registry address,
+// which is only known when the page runs, so it is shown plain.
+const componentsJson = `// components.json
 {
   "tsx": true,
   "rsc": false,
@@ -70,29 +70,41 @@ const steps: { title: string; body: string; code: () => string }[] = [
     "ui": "@/components/ui",
     "utils": "@/lib/utils"
   }
-}`,
-  },
-  {
-    title: "Add a component",
-    body: "The CLI copies the source, installs its packages, pulls in anything it depends on and merges its CSS.",
-    code: () => `npx shadcn@latest add \\
+}`;
+
+const addCommand = () => `npx shadcn@latest add \\
   ${registryUrl()}/dialog.json
 
 # src/components/ui/dialog/dialog.tsx
 # src/components/ui/button/button.tsx
-# src/lib/utils.ts`,
-  },
-  {
-    title: "Change anything",
-    body: "It is your code now. Edit the classes, add a variant, or compose the parts differently.",
-    code: () => `// components/ui/button/button.tsx
+# src/lib/utils.ts`;
+
+const variants = `// components/ui/button/button.tsx
 variant: {
   default: "bg-foreground …",
   brand: "bg-brand …",
   pill: "rounded-full bg-brand/10",
-},`,
-  },
-];
+},`;
+
+function Step(props: {
+  number: number;
+  title: string;
+  body: string;
+  children: JSX.Element;
+}) {
+  return (
+    <li class="flex flex-col gap-4 border-dashed border-border p-4 not-first:border-t sm:p-6 lg:not-first:border-t-0 lg:not-first:border-l">
+      <div class="flex items-baseline gap-3">
+        <span class="font-mono text-sm text-brand tabular-nums">{props.number}</span>
+        <div>
+          <h3 class="font-medium">{props.title}</h3>
+          <p class="mt-1 text-sm text-pretty text-muted-foreground">{props.body}</p>
+        </div>
+      </div>
+      {props.children}
+    </li>
+  );
+}
 
 export function HowItWorks() {
   return (
@@ -106,24 +118,27 @@ export function HowItWorks() {
         </Link>
       </SectionHeading>
       <ol class="grid border-t border-dashed border-border *:min-w-0 lg:grid-cols-3">
-        <For each={steps}>
-          {(step, i) => (
-            <li class="flex flex-col gap-4 border-dashed border-border p-4 not-first:border-t sm:p-6 lg:not-first:border-t-0 lg:not-first:border-l">
-              <div class="flex items-baseline gap-3">
-                <span class="font-mono text-sm text-brand tabular-nums">{i() + 1}</span>
-                <div>
-                  <h3 class="font-medium">{step.title}</h3>
-                  <p class="mt-1 text-sm text-pretty text-muted-foreground">
-                    {step.body}
-                  </p>
-                </div>
-              </div>
-              <pre class="mt-auto overflow-x-auto rounded-lg border border-border bg-muted/40 p-4 font-mono text-xs leading-relaxed">
-                <code>{step.code()}</code>
-              </pre>
-            </li>
-          )}
-        </For>
+        <Step
+          number={1}
+          title="Point the CLI at your app"
+          body="Add an @/ alias and a components.json so the CLI knows where files go."
+        >
+          <CodeBlock lang="json" code={componentsJson} class="mt-auto" />
+        </Step>
+        <Step
+          number={2}
+          title="Add a component"
+          body="The CLI copies the source, installs its packages, pulls in anything it depends on and merges its CSS."
+        >
+          <CodeBlock lang="bash" code={addCommand()} class="mt-auto" />
+        </Step>
+        <Step
+          number={3}
+          title="Change anything"
+          body="It is your code now. Edit the classes, add a variant, or compose the parts differently."
+        >
+          <CodeBlock lang="typescript" code={variants} class="mt-auto" />
+        </Step>
       </ol>
     </>
   );

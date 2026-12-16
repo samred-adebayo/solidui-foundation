@@ -111,6 +111,7 @@ function Theming() {
       </P>
       <Code
         title="src/index.css (excerpt)"
+        lang="css"
         code={`@theme inline {
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
@@ -142,6 +143,7 @@ function Theming() {
         segment indicator — picks it up.
       </P>
       <Code
+        lang="css"
         code={`:root {
   --brand: oklch(0.55 0.2 300);            /* violet */
   --brand-foreground: oklch(0.98 0.01 300);
@@ -155,7 +157,7 @@ function Theming() {
         </span>
       </div>
 
-      <H2 id="status">Status colors</H2>
+      <H2 id="status-colors">Status colors</H2>
       <P>
         Each status has three tokens: a saturated color for text and icons, and a{" "}
         <C>-subtle</C> background with a matching <C>-border</C> for soft surfaces like

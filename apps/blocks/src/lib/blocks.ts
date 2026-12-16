@@ -34,19 +34,20 @@ const MODULES: Record<Kind, Record<string, () => Promise<Module>>> = {
   ),
 };
 
-const SOURCES: Record<Kind, Record<string, () => Promise<string>>> = {
-  blocks: import.meta.glob<string>(
+/** A file as the build highlighted it, and as it is written, for copying. */
+export type Source = { html: string; code: string };
+
+const SOURCES: Record<Kind, Record<string, () => Promise<Source>>> = {
+  blocks: import.meta.glob<Source>(
     "../../../../packages/blocks/src/components/blocks/*/*.tsx",
     {
-      query: "?raw",
-      import: "default",
+      query: "?shiki",
     },
   ),
-  pages: import.meta.glob<string>(
+  pages: import.meta.glob<Source>(
     "../../../../packages/blocks/src/components/pages/*/*.tsx",
     {
-      query: "?raw",
-      import: "default",
+      query: "?shiki",
     },
   ),
 };
@@ -117,19 +118,19 @@ export function findEffect(name: string): EffectMeta | undefined {
 }
 
 /** An effect's own files: the component and its stylesheet, not the index. */
-const EFFECT_SOURCES = import.meta.glob<string>(
+const EFFECT_SOURCES = import.meta.glob<Source>(
   [
     "../../../../packages/effects/src/components/effects/*/*.{ts,tsx,css}",
     "!**/index.ts",
   ],
-  { query: "?raw", import: "default" },
+  { query: "?shiki" },
 );
 
 /** An item's files, as `[filename, source]`, for the Code tab. */
 export async function itemSources(
   kind: ItemKind,
   name: string,
-): Promise<Array<[string, string]>> {
+): Promise<Array<[string, Source]>> {
   const sources = kind === "effects" ? EFFECT_SOURCES : SOURCES[kind];
   const prefix =
     kind === "effects" ? `${EFFECTS_ROOT}/${name}/` : `${ROOT}/${kind}/${name}/`;
@@ -143,7 +144,7 @@ export async function itemSources(
   return Promise.all(
     files.map(
       async (path) =>
-        [path.slice(prefix.length), await sources[path]!()] as [string, string],
+        [path.slice(prefix.length), await sources[path]!()] as [string, Source],
     ),
   );
 }

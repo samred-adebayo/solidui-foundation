@@ -8,8 +8,10 @@
  *   </PreviewPage>
  *
  * `code` on Example and `meta` on PreviewPage are filled in at build time by
- * plugins/example-code.ts; a page never writes them.
+ * plugins/example-code.ts, and `html` (the code, highlighted) by the site
+ * package's highlightCode plugin; a page never writes them.
  */
+import { OnThisPage } from "@solidui/site/on-this-page";
 import { Link } from "@tanstack/solid-router";
 import ArrowLeftIcon from "lucide-solid/icons/arrow-left";
 import ArrowRightIcon from "lucide-solid/icons/arrow-right";
@@ -69,7 +71,9 @@ function SourceFile(props: { path: string }) {
       when={source()}
       fallback={<p class="p-4 text-sm text-muted-foreground">Loading the source.</p>}
     >
-      {(code) => <CodeBlock code={code()} class="max-h-[36rem]" />}
+      {(file) => (
+        <CodeBlock code={file().code} html={file().html} class="max-h-[36rem]" />
+      )}
     </Show>
   );
 }
@@ -240,15 +244,13 @@ export function PreviewPage(props: {
       </article>
 
       <aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 flex-col gap-8 self-start overflow-y-auto border-l border-dashed border-border px-6 py-12 text-sm xl:flex">
-        <RailGroup title="On this page">
-          <For each={meta().toc}>
-            {(title) => <RailLink href={`#${slug(title)}`}>{title}</RailLink>}
-          </For>
-          <Show when={meta().parts.length > 0}>
-            <RailLink href="#parts">Parts</RailLink>
-          </Show>
-          <RailLink href="#source">Source</RailLink>
-        </RailGroup>
+        <OnThisPage
+          sections={[
+            ...meta().toc.map((title) => ({ id: slug(title), title })),
+            ...(meta().parts.length > 0 ? [{ id: "parts", title: "Parts" }] : []),
+            { id: "source", title: "Source" },
+          ]}
+        />
         <Show when={builtWith().length > 0}>
           <RailGroup title="Built with">
             <For each={builtWith()}>
@@ -295,17 +297,6 @@ function RailGroup(props: { title: string; children: JSX.Element }) {
   );
 }
 
-function RailLink(props: { href: string; children: JSX.Element }) {
-  return (
-    <a
-      href={props.href}
-      class="text-muted-foreground transition-colors hover:text-foreground"
-    >
-      {props.children}
-    </a>
-  );
-}
-
 /**
  * One example on a component page: the live result, and its code behind a
  * button.
@@ -325,6 +316,7 @@ export function Example(props: {
   fill?: boolean;
   wide?: boolean;
   code?: string;
+  html?: string;
   children: JSX.Element;
 }) {
   const [open, setOpen] = createSignal(false);
@@ -388,6 +380,7 @@ export function Example(props: {
           <CodeBlock
             flush
             code={code()}
+            html={props.html}
             class="max-h-[28rem] border-t border-dashed border-border bg-muted"
           />
         )}

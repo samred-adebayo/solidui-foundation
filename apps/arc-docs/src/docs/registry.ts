@@ -72,16 +72,18 @@ export const registryUrl = (): string =>
 export const installCommand = (name: string): string =>
   `npx shadcn@latest add ${registryUrl()}/${name}.json`;
 
+/** A file as the build highlighted it, and as it is written, for copying. */
+export type Source = { html: string; code: string };
+
 // Component sources, loaded on demand for the "Source" panel. Keys are
 // relative to this file; registry paths are relative to packages/ui.
-const sources = import.meta.glob<string>(
+const sources = import.meta.glob<Source>(
   "../../../../packages/ui/src/components/ui/*/*.{ts,tsx,css}",
-  { query: "?raw", import: "default" },
+  { query: "?shiki" },
 );
 
-export async function loadSource(path: string): Promise<string> {
-  const load = sources[`../../../../packages/ui/${path}`];
-  return load ? load() : "";
+export async function loadSource(path: string): Promise<Source | undefined> {
+  return sources[`../../../../packages/ui/${path}`]?.();
 }
 
 export const componentPath = (name: string): string => `/components/${name}`;

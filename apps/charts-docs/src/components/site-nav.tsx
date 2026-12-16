@@ -5,7 +5,7 @@
  */
 import { SiteFooter as FamilyFooter } from "@solidui/site/footer";
 import { SiteHeader as FamilyHeader, siteNavLinkClass } from "@solidui/site/header";
-import { Link } from "@tanstack/solid-router";
+import { Link, useNavigate } from "@tanstack/solid-router";
 import { For } from "solid-js";
 
 import { CHART_LINKS, OTHER_LINKS } from "../lib/nav";
@@ -16,11 +16,18 @@ import { CHART_LINKS, OTHER_LINKS } from "../lib/nav";
 export { CHART_LINKS, OTHER_LINKS };
 
 export function SiteNav() {
+  const navigate = useNavigate();
   return (
     <FamilyHeader
       section="charts"
       contained
       home={(link) => <Link to="/" {...link} />}
+      // A search result on this site: its address, and the part of the page
+      // after a `#`.
+      navigate={(path) => {
+        const [to, hash] = path.split("#");
+        void navigate({ to, hash });
+      }}
       links={() => (
         <For each={OTHER_LINKS}>
           {(item) => (

@@ -5,6 +5,8 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+import { highlightCode, shikiRaw } from "../../packages/site/src/vite/highlight.ts";
+import { siteSearch } from "../../packages/site/src/vite/search.ts";
 import { usage } from "./plugins/usage.ts";
 
 const pkg = (name: string) => resolve(import.meta.dirname, "../../packages", name, "src");
@@ -12,6 +14,12 @@ const pkg = (name: string) => resolve(import.meta.dirname, "../../packages", nam
 export default defineConfig({
   plugins: lazyPlugins(() => [
     usage(resolve(import.meta.dirname, "../../packages")),
+    highlightCode({
+      include: [resolve(import.meta.dirname, "src")],
+      components: ["CodeBlock"],
+    }),
+    shikiRaw(),
+    siteSearch(resolve(import.meta.dirname, "../..")),
     tailwindcss(),
     tanstackStart({
       // Every page is static. The home page links to the three indexes, each

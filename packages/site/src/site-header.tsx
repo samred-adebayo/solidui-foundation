@@ -1,6 +1,6 @@
 /**
  * The header all three SolidUI sites share: the wordmark, the three sections,
- * the site's own links, the theme toggle and the repository.
+ * the site's own links, search, the theme toggle and the repository.
  *
  * This package knows nothing about a site's router, so links to the other two
  * sites are plain anchors and a site passes in functions that render its own
@@ -10,6 +10,7 @@
  *     section="components"
  *     home={(p) => <Link to="/" {...p} />}
  *     links={() => <Link to="/docs" class={siteNavLinkClass}>Docs</Link>}
+ *     navigate={(path) => navigate({ to: path })}
  *   />
  *
  * Under `md` the section and site links move into a sheet. The links are drawn
@@ -39,6 +40,7 @@ import {
   type SectionId,
   sectionHref,
 } from "./config";
+import { SiteSearch } from "./search";
 import { ThemeToggle } from "./theme-toggle";
 
 /** The look of a link in the header. Put it on the links a site passes in. */
@@ -68,6 +70,11 @@ export type SiteHeaderProps = {
   home?: (props: HomeLinkProps) => JSX.Element;
   /** Renders the site's own links, shown after the section links. */
   links?: () => JSX.Element;
+  /**
+   * Goes to an address on this site through its router, for a search result.
+   * Without it a result is a page load.
+   */
+  navigate?: (path: string) => void;
 };
 
 export function SiteHeader(props: SiteHeaderProps) {
@@ -143,6 +150,7 @@ export function SiteHeader(props: SiteHeaderProps) {
         </Show>
 
         <div class="ml-auto flex items-center gap-1">
+          <SiteSearch section={props.section} navigate={props.navigate} />
           <ThemeToggle />
           <Button
             variant="ghost"
