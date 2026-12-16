@@ -1,11 +1,12 @@
 ---
 title: Pie chart
-description: Sectors, donuts, labels, and eleven decorative backgrounds.
+description: Parts of one whole, at their best with a handful of sectors. Pies and donuts, labels and eleven decorative backgrounds.
 order: 14
 group: Charts
 ---
 
 import { PieChartDemo } from "../_demos/pie-chart-demo";
+import PieChartExamples from "../_examples/pie-chart";
 
 # Pie chart
 
@@ -38,14 +39,23 @@ const config: ChartConfig = {
 };
 
 <EChartsPieChart data={data} config={config} nameKey="browser" dataKey="visitors">
-  <EChartsPieChart.Pie innerRadius="55%" />
-  <EChartsPieChart.Label position="outside" />
+  <EChartsPieChart.Pie innerRadius="55%">
+    <EChartsPieChart.Label position="outside" />
+  </EChartsPieChart.Pie>
   <EChartsPieChart.Tooltip />
   <EChartsPieChart.Legend />
 </EChartsPieChart>
 ```
 
 A donut is `<Pie innerRadius>` above 0.
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<PieChartExamples />
 
 ## Root props
 
@@ -76,7 +86,8 @@ A donut is `<Pie innerRadius>` above 0.
   <ApiRow name="outerRadius" type="number | string" default='"80%"' />
   <ApiRow name="cornerRadius" type="number" default="0" />
   <ApiRow name="paddingAngle" type="number" default="0">
-    Gap between sectors in degrees. A **negative** value overlaps them.
+    Gap between sectors. A positive value is the gap's width in px, the same
+    from the rim to the centre. A **negative** value overlaps the sectors.
   </ApiRow>
   <ApiRow name="startAngle" type="number" default="0" />
   <ApiRow name="endAngle" type="number" default="360" />

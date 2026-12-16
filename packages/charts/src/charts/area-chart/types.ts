@@ -180,7 +180,7 @@ export interface AreaProps {
   animationType?: AreaAnimationType;
   connectNulls?: boolean;
   isClickable?: boolean;
-  /** Renders this area's last segment as a dashed, fill-less buffer. */
+  /** Draws this area's last segment's stroke dashed. The fill under it stays. */
   enableBufferLine?: boolean;
   /** Optional `<Dot>` and `<ActiveDot>` config. */
   children?: JSX.Element;

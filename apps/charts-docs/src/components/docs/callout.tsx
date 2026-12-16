@@ -1,7 +1,12 @@
-/** An aside. `variant="warn"` for the things that cost someone an afternoon. */
+/**
+ * An aside, drawn with the library's Alert. `variant="warn"` is for the things
+ * that cost someone an afternoon.
+ */
+import { Alert, AlertDescription, AlertTitle } from "@solidui/ui/alert";
+import InfoIcon from "lucide-solid/icons/info";
+import TriangleAlertIcon from "lucide-solid/icons/triangle-alert";
 import type { JSX } from "solid-js";
-
-import { cn } from "../../lib/utils";
+import { For, Show } from "solid-js";
 
 export function Callout(props: {
   variant?: "note" | "warn";
@@ -9,16 +14,34 @@ export function Callout(props: {
   children: JSX.Element;
 }) {
   return (
-    <aside
-      class={cn(
-        "my-6 rounded-lg border-l-4 px-4 py-3 text-sm leading-7",
+    <Alert
+      class={
         props.variant === "warn"
-          ? "border-l-destructive bg-destructive/5"
-          : "border-l-primary bg-muted/50",
-      )}
+          ? "my-6 border-warning-border bg-warning-subtle [&>svg]:text-warning"
+          : "my-6 bg-muted/50"
+      }
     >
-      {props.title && <p class="mb-1 font-semibold">{props.title}</p>}
-      {props.children}
-    </aside>
+      <Show when={props.variant === "warn"} fallback={<InfoIcon />}>
+        <TriangleAlertIcon />
+      </Show>
+      <Show when={props.title}>
+        {(title) => (
+          <AlertTitle>
+            {/* A title is a plain string, so `backticks` in it are turned into
+                code here; MDX only does that for a callout's body. */}
+            <For each={title().split("`")}>
+              {(part, index) => (
+                <Show when={index() % 2 === 1} fallback={part}>
+                  <code class="font-mono text-[0.9em]">{part}</code>
+                </Show>
+              )}
+            </For>
+          </AlertTitle>
+        )}
+      </Show>
+      <AlertDescription class="leading-7 text-foreground/80 [&_p]:my-0">
+        {props.children}
+      </AlertDescription>
+    </Alert>
   );
 }

@@ -13,6 +13,7 @@
     "@ark-ui/solid": "catalog:",
     "@solidui/blocks": "workspace:*",
     "@solidui/effects": "workspace:*",
+    "@solidui/site": "workspace:*",
     "@solidui/tokens": "workspace:*",
     "@solidui/ui": "workspace:*",
     "@tanstack/solid-router": "catalog:",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
+    "shiki": "4.4.3",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

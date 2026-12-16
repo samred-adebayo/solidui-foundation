@@ -38,6 +38,7 @@ function DropdownMenuContent(props: ComponentProps<typeof MenuPrimitive.Content>
 }
 
 interface DropdownMenuItemProps extends ComponentProps<typeof MenuPrimitive.Item> {
+  /** `destructive` colours the item, for an action that deletes. */
   variant?: "default" | "destructive";
 }
 

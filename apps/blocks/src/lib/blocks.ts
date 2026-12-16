@@ -1,15 +1,29 @@
 /**
- * The catalog joined to the code: each block's and page's component, and its
- * source for the Code tab. Both come from globs over packages/blocks, so a new
- * block or page only needs its folder and its catalog entry.
+ * The catalogs joined to the code: each block's and page's component, every
+ * item's source for its Code tab, and what uses what. The components and
+ * sources come from globs over the packages, so a new block, page or effect
+ * only needs its folder and its catalog entry.
  */
-import { BLOCKS, PAGES, type BlockMeta, type PageMeta } from "@solidui/blocks/catalog";
+import {
+  BLOCKS,
+  CATEGORIES,
+  PAGES,
+  type BlockCategory,
+  type BlockMeta,
+  type PageMeta,
+} from "@solidui/blocks/catalog";
+import { EFFECTS, type EffectMeta } from "@solidui/effects/catalog";
 import { type Component, lazy } from "solid-js";
+import { USES } from "virtual:usage";
 
 type Module = Record<string, Component | undefined>;
 type Kind = "blocks" | "pages";
 
+/** Anything with a page of its own on this site. */
+export type ItemKind = Kind | "effects";
+
 const ROOT = "../../../../packages/blocks/src/components";
+const EFFECTS_ROOT = "../../../../packages/effects/src/components/effects";
 
 const MODULES: Record<Kind, Record<string, () => Promise<Module>>> = {
   blocks: import.meta.glob<Module>(
@@ -20,19 +34,20 @@ const MODULES: Record<Kind, Record<string, () => Promise<Module>>> = {
   ),
 };
 
-const SOURCES: Record<Kind, Record<string, () => Promise<string>>> = {
-  blocks: import.meta.glob<string>(
+/** A file as the build highlighted it, and as it is written, for copying. */
+export type Source = { html: string; code: string };
+
+const SOURCES: Record<Kind, Record<string, () => Promise<Source>>> = {
+  blocks: import.meta.glob<Source>(
     "../../../../packages/blocks/src/components/blocks/*/*.tsx",
     {
-      query: "?raw",
-      import: "default",
+      query: "?shiki",
     },
   ),
-  pages: import.meta.glob<string>(
+  pages: import.meta.glob<Source>(
     "../../../../packages/blocks/src/components/pages/*/*.tsx",
     {
-      query: "?raw",
-      import: "default",
+      query: "?shiki",
     },
   ),
 };
@@ -98,19 +113,101 @@ export function itemComponent(name: string): Component | undefined {
   return COMPONENTS[name];
 }
 
-/** An item's .tsx files, as `[filename, source]`, for the Code tab. */
+export function findEffect(name: string): EffectMeta | undefined {
+  return EFFECTS.find((effect) => effect.name === name);
+}
+
+/** An effect's own files: the component and its stylesheet, not the index. */
+const EFFECT_SOURCES = import.meta.glob<Source>(
+  [
+    "../../../../packages/effects/src/components/effects/*/*.{ts,tsx,css}",
+    "!**/index.ts",
+  ],
+  { query: "?shiki" },
+);
+
+/** An item's files, as `[filename, source]`, for the Code tab. */
 export async function itemSources(
-  kind: Kind,
+  kind: ItemKind,
   name: string,
-): Promise<Array<[string, string]>> {
-  const prefix = `${ROOT}/${kind}/${name}/`;
-  const files = Object.keys(SOURCES[kind])
+): Promise<Array<[string, Source]>> {
+  const sources = kind === "effects" ? EFFECT_SOURCES : SOURCES[kind];
+  const prefix =
+    kind === "effects" ? `${EFFECTS_ROOT}/${name}/` : `${ROOT}/${kind}/${name}/`;
+  const files = Object.keys(sources)
     .filter((path) => path.startsWith(prefix))
-    .sort();
+    // The component before its stylesheet.
+    .sort(
+      (a, b) =>
+        Number(a.endsWith(".css")) - Number(b.endsWith(".css")) || a.localeCompare(b),
+    );
   return Promise.all(
     files.map(
       async (path) =>
-        [path.slice(prefix.length), await SOURCES[kind][path]!()] as [string, string],
+        [path.slice(prefix.length), await sources[path]!()] as [string, Source],
     ),
   );
+}
+
+// ─── Lists ────────────────────────────────────────────────────────────────────
+
+/** The blocks by category, in catalog order, without the empty categories. */
+export const BLOCK_GROUPS = (Object.keys(CATEGORIES) as BlockCategory[])
+  .map((category) => ({
+    category,
+    ...CATEGORIES[category],
+    blocks: BLOCKS.filter((block) => block.category === category),
+  }))
+  .filter((group) => group.blocks.length > 0);
+
+/** `keystone-01` → `Keystone`: the name a page goes by. */
+export function shortName(name: string): string {
+  const word = name.replace(/-\d+$/, "");
+  if (word === "saas") return "SaaS";
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+/** The items either side of `name` in a list, for previous and next links. */
+export function neighbours<T extends { name: string }>(
+  list: T[],
+  name: string,
+): { previous?: T; next?: T } {
+  const at = list.findIndex((item) => item.name === name);
+  if (at === -1) return {};
+  return { previous: list[at - 1], next: list[at + 1] };
+}
+
+// ─── What uses what ───────────────────────────────────────────────────────────
+
+export type ItemUses = { ui: string[]; effects: string[]; charts: string[] };
+
+const union = (lists: string[][]) => [...new Set(lists.flat())].sort();
+
+/**
+ * The components, effects and charts an item is built from. A page's are its
+ * own plus those of every block in it; an effect's or block's are what its
+ * files import.
+ */
+export function usesOf(name: string): ItemUses {
+  const own = USES[name];
+  if (!own) return { ui: [], effects: [], charts: [] };
+  const parts = [
+    own,
+    ...own.blocks.map((block) => USES[block]).filter((u) => u !== undefined),
+  ];
+  return {
+    ui: union(parts.map((part) => part.ui)),
+    effects: union(parts.map((part) => part.effects)),
+    charts: union(parts.map((part) => part.charts)),
+  };
+}
+
+/** The blocks that import an effect, in catalog order. */
+export function blocksUsingEffect(effect: string): BlockMeta[] {
+  return BLOCKS.filter((block) => USES[block.name]?.effects.includes(effect));
+}
+
+/** The pages a block appears in. */
+export function pagesUsingBlock(block: string): PageMeta[] {
+  return PAGES.filter((page) => page.blocks.includes(block));
 }

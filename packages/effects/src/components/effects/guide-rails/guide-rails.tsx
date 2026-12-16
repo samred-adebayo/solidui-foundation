@@ -35,7 +35,14 @@ export function GuideRails(props: GuideRailsProps) {
   ]);
 
   return (
-    <div data-slot="guide-rails" class={cn("relative", local.class)} {...rest}>
+    // The nodes hang a few pixels outside the rails. On a window narrower than
+    // the container that is outside the window, so clip sideways (and only
+    // sideways: the nodes also overlap the section above).
+    <div
+      data-slot="guide-rails"
+      class={cn("relative overflow-x-clip", local.class)}
+      {...rest}
+    >
       <Show when={local.top ?? true}>
         <div
           aria-hidden="true"

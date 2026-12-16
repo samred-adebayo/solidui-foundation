@@ -1,6 +1,6 @@
 /**
  * Docs-side view of registry.json — the single source of truth for which
- * components exist. Drives the sidebar, the landing page and preview headers.
+ * components exist. Drives the sidebar, the landing page and the component pages.
  */
 import registry from "@solidui/ui/registry.json";
 
@@ -50,6 +50,11 @@ export const catalogByCategory = (Object.keys(categoryLabels) as Category[])
   }))
   .filter((group) => group.items.length > 0);
 
+/** Every component in the order the sidebar lists them. */
+export const catalogInOrder: CatalogItem[] = catalogByCategory.flatMap(
+  (group) => group.items,
+);
+
 export function getItem(name: string): CatalogItem | undefined {
   return catalog.find((item) => item.name === name);
 }
@@ -67,16 +72,18 @@ export const registryUrl = (): string =>
 export const installCommand = (name: string): string =>
   `npx shadcn@latest add ${registryUrl()}/${name}.json`;
 
+/** A file as the build highlighted it, and as it is written, for copying. */
+export type Source = { html: string; code: string };
+
 // Component sources, loaded on demand for the "Source" panel. Keys are
 // relative to this file; registry paths are relative to packages/ui.
-const sources = import.meta.glob<string>(
+const sources = import.meta.glob<Source>(
   "../../../../packages/ui/src/components/ui/*/*.{ts,tsx,css}",
-  { query: "?raw", import: "default" },
+  { query: "?shiki" },
 );
 
-export async function loadSource(path: string): Promise<string> {
-  const load = sources[`../../../../packages/ui/${path}`];
-  return load ? load() : "";
+export async function loadSource(path: string): Promise<Source | undefined> {
+  return sources[`../../../../packages/ui/${path}`]?.();
 }
 
-export const previewPath = (name: string): string => `/previews/${name}`;
+export const componentPath = (name: string): string => `/components/${name}`;

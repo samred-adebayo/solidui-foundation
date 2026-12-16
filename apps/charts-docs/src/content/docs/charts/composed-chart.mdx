@@ -1,11 +1,12 @@
 ---
 title: Composed chart
-description: Bars and lines on shared axes.
+description: Bars and lines on shared axes, for two measures of the same categories, such as a total and a rate.
 order: 13
 group: Charts
 ---
 
 import { ComposedChartDemo } from "../_demos/composed-chart-demo";
+import ComposedChartExamples from "../_examples/composed-chart";
 
 # Composed chart
 
@@ -37,9 +38,17 @@ import { ComposedChartDemo } from "../_demos/composed-chart-demo";
   smaller surface than either: six bar fills rather than eight, no stacking, no
   layout swap, no hover-reveal. If you need those, use the dedicated chart.
 
-  **Order matters.** Bars and lines are drawn in the order their elements
-  appear, so a `<Line>` declared before a `<Bar>` is painted underneath it.
+  **Bars sit under lines.** Whatever order you write them in, every bar is
+  drawn beneath every line.
 </Callout>
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<ComposedChartExamples />
 
 ## Root props
 
@@ -94,5 +103,6 @@ import { ComposedChartDemo } from "../_demos/composed-chart-demo";
   <ApiRow name="isClickable" type="boolean" default="false" />
 </ApiTable>
 
-Bars and lines glow by different mechanisms — a bar's is a canvas shadow, a
-line's is a wider translucent copy drawn beneath it. Both are `glow`.
+Bars and lines glow by different mechanisms. A bar's is a canvas shadow. A
+line's is a stack of wider, fainter, blurred copies of the stroke drawn beneath
+it, so the glow keeps the line's gradient. Both are `glow`.

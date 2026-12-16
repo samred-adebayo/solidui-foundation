@@ -46,7 +46,7 @@ const CARDS = [
 export function Features05() {
   return (
     <section class="bg-background py-24">
-      <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div class="mx-auto grid max-w-7xl gap-12 px-6 *:min-w-0 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div class="lg:sticky lg:top-28 lg:self-start">
           <p class="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
             Agent runtime

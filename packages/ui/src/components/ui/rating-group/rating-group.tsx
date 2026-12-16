@@ -91,6 +91,7 @@ function RatingGroupControl(props: RatingGroupControlProps) {
 }
 
 interface RatingGroupItemProps extends ComponentProps<typeof RatingGroupPrimitive.Item> {
+  /** Glyph for this item. A star when left out. */
   icon?: JSX.Element;
 }
 

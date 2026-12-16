@@ -1,63 +1,80 @@
 /**
  * The site's own link tables, as data.
  *
- * Split out of `site-nav.tsx` because `scripts/build-seo.mts` needs the same
- * list to write per-route <head> tags and the sitemap, and that script is plain
- * node — importing a .tsx would drag JSX and solid-js into a post-build step.
- *
- * `site-nav.tsx` re-exports both arrays, so existing imports of them keep
- * working and there is still exactly one list.
+ * Kept apart from the components that render them because
+ * `scripts/build-seo.mts` reads the same list to check the build, and that
+ * script is plain node: importing a .tsx would drag JSX and solid-js into a
+ * post-build step.
  */
-export type NavItem = {
-  to: string;
+export type ChartLink = {
+  /** The registry item and the docs page: `line-chart`. */
+  name: string;
   label: string;
-  /** One line on what the demo actually shows. Doubles as the meta description. */
-  blurb?: string;
+  /** The chart's page. */
+  to: string;
+  /** One line on what the chart is for and what it can do. */
+  blurb: string;
 };
 
-/** Charts, in the order they were ported. */
-export const CHART_LINKS: NavItem[] = [
-  {
-    to: "/line-chart",
-    label: "Line",
-    blurb: "Strokes, dots, brush, buffer tail, glow, hover reveal.",
-  },
-  {
-    to: "/area-chart",
-    label: "Area",
-    blurb: "Seven fills, stacking, 100% stacks, controlled selection.",
-  },
-  {
-    to: "/bar-chart",
-    label: "Bar",
-    blurb: "Eight fills, layout swap, post-layout measurement.",
-  },
-  {
-    to: "/composed-chart",
-    label: "Composed",
-    blurb: "Bars and lines together, with two glow strategies.",
-  },
-  {
-    to: "/pie-chart",
-    label: "Pie",
-    blurb: "Sector geometry, labels, 11 SVG background patterns.",
-  },
-  {
-    to: "/radial-chart",
-    label: "Radial",
-    blurb: "Polar bars, gauges, semi arcs, background tracks.",
-  },
-  {
-    to: "/radar-chart",
-    label: "Radar",
-    blurb: "One polygon per series, grid shapes, fill opacity.",
-  },
-  {
-    to: "/sankey-chart",
-    label: "Sankey",
-    blurb: "Flow diagram with a column-by-column intro cascade.",
-  },
+const chart = (name: string, label: string, blurb: string): ChartLink => ({
+  name,
+  label,
+  to: `/docs/charts/${name}`,
+  blurb,
+});
+
+/** Charts, in the order the docs list them. */
+export const CHART_LINKS: ChartLink[] = [
+  chart(
+    "line-chart",
+    "Line",
+    "Trends over time. Solid, dashed or moving strokes, five dot styles, a glow, and a brush to zoom.",
+  ),
+  chart(
+    "area-chart",
+    "Area",
+    "Volume over time. Seven fills including three patterns, stacked or as shares of 100%.",
+  ),
+  chart(
+    "bar-chart",
+    "Bar",
+    "Comparing amounts. Eight fills, upright or sideways, grouped, stacked or as percentages.",
+  ),
+  chart(
+    "composed-chart",
+    "Composed",
+    "Bars and lines on one pair of axes, for a total with a trend drawn over it.",
+  ),
+  chart(
+    "pie-chart",
+    "Pie",
+    "Parts of a whole. Pies, donuts and half circles, with labels and eleven background patterns.",
+  ),
+  chart(
+    "radial-chart",
+    "Radial",
+    "Progress toward a total. Rings, half arcs and gauges, each with an optional track.",
+  ),
+  chart(
+    "radar-chart",
+    "Radar",
+    "Several scores for the same things, as filled shapes or outlines on a round or straight-edged grid.",
+  ),
+  chart(
+    "sankey-chart",
+    "Sankey",
+    "Where a quantity goes, step by step, with links coloured by source, target or both.",
+  ),
 ];
 
-/** Not a chart — the docs. */
-export const OTHER_LINKS: NavItem[] = [{ to: "/docs/introduction", label: "Docs" }];
+/** Each chart used to have a demo page at `/<name>`; it now forwards to the chart's page. */
+export const MOVED_PAGES = CHART_LINKS.map((entry) => ({
+  from: `/${entry.name}`,
+  to: entry.to,
+}));
+
+/** The header's links. */
+export const OTHER_LINKS = [
+  { to: "/docs/introduction", label: "Docs" },
+  { to: "/docs/charts/line-chart", label: "Chart types" },
+];

@@ -47,12 +47,12 @@ describe("the route table", () => {
     ).toEqual([]);
   });
 
-  it("has an entry for every chart demo", () => {
+  it("has a page for every chart", () => {
     const paths = new Set(ROUTES.map((route) => route.path));
     const missing = CHART_LINKS.filter((chart) => !paths.has(chart.to));
     expect(
       missing.map((chart) => chart.to),
-      "chart routes with no route entry",
+      "charts with no docs page",
     ).toEqual([]);
   });
 
@@ -80,8 +80,8 @@ describe("titles", () => {
   it("suffixes every page but the home page", () => {
     const home = routeFor(ROUTES, "/");
     const docs = routeFor(ROUTES, "/docs/introduction");
-    expect(documentTitle(home)).toBe("Solid EvilCharts — charts for SolidJS");
-    expect(documentTitle(docs)).toBe(`${docs.title} — Solid EvilCharts`);
+    expect(documentTitle(home)).toBe("SolidUI Charts — charts for SolidJS");
+    expect(documentTitle(docs)).toBe(`${docs.title} — SolidUI Charts`);
   });
 
   it("resolves a trailing slash, and falls back to home for anything unknown", () => {

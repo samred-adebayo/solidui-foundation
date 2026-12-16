@@ -1,0 +1,16 @@
+import type { ChartConfig } from "@solidui/charts/radar-chart";
+
+/** Visits per month, split by device: one spoke per row. */
+export const MONTHLY = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+  { month: "April", desktop: 273, mobile: 190 },
+  { month: "May", desktop: 209, mobile: 130 },
+  { month: "June", desktop: 214, mobile: 140 },
+];
+
+export const DEVICE_CONFIG: ChartConfig = {
+  desktop: { label: "Desktop", colors: { light: ["#047857"], dark: ["#10b981"] } },
+  mobile: { label: "Mobile", colors: { light: ["#be123c"], dark: ["#f43f5e"] } },
+};

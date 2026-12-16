@@ -125,6 +125,10 @@ const CommandGroupCtx = createContext<{ groupId: string } | undefined>();
 interface CommandProps {
   class?: string;
   children?: JSX.Element;
+  /**
+   * Scores an item against the query, in place of the built-in scoring. An
+   * item is kept when its score is above 0.
+   */
   filter?: (label: string, query: string, keywords?: string[]) => number;
   /**
    * When true, `CommandEmpty` is suppressed even if no items match the query.
@@ -559,6 +563,7 @@ function CommandEmpty(props: ComponentProps<"div">) {
 // ─── CommandGroup ─────────────────────────────────────────────────────────────
 
 interface CommandGroupProps extends Omit<ComponentProps<"div">, "heading"> {
+  /** The label shown above the group. */
   heading?: string;
   /** Keep the group rendered even when no child matches the current query. */
   forceMount?: boolean;
@@ -619,9 +624,13 @@ function CommandSeparator(props: CommandSeparatorProps) {
 // ─── CommandItem ──────────────────────────────────────────────────────────────
 
 interface CommandItemProps extends Omit<ComponentProps<"div">, "onSelect"> {
+  /** The item's id. No two items in a palette share one. */
   value: string;
+  /** The text the search matches against. */
   label: string;
+  /** Called when the item is chosen, with Enter or a click. */
   onSelect?: () => void;
+  /** Greys the item out. Arrow keys skip it and it cannot be chosen. */
   disabled?: boolean;
   /** Extra terms to match against when filtering — useful for synonyms. */
   keywords?: string[];
@@ -716,7 +725,9 @@ function CommandShortcut(props: ComponentProps<"span">) {
 // ─── CommandDialog ────────────────────────────────────────────────────────────
 
 interface CommandDialogProps extends ComponentProps<typeof DialogPrimitive.Root> {
+  /** The dialog's name for screen readers. It is not shown. */
   title?: string;
+  /** The dialog's description for screen readers. It is not shown. */
   description?: string;
   class?: string;
   children?: JSX.Element;

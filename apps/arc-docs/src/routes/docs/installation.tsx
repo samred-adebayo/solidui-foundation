@@ -94,6 +94,7 @@ function Installation() {
         Tailwind:
       </P>
       <Code
+        lang="bash"
         code={`npm create vite@latest my-app -- --template solid-ts
 cd my-app
 npm install tailwindcss @tailwindcss/vite`}
@@ -102,25 +103,25 @@ npm install tailwindcss @tailwindcss/vite`}
         Then make <C>src/index.css</C> import Tailwind, and import that file from{" "}
         <C>src/index.tsx</C>:
       </P>
-      <Code title="src/index.css" code={`@import "tailwindcss";`} />
+      <Code title="src/index.css" lang="css" code={`@import "tailwindcss";`} />
 
       <H2 id="alias">2. Add the @/ alias</H2>
       <P>
         Components import each other through <C>@/components/ui/…</C> and{" "}
         <C>@/lib/utils</C>. Point <C>@</C> at <C>src</C> in both Vite and TypeScript:
       </P>
-      <Code title="vite.config.ts" code={viteConfig} />
-      <Code title="tsconfig.json (merge into yours)" code={tsconfig} />
+      <Code title="vite.config.ts" lang="typescript" code={viteConfig} />
+      <Code title="tsconfig.json (merge into yours)" lang="json" code={tsconfig} />
 
       <H2 id="components-json">3. Add components.json</H2>
       <P>
         This tells the CLI where your stylesheet is and where to put files. If you change
         the aliases here, the CLI rewrites imports to match.
       </P>
-      <Code title="components.json" code={componentsJson} />
+      <Code title="components.json" lang="json" code={componentsJson} />
 
       <H2 id="add">4. Add a component</H2>
-      <Code code={installCommand("dialog")} />
+      <Code lang="bash" code={installCommand("dialog")} />
       <P>
         The first component you add also brings in <C>lib/utils.ts</C> (the <C>cn()</C>{" "}
         class helper) and the theme: design tokens, base styles and a few <C>data-*</C>{" "}
@@ -129,7 +130,7 @@ npm install tailwindcss @tailwindcss/vite`}
       </P>
       <P>
         Every component's command is on its page under{" "}
-        <Link to="/previews" class="font-medium underline underline-offset-4">
+        <Link to="/components" class="font-medium underline underline-offset-4">
           Components
         </Link>
         .
@@ -157,10 +158,14 @@ npm install tailwindcss @tailwindcss/vite`}
         the packages the file imports — usually <C>@ark-ui/solid</C>, <C>lucide-solid</C>,{" "}
         <C>class-variance-authority</C>, <C>clsx</C>, <C>tailwind-merge</C> and{" "}
         <C>tw-animate-css</C>. Copy the tokens and base styles from{" "}
-        <A href={`${GITHUB_URL}/blob/main/src/styles/styles.css`}>
-          src/styles/styles.css
+        <A href={`${GITHUB_URL}/blob/main/packages/tokens/src/tokens.css`}>
+          packages/tokens/src/tokens.css
         </A>{" "}
-        and <C>src/styles/variants.css</C>.
+        and{" "}
+        <A href={`${GITHUB_URL}/blob/main/packages/ui/src/styles/variants.css`}>
+          packages/ui/src/styles/variants.css
+        </A>
+        .
       </P>
     </DocPage>
   );

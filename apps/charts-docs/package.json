@@ -17,6 +17,9 @@
   "dependencies": {
     "@ark-ui/solid": "catalog:",
     "@solidui/charts": "workspace:*",
+    "@solidui/effects": "workspace:*",
+    "@solidui/site": "workspace:*",
+    "@solidui/tokens": "workspace:*",
     "@solidui/ui": "workspace:*",
     "@tanstack/solid-router": "catalog:",
     "@tanstack/solid-start": "catalog:",

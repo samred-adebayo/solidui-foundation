@@ -20,6 +20,7 @@ function PopoverAnchor(props: ComponentProps<typeof PopoverPrimitive.Anchor>) {
 
 function PopoverContent(
   props: ComponentProps<typeof PopoverPrimitive.Content> & {
+    /** Draws a close button in the top corner. */
     showCloseButton?: boolean;
   },
 ) {

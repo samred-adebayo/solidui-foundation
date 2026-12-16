@@ -11,7 +11,7 @@
  */
 export const SITE_URL = "https://solid-evilcharts.pages.dev";
 
-export const SITE_NAME = "Solid EvilCharts";
+export const SITE_NAME = "SolidUI Charts";
 
 export const SITE_TAGLINE =
   "Static, beautifully designed charts for SolidJS, powered by Apache ECharts.";
@@ -27,4 +27,4 @@ export const OG_IMAGE = `${SITE_URL}/og.png`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
-export const GITHUB_URL = "https://github.com/thesambayo/solid-evilcharts";
+export const GITHUB_URL = "https://github.com/samred-adebayo/solidui-foundation";

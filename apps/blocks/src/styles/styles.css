@@ -8,5 +8,7 @@
 @source "../../../../packages/effects/src";
 @source "../../../../packages/blocks/src";
 @source "../../../../packages/charts/src";
+@source "../../../../packages/site/src";
 
 @import "@solidui/tokens/tokens.css";
+@import "@solidui/site/code.css";

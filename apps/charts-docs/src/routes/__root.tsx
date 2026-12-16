@@ -1,3 +1,4 @@
+import { THEME_SCRIPT } from "@solidui/tokens/theme";
 import {
   type ErrorComponentProps,
   HeadContent,
@@ -9,7 +10,7 @@ import {
 import { type JSX, Suspense } from "solid-js";
 import { HydrationScript } from "solid-js/web";
 
-import { SiteNav } from "../components/site-nav";
+import { SiteFooter, SiteNav } from "../components/site-nav";
 
 import appCss from "../styles/styles.css?url";
 
@@ -20,7 +21,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { name: "theme-color", content: "#090909" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -30,7 +31,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap",
       },
     ],
   }),
@@ -42,8 +43,14 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <SiteNav />
-      <Outlet />
+      {/* The guide rails' corner marks hang a few pixels outside the column,
+          which on a phone is outside the window; clipping keeps the page from
+          scrolling sideways. */}
+      <div class="min-h-screen overflow-x-clip bg-background">
+        <SiteNav />
+        <Outlet />
+        <SiteFooter />
+      </div>
     </RootDocument>
   );
 }
@@ -94,6 +101,10 @@ function RootDocument(props: { children: JSX.Element }) {
   return (
     <html lang="en">
       <head>
+        {/* oxlint-disable-next-line solid/no-innerhtml -- THEME_SCRIPT is a fixed string from
+            @solidui/tokens, not user input. It must run inline, before paint, so the
+            page never flashes the wrong theme. */}
+        <script innerHTML={THEME_SCRIPT} />
         <HydrationScript />
       </head>
       <body>

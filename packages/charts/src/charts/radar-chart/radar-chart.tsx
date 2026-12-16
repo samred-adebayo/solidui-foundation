@@ -421,11 +421,11 @@ function EChartsRadarChartRoot<TData extends Record<string, unknown>>(
       <Show when={props.isLoading}>
         <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
           <div
-            class={`text-primary flex items-center justify-center gap-2 rounded-md border bg-background px-2 py-0.5 text-sm ${
+            class={`flex items-center justify-center gap-2 rounded-md border bg-background px-2 py-0.5 text-sm text-primary ${
               reducedMotion() ? "" : "animate-in duration-200 zoom-in-95 fade-in"
             }`}
           >
-            <div class="border-t-primary h-3 w-3 animate-spin rounded-full border border-border" />
+            <div class="h-3 w-3 animate-spin rounded-full border border-border border-t-primary" />
             <span>Loading</span>
           </div>
         </div>

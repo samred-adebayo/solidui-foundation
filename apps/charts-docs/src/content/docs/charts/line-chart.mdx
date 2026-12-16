@@ -1,11 +1,12 @@
 ---
 title: Line chart
-description: Strokes, dots, a zoom brush, glow, and hover reveal — on Apache ECharts.
+description: A trend over time, for one series or a few compared. Choose the stroke and the dots, and add a zoom brush, glow or hover reveal.
 order: 10
 group: Charts
 ---
 
 import { LineChartDemo } from "../_demos/line-chart-demo";
+import LineChartExamples from "../_examples/line-chart";
 
 # Line chart
 
@@ -61,6 +62,14 @@ const config: ChartConfig = {
   you cannot wrap one in a plain `{condition && …}` and expect it to disappear
   reactively. Use `<Show>`, which the parser resolves.
 </Callout>
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<LineChartExamples />
 
 ## Root props
 

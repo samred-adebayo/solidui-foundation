@@ -36,7 +36,7 @@ Other scripts:
 ## Component gallery
 
 Every component has a live preview. Run the dev server and open
-[`/previews`](http://localhost:9500/previews) — the sidebar lists all of them,
+[`/components`](http://localhost:9500/components) — the sidebar lists all of them,
 each route is a working demo of every variant.
 
 ## Using the components in your app
@@ -115,8 +115,15 @@ component CSS — is inferred by `scripts/build-registry.ts`, which writes
 **Adding a component:** create `src/components/ui/<name>/<name>.tsx` (+ `index.ts`,
 and `<name>.css` if it needs keyframes/global rules — import that file from
 `src/styles/styles.css` too), add an entry to `registry.json`, and add
-`src/routes/previews/<name>.tsx` using `PreviewPage` from `@/docs/preview`.
-The sidebar and landing page read the list from the registry.
+`src/routes/components/<name>.tsx` using `PreviewPage` and `Example` from
+`@/docs/preview`, and add a tile specimen for it to `src/docs/specimens.tsx`.
+The sidebar, the components index and the landing page read the list from the
+registry.
+
+A page only writes its examples. `plugins/example-code.ts` reads the route file
+at build time and gives each `<Example>` its code (the imports and helpers it
+uses, then its JSX) and the page its list of examples, parts and dependencies,
+so the code a visitor sees is the code that runs.
 
 When deploying, build with `REGISTRY_URL=https://<host>/r pnpm build` so
 cross-component dependencies resolve to the public URL, and set
@@ -130,10 +137,10 @@ src/
 │   ├── <name>.tsx          #   implementation (cva variants, data-slot, etc.)
 │   ├── <name>.css          #   optional: keyframes / data-part rules it needs
 │   └── index.ts            #   barrel export
-├── docs/                   # gallery helpers: registry catalog + PreviewPage
+├── docs/                   # page template, sidebar, registry catalog, tile specimens
 ├── routes/
 │   ├── index.tsx           # landing page
-│   └── previews/           # one route per component — the live gallery
+│   └── components/         # one route per component — the live gallery
 ├── styles/                 # Tailwind v4 tokens (styles.css) + data-* variants (variants.css)
 └── lib/utils.ts            # cn() className merge helper
 registry.json               # what's published to the registry

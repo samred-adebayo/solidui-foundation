@@ -52,6 +52,19 @@
   --color-destructive-subtle: var(--destructive-subtle);
   --color-destructive-border: var(--destructive-border);
 
+  /* shadcn's `primary` pair, as aliases. The charts (ported from EvilCharts)
+     and most shadcn snippets name it; here it is the text colour on the page
+     colour, which is what the default Button already uses. */
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+
+  /* Chart series colours, for `var(--chart-1)` in a chart's config. */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
   /* Fonts */
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -88,6 +101,15 @@
   --destructive: oklch(0.58 0.24 27.33);
   --destructive-subtle: oklch(97% 0.03 27);
   --destructive-border: oklch(88% 0.1 27);
+
+  /* Chart series. The same values the charts registry installs with
+     `charts-core` (packages/charts/scripts/build-registry.mts), so a chart
+     looks the same on these sites as in a project that added it. */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
 }
 
 /* Same roles as :root, retuned for a dark surface: brand and status colours
@@ -122,6 +144,12 @@
   --destructive: oklch(0.7 0.19 24);
   --destructive-subtle: oklch(26% 0.06 27);
   --destructive-border: oklch(41% 0.11 27);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
 }
 
 /* ═══════════════════════════════════════════════════════════════

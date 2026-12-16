@@ -73,6 +73,7 @@ export type BubbleVariantProps = VariantProps<typeof bubbleVariants>;
 
 export type BubbleProps = ComponentProps<"div"> &
   BubbleVariantProps & {
+    /** Which side the bubble sits on. `end` is usually the reader's own messages. */
     align?: "start" | "end";
   };
 
@@ -139,7 +140,9 @@ export const bubbleReactionsVariants = cva(
 );
 
 export type BubbleReactionsProps = ComponentProps<"div"> & {
+  /** The edge of the bubble the reactions hang from. */
   side?: "top" | "bottom";
+  /** Which end of that edge they sit at. */
   align?: "start" | "end";
 };
 

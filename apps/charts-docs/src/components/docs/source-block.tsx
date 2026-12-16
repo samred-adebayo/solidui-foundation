@@ -5,9 +5,9 @@
  * source, not a transcription. The `target` is the path shadcn writes to in the
  * consumer's project, so a reader can match the panel to a file on disk.
  */
+import { CopyButton } from "@solidui/site/code";
 import { Show, createMemo, createResource } from "solid-js";
 
-import { CopyButton } from "./copy-button";
 import { REGISTRY_SOURCES } from "./registry-sources";
 
 /** Where `shadcn add` puts a registry file. Mirrors registry.json's targets. */
@@ -29,11 +29,11 @@ export function SourceBlock(props: { file: string; target?: string }) {
       }
     >
       <div class="my-4 overflow-hidden rounded-lg border border-border">
-        <div class="flex items-center justify-between gap-4 border-b border-border bg-muted/40 px-3 py-2">
+        <div class="flex items-center justify-between gap-4 border-b border-border bg-muted/50 py-1 pr-1 pl-3">
           <span class="truncate font-mono text-xs text-muted-foreground">
             {props.target ?? installTarget(props.file)}
           </span>
-          <Show when={mod()}>{(m) => <CopyButton value={m().code} />}</Show>
+          <Show when={mod()}>{(m) => <CopyButton text={() => m().code} />}</Show>
         </div>
         <Show
           when={mod()}

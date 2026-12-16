@@ -1,11 +1,12 @@
 ---
 title: Radial chart
-description: Polar bars, gauges, semi arcs, and background tracks.
+description: A few values as arcs around a centre, for progress, gauges and half dials. With background tracks.
 order: 15
 group: Charts
 ---
 
 import { RadialChartDemo } from "../_demos/radial-chart-demo";
+import RadialChartExamples from "../_examples/radial-chart";
 
 # Radial chart
 
@@ -28,6 +29,14 @@ Like the pie chart, `config` is keyed by each bar's **name** — one bar per row
   <EChartsRadialChart.Legend />
 </EChartsRadialChart>
 ```
+
+## Examples
+
+Each one is the chart running, with the code that draws it behind its Code
+button. They share a few rows of sample data, which the code leaves out: pass
+your own `data` and `config`.
+
+<RadialChartExamples />
 
 ## Gauges
 

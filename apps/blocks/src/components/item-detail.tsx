@@ -1,143 +1,165 @@
+import { GuideRails } from "@solidui/effects/guide-rails";
+import { SECTIONS } from "@solidui/site/config";
+import { InstallCommand } from "@solidui/site/install-command";
 import { Button } from "@solidui/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 import { Link } from "@tanstack/solid-router";
 import ExternalLink from "lucide-solid/icons/external-link";
-import Monitor from "lucide-solid/icons/monitor";
-import Smartphone from "lucide-solid/icons/smartphone";
-import Tablet from "lucide-solid/icons/tablet";
-import { For, type JSX, Suspense, createResource, createSignal } from "solid-js";
+import { type JSX, Show, createSignal, onMount } from "solid-js";
 
-import { CopyButton } from "~/components/copy-button";
-import { itemSources } from "~/lib/blocks";
+import { PreviewStage, type ViewportId, ViewportToggle } from "~/components/preview";
+import { Chips, PageHeader } from "~/components/site";
+import { SourceFiles } from "~/components/source-files";
+import { usesOf } from "~/lib/blocks";
 import { REGISTRY_URL } from "~/lib/site";
-
-/** Preview widths. `null` fills the available space. */
-const VIEWPORTS = [
-  { id: "desktop", label: "Desktop", width: null, icon: Monitor },
-  { id: "tablet", label: "Tablet", width: 768, icon: Tablet },
-  { id: "mobile", label: "Mobile", width: 390, icon: Smartphone },
-] as const;
-
-type ViewportId = (typeof VIEWPORTS)[number]["id"];
 
 export type ItemDetailProps = {
   kind: "blocks" | "pages";
   name: string;
   title: string;
   description: string;
-  /** Breadcrumb back to the catalog, e.g. "Blocks" or "Pages". */
-  crumb: string;
-  /** What the install command brings in, under "Installation". */
+  /** A block's category, for the breadcrumb. */
+  group?: string;
+  /** What the install command brings in, under "Install". */
   installs: string;
-  /** Anything else for the page, after installation. */
+  /** The sections after installation: what it is built from, where it is used, previous and next. */
   children?: JSX.Element;
 };
 
-/** A block's or page's own page: preview at three widths, source, install command. */
+/** A block's or page's own page: a preview at three widths, its source, how to install it and what it is built from. */
 export function ItemDetail(props: ItemDetailProps) {
   const [viewport, setViewport] = createSignal<ViewportId>("desktop");
-  const [sources] = createResource(
-    () => [props.kind, props.name] as const,
-    ([kind, name]) => itemSources(kind, name),
-  );
+  const [tab, setTab] = createSignal("preview");
+  // The source is fetched the first time the Code tab opens, then kept.
+  const [codeOpened, setCodeOpened] = createSignal(false);
 
-  const width = () => VIEWPORTS.find((v) => v.id === viewport())?.width ?? null;
-  const install = () => `npx shadcn@latest add ${REGISTRY_URL}/${props.name}.json`;
+  // On a phone the desktop layout would be scaled to a quarter of its size;
+  // start with the layout the phone itself would get.
+  onMount(() => {
+    if (window.innerWidth < 640) setViewport("mobile");
+  });
+
+  const uses = () => usesOf(props.name);
 
   return (
-    <main class="mx-auto max-w-7xl px-6 py-10">
-      <nav class="text-sm text-muted-foreground">
-        <Link to="/" class="hover:text-foreground">
-          {props.crumb}
-        </Link>
-        <span class="px-2">/</span>
-        <span class="text-foreground">{props.title}</span>
-      </nav>
+    <main>
+      <GuideRails top={false}>
+        <PageHeader
+          index={props.kind}
+          group={props.group}
+          title={props.title}
+          lede={props.description}
+        />
+      </GuideRails>
 
-      <div class="mt-6 grid gap-4 md:grid-cols-[1fr_minmax(0,28rem)] md:items-end">
-        <h1 class="text-3xl font-semibold tracking-tight text-foreground">
-          {props.title}
-        </h1>
-        <p class="text-sm text-muted-foreground">{props.description}</p>
-      </div>
-
-      <Tabs defaultValue="preview" class="mt-8">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <TabsList>
-            <TabsTrigger value="preview">Preview</TabsTrigger>
-            <TabsTrigger value="code">Code</TabsTrigger>
-          </TabsList>
-
-          <div class="flex items-center gap-1">
-            <For each={VIEWPORTS}>
-              {(v) => (
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={v.label}
-                  aria-pressed={viewport() === v.id}
-                  class="aria-pressed:bg-muted aria-pressed:text-foreground"
-                  onClick={() => setViewport(v.id)}
-                >
-                  <v.icon />
-                </Button>
-              )}
-            </For>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Open preview in a new tab"
-              asChild={(p) => <a href={`/view/${props.name}`} target="_blank" {...p()} />}
-            >
-              <ExternalLink />
-            </Button>
-          </div>
-        </div>
-
-        <TabsContent value="preview" class="mt-4">
-          <div class="rounded-2xl border border-border bg-muted/40 p-1.5">
-            <div class="flex justify-center overflow-hidden rounded-xl border border-border bg-muted/60">
-              <iframe
-                src={`/view/${props.name}`}
-                title={`${props.title} preview`}
-                class="h-[720px] max-w-full bg-background transition-[width] duration-300"
-                style={{ width: width() ? `${width()}px` : "100%" }}
-              />
+      <GuideRails>
+        <Tabs
+          value={tab()}
+          onValueChange={(e) => {
+            setTab(e.value);
+            if (e.value === "code") setCodeOpened(true);
+          }}
+          class="gap-0"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+            <TabsList>
+              <TabsTrigger value="preview">Preview</TabsTrigger>
+              <TabsTrigger value="code">Code</TabsTrigger>
+            </TabsList>
+            <div class="flex items-center gap-1">
+              <Show when={tab() === "preview"}>
+                <ViewportToggle value={viewport()} onChange={setViewport} />
+              </Show>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Open the preview in a new tab"
+                asChild={(p) => (
+                  <a href={`/view/${props.name}`} target="_blank" {...p()} />
+                )}
+              >
+                <ExternalLink />
+              </Button>
             </div>
           </div>
-        </TabsContent>
 
-        <TabsContent value="code" class="mt-4">
-          <Suspense
-            fallback={<p class="text-sm text-muted-foreground">Loading source…</p>}
-          >
-            <For each={sources()}>
-              {([file, code]) => (
-                <div class="mb-4 overflow-hidden rounded-xl border border-border">
-                  <div class="flex items-center justify-between border-b border-border bg-muted/50 px-4 py-1.5">
-                    <span class="font-mono text-xs text-muted-foreground">{file}</span>
-                    <CopyButton value={code} label={`Copy ${file}`} />
-                  </div>
-                  <pre class="max-h-[640px] overflow-auto p-4 text-sm">
-                    <code class="font-mono">{code}</code>
-                  </pre>
+          <TabsContent value="preview" class="border-t border-dashed border-border">
+            <PreviewStage
+              name={props.name}
+              title={props.title}
+              viewport={viewport()}
+              class="h-[max(72vh,34rem)]"
+            />
+          </TabsContent>
+
+          <TabsContent value="code" class="border-t border-dashed border-border">
+            <Show when={codeOpened()}>
+              <SourceFiles kind={props.kind} name={props.name} />
+            </Show>
+          </TabsContent>
+        </Tabs>
+      </GuideRails>
+
+      <GuideRails>
+        <div class="grid *:min-w-0 lg:grid-cols-2">
+          <section class="px-4 py-10 sm:px-6">
+            <h2 class="text-2xl font-semibold tracking-[-0.02em]">Install</h2>
+            <p class="mt-2 text-pretty text-muted-foreground">{props.installs}</p>
+            <InstallCommand url={`${REGISTRY_URL}/${props.name}.json`} class="mt-5" />
+          </section>
+
+          <section class="border-t border-dashed border-border px-4 py-10 sm:px-6 lg:border-t-0 lg:border-l">
+            <h2 class="text-2xl font-semibold tracking-[-0.02em]">Built from</h2>
+            <dl class="mt-4 grid gap-5">
+              <Show when={uses().effects.length > 0}>
+                <div>
+                  <dt class="text-sm text-muted-foreground">Effects</dt>
+                  <dd class="mt-2">
+                    <Chips items={uses().effects}>
+                      {(name, link) => (
+                        <Link to="/effects/$name" params={{ name }} {...link}>
+                          {name}
+                        </Link>
+                      )}
+                    </Chips>
+                  </dd>
                 </div>
-              )}
-            </For>
-          </Suspense>
-        </TabsContent>
-      </Tabs>
-
-      <section class="mt-12">
-        <h2 class="text-lg font-semibold text-foreground">Installation</h2>
-        <p class="mt-1 text-sm text-muted-foreground">{props.installs}</p>
-        <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 py-2 pr-2 pl-4">
-          <code class="overflow-x-auto font-mono text-sm whitespace-nowrap">
-            {install()}
-          </code>
-          <CopyButton value={install()} label="Copy install command" />
+              </Show>
+              <Show when={uses().ui.length > 0}>
+                <div>
+                  <dt class="text-sm text-muted-foreground">Components</dt>
+                  <dd class="mt-2">
+                    <Chips items={uses().ui}>
+                      {(name, link) => (
+                        <a
+                          href={`${SECTIONS.components.url}/components/${name}`}
+                          {...link}
+                        >
+                          {name}
+                        </a>
+                      )}
+                    </Chips>
+                  </dd>
+                </div>
+              </Show>
+              <Show when={uses().charts.length > 0}>
+                <div>
+                  <dt class="text-sm text-muted-foreground">Charts</dt>
+                  <dd class="mt-2">
+                    <Chips items={uses().charts}>
+                      {(name, link) => (
+                        <a href={`${SECTIONS.charts.url}/docs/charts/${name}`} {...link}>
+                          {name}
+                        </a>
+                      )}
+                    </Chips>
+                  </dd>
+                </div>
+              </Show>
+            </dl>
+          </section>
         </div>
-      </section>
+      </GuideRails>
 
       {props.children}
     </main>

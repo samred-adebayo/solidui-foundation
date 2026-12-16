@@ -6,8 +6,9 @@ import { describe, expect, it } from "vite-plus/test";
 /**
  * Guards the token contract the chart code depends on.
  *
- * These assertions are deliberately static — they parse styles.css rather than
- * rendering it. jsdom cannot compute `oklch()` or resolve `var()` chains, so a
+ * The tokens are the ones every SolidUI site shares (`@solidui/tokens`), which
+ * this site's styles.css imports. These assertions are deliberately static:
+ * they parse that file rather than rendering it. jsdom cannot compute `oklch()` or resolve `var()` chains, so a
  * getComputedStyle-based test here would pass while telling us nothing. The
  * real end-to-end check (resolveColors reading live values off a probe span)
  * lands in Phase 4 against a browser.
@@ -16,7 +17,17 @@ import { describe, expect, it } from "vite-plus/test";
  * blocks and drops a dark counterpart, or renames the dark selector.
  */
 
-const CSS = readFileSync(resolve(import.meta.dirname, "./styles.css"), "utf8");
+const SITE_CSS = readFileSync(resolve(import.meta.dirname, "./styles.css"), "utf8");
+const CSS = readFileSync(
+  resolve(import.meta.dirname, "../../../../packages/tokens/src/tokens.css"),
+  "utf8",
+);
+const REGISTRY = JSON.parse(
+  readFileSync(
+    resolve(import.meta.dirname, "../../../../packages/charts/src/registry.json"),
+    "utf8",
+  ),
+) as { items: { name: string; cssVars?: Record<string, Record<string, string>> }[] };
 
 /** Pulls a top-level `selector { … }` block's body out of the stylesheet. */
 function block(selector: string): string {
@@ -75,15 +86,17 @@ describe("dark selector", () => {
   });
 });
 
-describe("light/dark parity", () => {
-  // --radius and --selection* are structural, not themed; upstream defines
-  // --selection in both, --radius only in :root.
-  const LIGHT_ONLY = new Set(["--radius"]);
+describe("shared tokens", () => {
+  it("are what this site's stylesheet imports", () => {
+    expect(SITE_CSS).toContain('@import "@solidui/tokens/tokens.css";');
+    // A second `:root` palette here would quietly win over the shared one.
+    expect(SITE_CSS).not.toMatch(/--background\s*:/);
+  });
+});
 
+describe("light/dark parity", () => {
   it("every light token has a dark counterpart", () => {
-    const missing = [...light].filter(
-      (token) => !LIGHT_ONLY.has(token) && !dark.has(token),
-    );
+    const missing = [...light].filter((token) => !dark.has(token));
     expect(missing).toEqual([]);
   });
 
@@ -91,10 +104,37 @@ describe("light/dark parity", () => {
     const extra = [...dark].filter((token) => !light.has(token));
     expect(extra).toEqual([]);
   });
+});
 
-  it("ports the full upstream token set, not a subset", () => {
-    // EvilCharts' :root carries 40 tokens (excluding the two --color-vesper-*
-    // Shiki entries, which are docs-only and live with the code theme).
-    expect(light.size).toBeGreaterThanOrEqual(40);
+describe("chart series colours", () => {
+  // `var(--chart-1)` in a chart's config should mean the same colour on these
+  // sites as in a project that installed the chart, which gets its values from
+  // the registry's `charts-core` item.
+  const installed = REGISTRY.items.find((item) => item.name === "charts-core")?.cssVars;
+
+  const valueOf = (body: string, token: string) =>
+    body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1]?.trim();
+
+  it("finds the registry's values", () => {
+    expect(Object.keys(installed?.light ?? {})).toHaveLength(5);
+    expect(Object.keys(installed?.dark ?? {})).toHaveLength(5);
+  });
+
+  it.each(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"])(
+    "--%s matches what the registry installs, in both themes",
+    (name) => {
+      expect(valueOf(block(":root"), `--${name}`)).toBe(installed?.light?.[name]);
+      expect(valueOf(block(".dark"), `--${name}`)).toBe(installed?.dark?.[name]);
+      expect(CSS).toContain(`--color-${name}: var(--${name});`);
+    },
+  );
+});
+
+describe("the `primary` pair", () => {
+  // The chart tooltip's label and the loading spinner are styled with
+  // `text-primary` / `border-t-primary`, as in EvilCharts.
+  it("is aliased, so those classes resolve", () => {
+    expect(CSS).toContain("--color-primary: var(--foreground);");
+    expect(CSS).toContain("--color-primary-foreground: var(--background);");
   });
 });

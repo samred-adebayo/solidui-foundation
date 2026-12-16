@@ -20,7 +20,13 @@ import { type ComponentProps, splitProps } from "solid-js";
 import { cn } from "@/lib/utils";
 
 export type SeparatorProps = ComponentProps<"div"> & {
+  /** Which way the rule runs. */
   orientation?: "horizontal" | "vertical";
+  /**
+   * A decorative rule is visual only and hidden from assistive technology.
+   * Set `false` where the divide means something, such as between groups in
+   * a menu.
+   */
   decorative?: boolean;
 };
 

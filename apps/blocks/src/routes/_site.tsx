@@ -1,35 +1,44 @@
-import { Link, Outlet, createFileRoute } from "@tanstack/solid-router";
-
-import { ThemeToggle } from "~/components/theme-toggle";
-import { SITE_NAME } from "~/lib/site";
+import { SiteFooter } from "@solidui/site/footer";
+import { SiteHeader, siteNavLinkClass } from "@solidui/site/header";
+import { Link, Outlet, createFileRoute, useNavigate } from "@tanstack/solid-router";
 
 export const Route = createFileRoute("/_site")({
   component: SiteLayout,
 });
 
+/**
+ * Every page but the bare /view previews. Pages hang on guide rails: two
+ * dashed lines at the edges of the content column, which the header and footer
+ * continue, and a dashed divider where each section starts.
+ */
 function SiteLayout() {
+  const navigate = useNavigate();
   return (
-    <div class="min-h-screen bg-background">
-      <header class="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
-        <div class="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6">
-          <Link to="/" class="text-sm font-semibold tracking-tight text-foreground">
-            {SITE_NAME}
-          </Link>
-          <nav class="flex items-center gap-4 text-sm text-muted-foreground">
-            <Link
-              to="/"
-              class="hover:text-foreground"
-              activeProps={{ class: "text-foreground" }}
-            >
+    // The rails' corner marks hang a few pixels outside the column, which on a
+    // phone is outside the window; clipping keeps the page from scrolling sideways.
+    <div class="min-h-screen overflow-x-clip bg-background">
+      <SiteHeader
+        section="blocks"
+        contained
+        home={(link) => <Link to="/" {...link} />}
+        // A search result on this site.
+        navigate={(path) => void navigate({ to: path })}
+        links={() => (
+          <>
+            <Link to="/pages" class={siteNavLinkClass}>
+              Pages
+            </Link>
+            <Link to="/blocks" class={siteNavLinkClass}>
               Blocks
             </Link>
-          </nav>
-          <div class="ml-auto">
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+            <Link to="/effects" class={siteNavLinkClass}>
+              Effects
+            </Link>
+          </>
+        )}
+      />
       <Outlet />
+      <SiteFooter section="blocks" contained />
     </div>
   );
 }

@@ -82,7 +82,9 @@ function ScrollArea(props: ScrollAreaProps) {
 interface ScrollAreaRootProviderProps extends ComponentProps<
   typeof ScrollAreaPrimitive.RootProvider
 > {
+  /** Which scrollbars to render. Defaults to "vertical". */
   orientation?: Orientation;
+  /** Classes for the inner viewport — e.g. padding that scrolls with content. */
   viewportClass?: string;
 }
 

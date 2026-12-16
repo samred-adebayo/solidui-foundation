@@ -43,6 +43,7 @@ function DialogOverlay(props: ComponentProps<typeof DialogPrimitive.Backdrop>) {
 
 function DialogContent(
   props: ComponentProps<typeof DialogPrimitive.Content> & {
+    /** Draws a close button in the top corner. */
     showCloseButton?: boolean;
   },
 ) {

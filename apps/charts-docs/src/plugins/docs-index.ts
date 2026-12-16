@@ -13,12 +13,14 @@
  * Reading the frontmatter off disk at build time keeps titles static and the
  * page bodies genuinely lazy.
  */
-import { readdirSync, readFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, relative, resolve } from "node:path";
 
 import GithubSlugger from "github-slugger";
 import matter from "gray-matter";
 import type { Plugin } from "vite";
+
+import { exampleId } from "../lib/example-id.ts";
 
 const VIRTUAL_ID = "virtual:docs-index";
 const RESOLVED_ID = "\0" + VIRTUAL_ID;
@@ -63,6 +65,29 @@ function headingsOf(body: string): DocsHeading[] {
   });
 }
 
+/**
+ * The examples a chart page imports from `_examples/`, as headings under its
+ * "Examples" section, so "On this page" lists them. The titles are read from
+ * the example file; the ids are the ones the Example component puts on the
+ * page (see lib/example-id.ts).
+ */
+function withExamples(file: string, body: string, headings: DocsHeading[]) {
+  const imported = body.match(/from\s+"(\.\.?\/_examples\/[^"]+)"/);
+  const at = headings.findIndex((h) => h.depth === 2 && h.text === "Examples");
+  if (!imported || at === -1) return headings;
+  const source = resolve(dirname(file), `${imported[1]}.tsx`);
+  if (!existsSync(source)) return headings;
+  const titles = [
+    ...readFileSync(source, "utf8").matchAll(/<Example\s+title="([^"]+)"/g),
+  ];
+  const examples = titles.map((m): DocsHeading => ({
+    depth: 3,
+    text: m[1]!,
+    id: exampleId(m[1]!),
+  }));
+  return [...headings.slice(0, at + 1), ...examples, ...headings.slice(at + 1)];
+}
+
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     // `_demos/` holds components imported BY pages. They are not pages.
@@ -97,7 +122,7 @@ export function buildDocsIndex(contentDir: string): DocsIndexEntry[] {
           order: typeof data.order === "number" ? data.order : Number.MAX_SAFE_INTEGER,
           group: typeof data.group === "string" ? data.group : undefined,
           path: file,
-          headings: headingsOf(content),
+          headings: withExamples(file, content, headingsOf(content)),
         };
       })
       // Explicit `order` first, alphabetical for anything that forgot one, so a
@@ -139,7 +164,7 @@ export function docsIndex(contentDir: string): Plugin {
       ].join("\n");
     },
     hotUpdate({ file, server }) {
-      if (!file.endsWith(".mdx")) return;
+      if (!file.endsWith(".mdx") && !file.includes("/_examples/")) return;
       const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
       if (mod) server.moduleGraph.invalidateModule(mod);
     },
