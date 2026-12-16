@@ -2,6 +2,7 @@
  * Docs-side view of registry.json — the single source of truth for which
  * components exist. Drives the sidebar, the landing page and the component pages.
  */
+import { registryUrl as siteRegistryUrl } from "@solidui/site/config";
 import registry from "@solidui/ui/registry.json";
 
 export type Category =
@@ -62,12 +63,10 @@ export function getItem(name: string): CatalogItem | undefined {
 /**
  * Where the built registry (public/r) is served from. Pages are prerendered at
  * build time, where there is no `window.location`, so the origin is fixed: the
- * dev server in dev, the deployed site otherwise. Keep in step with
- * REGISTRY_URL in packages/ui/scripts/build-registry.ts.
+ * dev server in dev, the deployed site otherwise. It is the family's shared
+ * config that knows which, as does packages/ui/scripts/build-registry.ts.
  */
-export const registryUrl = (): string =>
-  import.meta.env.VITE_REGISTRY_URL ??
-  (import.meta.env.DEV ? "http://localhost:9500/r" : "https://solid-arc.brimble.app/r");
+export const registryUrl = (): string => siteRegistryUrl("components");
 
 export const installCommand = (name: string): string =>
   `npx shadcn@latest add ${registryUrl()}/${name}.json`;

@@ -35,6 +35,8 @@ const OUT = join(import.meta.dirname, "../public/r");
 
 /** The dev script points this at the local server; the build uses the site's. */
 const REGISTRY_URL = (process.env.REGISTRY_URL ?? SITE_REGISTRY_URL).replace(/\/$/, "");
+/** The site that serves it: the index's `homepage`. */
+const HOMEPAGE = process.env.REGISTRY_URL ? REGISTRY_URL.replace(/\/r$/, "") : SITE_URL;
 
 /** Every Solid + Tailwind app already has these; never listed as dependencies. */
 const IMPLICIT = new Set(["solid-js"]);
@@ -146,7 +148,7 @@ writeFileSync(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: SITE_NAME,
-      homepage: SITE_URL,
+      homepage: HOMEPAGE,
       items: items.map(({ $schema: _, files, ...item }) => ({
         ...item,
         files: files.map(({ content: __, ...file }) => file),
