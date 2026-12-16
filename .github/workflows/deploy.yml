@@ -1,0 +1,112 @@
+name: Deploy
+
+# Builds the three sites and uploads them to Cloudflare Pages: one project per
+# site, each a Direct Upload project whose production branch is `main`.
+#
+#   apps/arc-docs     ->  solidui-components  (https://solidui-components.pages.dev)
+#   apps/charts-docs  ->  solidui-charts      (https://solidui-charts.pages.dev)
+#   apps/blocks       ->  solidui-blocks      (https://solidui-blocks.pages.dev)
+#
+# The addresses the sites are built with are in packages/site/src/config.ts.
+# Setting this up (the projects, the token, the two secrets) is in README.md
+# under "Deploying". Until both secrets exist the run says so and uploads
+# nothing; it does not fail.
+
+on:
+  push:
+    branches: [main]
+  # For the first deploy, once the secrets are in place, and for a redeploy.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, in the order the commits landed.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  # Bump by hand: Dependabot updates the Actions below, not this.
+  WRANGLER_VERSION: 4.174.0
+
+jobs:
+  credentials:
+    name: Look for Cloudflare credentials
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.look.outputs.ready }}
+    steps:
+      - id: look
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice title=Deploy skipped::Only main is deployed, and this run is on $GITHUB_REF. Nothing was uploaded."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice title=Deploy skipped::The repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not both set, so nothing was uploaded. See \"Deploying\" in README.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Cloudflare credentials found: building and uploading the three sites."
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: Build and upload
+    needs: credentials
+    if: needs.credentials.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VP_GIT_HOOKS: 0
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with:
+          node-version: "26"
+          cache: true
+
+      # The same gate as CI, so nothing is uploaded that did not pass it. No
+      # address is set here: a plain build is a production build.
+      - name: Build, check and test
+        run: vp run ready
+
+      # 404.html is what makes Pages answer an unknown path, a missing registry
+      # item included, with a 404 instead of the home page.
+      - name: Check the three outputs are complete
+        run: |
+          for app in arc-docs charts-docs blocks; do
+            for file in index.html 404.html r/registry.json; do
+              if [ ! -s "apps/$app/dist/client/$file" ]; then
+                echo "::error::apps/$app/dist/client/$file is missing or empty"
+                exit 1
+              fi
+            done
+          done
+
+      # `--branch=main` is the projects' production branch, which makes these
+      # production deployments. The credentials are given to these steps alone.
+      - name: Upload Components
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          vp dlx "wrangler@$WRANGLER_VERSION" pages deploy apps/arc-docs/dist/client
+          --project-name=solidui-components --branch=main --commit-hash="$GITHUB_SHA"
+
+      - name: Upload Charts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          vp dlx "wrangler@$WRANGLER_VERSION" pages deploy apps/charts-docs/dist/client
+          --project-name=solidui-charts --branch=main --commit-hash="$GITHUB_SHA"
+
+      - name: Upload Blocks
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          vp dlx "wrangler@$WRANGLER_VERSION" pages deploy apps/blocks/dist/client
+          --project-name=solidui-blocks --branch=main --commit-hash="$GITHUB_SHA"
