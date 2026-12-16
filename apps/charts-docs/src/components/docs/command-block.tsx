@@ -10,18 +10,17 @@
  * of an eight-place edit.
  */
 import { CopyButton } from "@solidui/site/code";
+import { registryUrl } from "@solidui/site/config";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidui/ui/tabs";
 import { For, Show, createSignal } from "solid-js";
-
-import { SITE_URL } from "~/lib/site";
 
 /**
  * Where the registry items are served: this site's `public/r`, built by
  * packages/charts/scripts/build-registry.mts. Nothing for a consumer to add to
- * components.json; the install command carries the full URL.
- * registry-refs.test.ts asserts this matches the generator's URL.
+ * components.json; the install command carries the full URL. The generator
+ * takes its address from the same shared config.
  */
-export const REGISTRY_URL = `${SITE_URL}/r`;
+export const REGISTRY_URL = registryUrl("charts");
 
 const MANAGERS = [
   { id: "pnpm", label: "pnpm", add: "pnpm add", exec: "pnpm dlx" },

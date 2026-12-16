@@ -11,16 +11,20 @@ import { type JSX, Suspense } from "solid-js";
 import { HydrationScript } from "solid-js/web";
 
 import { SiteFooter, SiteNav } from "../components/site-nav";
+import { SITE_NAME } from "../lib/site";
 
 import appCss from "../styles/styles.css?url";
 
 export const Route = createRootRoute({
   // Site-wide tags only. Title, description, canonical and the social cards are
-  // per page: each route's head() supplies them from ~/lib/head.
+  // per page: each route's head() supplies them from ~/lib/head. The title here
+  // is what is left when no route matches: the not-found page, which is also
+  // built as 404.html.
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { title: SITE_NAME },
       { name: "theme-color", content: "#ffffff" },
     ],
     links: [

@@ -16,7 +16,7 @@ can be pulled into other projects instead of living only inside this app.
 - [x] `registry.json` + per-component entries; deps/CSS inferred by `scripts/build-registry.ts`
 - [x] Internal imports use `@/lib/utils` / `@/components/ui/*` → registryDependencies
 - [x] `add` flow — `npx shadcn add <url>/r/<name>.json` (verified in a clean Solid app)
-- [ ] Publish registry (static JSON host) — install docs done; pick a host + set REGISTRY_URL
+- [ ] Publish registry — host picked: the docs site on Cloudflare Pages, at `https://solidui-components.pages.dev/r`; live after the first deploy (root README, "Deploying")
 
 ### Missing components
 

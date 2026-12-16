@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "solid-arc",
-  "homepage": "https://solid-arc.brimble.app",
+  "homepage": "https://solidui-components.pages.dev",
   "items": [
     {
       "name": "utils",

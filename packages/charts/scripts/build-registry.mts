@@ -1,6 +1,9 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { assertInstallable } from "../../site/scripts/registry-dependencies.ts";
+import { deployedRegistryUrl, registryUrl } from "../../site/src/config.ts";
+
 /**
  * Generates the two `registry.json` files from the directory tree.
  *
@@ -36,13 +39,14 @@ const INSTALL_ROOT = "components/solid-charts";
  * Where the built items are served: `<REGISTRY_URL>/<item>.json`, from the
  * charts-docs site's `public/r`. Consumers install with
  *
- *   npx shadcn@latest add https://solid-evilcharts.pages.dev/r/line-chart.json
+ *   npx shadcn@latest add <REGISTRY_URL>/line-chart.json
  *
- * The docs print the same URL from SITE_URL in apps/charts-docs/src/lib/site.ts;
- * registry-refs.test.ts asserts the two agree. Set REGISTRY_URL to point a
- * local build at a dev server instead.
+ * The address is the Charts site's, from packages/site/src/config.ts, which is
+ * also where the docs take the URL they print. This is the deployed one, and
+ * the committed manifest (src/registry.json) is always written against it.
+ * Set REGISTRY_URL to point a local build at a dev server instead.
  */
-export const DEFAULT_REGISTRY_URL = "https://solid-evilcharts.pages.dev/r";
+export const DEFAULT_REGISTRY_URL = deployedRegistryUrl("charts");
 
 /**
  * The item address other items resolve dependencies through.
@@ -149,9 +153,14 @@ export function buildRegistry(url = DEFAULT_REGISTRY_URL) {
     .map((e) => e.name)
     .sort();
 
+  const items = [coreItem(), ...charts.map((name) => chartItem(url, name))];
+  // The committed manifest and the served items both come through here: no
+  // item may name a dependency npm cannot install.
+  assertInstallable("Charts", items);
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    items: [coreItem(), ...charts.map((name) => chartItem(url, name))],
+    items,
   };
 }
 
@@ -180,7 +189,7 @@ export function buildServed(url: string) {
 }
 
 if (process.argv[1] === import.meta.filename) {
-  const url = (process.env.REGISTRY_URL ?? DEFAULT_REGISTRY_URL).replace(/\/$/, "");
+  const url = (process.env.REGISTRY_URL ?? registryUrl("charts")).replace(/\/$/, "");
 
   const manifest = resolve(REGISTRY, "registry.json");
   writeFileSync(manifest, serialize(buildRegistry()));

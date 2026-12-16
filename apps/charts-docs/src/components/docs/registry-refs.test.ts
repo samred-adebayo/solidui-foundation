@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { DEPLOYED_URL, SECTIONS } from "@solidui/site/config";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   DEFAULT_REGISTRY_URL,
   buildRegistry,
 } from "../../../../../packages/charts/scripts/build-registry.mts";
+import { SITE_URL } from "../../lib/site";
 import { REGISTRY_URL } from "./command-block";
 
 /**
@@ -54,13 +56,26 @@ const PAGES = pagesIn(".");
 describe("install command", () => {
   /**
    * The docs print `<url>/<item>.json`; the registry resolves its own internal
-   * dependencies through the same URL. Two constants, and a domain move that
-   * updated only one would ship an install command pointing at a host the
-   * items do not depend on — which fails at the reader's terminal and nowhere
-   * else.
+   * dependencies through the same URL. Both take it from the family's shared
+   * config, so a domain move is one edit there. What is left to go wrong is one
+   * of them spelling an address out again, which would ship an install command
+   * pointing at a host the items do not depend on — and that fails at the
+   * reader's terminal and nowhere else.
    */
-  it("names the same URL the registry does", () => {
-    expect(REGISTRY_URL).toBe(DEFAULT_REGISTRY_URL);
+  it("is this site's registry, on the address the head and sitemap use", () => {
+    expect(SITE_URL).toBe(SECTIONS.charts.url);
+    expect(REGISTRY_URL).toBe(`${SITE_URL}/r`);
+  });
+
+  it("matches the committed manifest's address once deployed", () => {
+    expect(DEFAULT_REGISTRY_URL).toBe(`${DEPLOYED_URL.charts}/r`);
+    const dependencies = buildRegistry().items.flatMap(
+      (item) => item.registryDependencies ?? [],
+    );
+    expect(dependencies.length).toBeGreaterThan(0);
+    for (const dependency of dependencies) {
+      expect(dependency.startsWith(`${DEPLOYED_URL.charts}/r/`)).toBe(true);
+    }
   });
 });
 

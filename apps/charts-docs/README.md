@@ -7,7 +7,7 @@
 <p align="center">
   Static, beautifully designed charts for <b>SolidJS</b>, powered by
   <a href="https://echarts.apache.org/">Apache ECharts</a>.<br>
-  <a href="https://solid-evilcharts.pages.dev"><b>Documentation &amp; live demos →</b></a>
+  <a href="https://solidui-charts.pages.dev"><b>Documentation &amp; live demos →</b></a>
 </p>
 
 ---
@@ -28,12 +28,12 @@ project and it is yours from then on. No runtime package, no version to keep in 
 
 ```bash
 npm install echarts
-npx shadcn@latest add https://solid-evilcharts.pages.dev/r/line-chart.json
+npx shadcn@latest add https://solidui-charts.pages.dev/r/line-chart.json
 ```
 
 Do **not** run `shadcn init` — it is React-only and will overwrite `src/lib/utils.ts`.
 Write `components.json` by hand instead; the
-[installation guide](https://solid-evilcharts.pages.dev/docs/installation) has the file to
+[installation guide](https://solidui-charts.pages.dev/docs/installation) has the file to
 copy.
 
 ## Charts
@@ -42,20 +42,20 @@ Eight, each with its own docs page and a live demo:
 
 |                                                                           |                                                       |
 | ------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [Line](https://solid-evilcharts.pages.dev/docs/charts/line-chart)         | Strokes, dots, brush, buffer tail, glow, hover reveal |
-| [Area](https://solid-evilcharts.pages.dev/docs/charts/area-chart)         | Seven fills, stacking, 100% stacks                    |
-| [Bar](https://solid-evilcharts.pages.dev/docs/charts/bar-chart)           | Eight fills, layout swap, max-value highlighting      |
-| [Composed](https://solid-evilcharts.pages.dev/docs/charts/composed-chart) | Bars and lines on shared axes                         |
-| [Pie](https://solid-evilcharts.pages.dev/docs/charts/pie-chart)           | Sectors, donuts, labels, 11 backgrounds               |
-| [Radial](https://solid-evilcharts.pages.dev/docs/charts/radial-chart)     | Polar bars, gauges, semi arcs                         |
-| [Radar](https://solid-evilcharts.pages.dev/docs/charts/radar-chart)       | One polygon per series, polygon or circular grids     |
-| [Sankey](https://solid-evilcharts.pages.dev/docs/charts/sankey-chart)     | Flow diagram with a column-by-column intro cascade    |
+| [Line](https://solidui-charts.pages.dev/docs/charts/line-chart)         | Strokes, dots, brush, buffer tail, glow, hover reveal |
+| [Area](https://solidui-charts.pages.dev/docs/charts/area-chart)         | Seven fills, stacking, 100% stacks                    |
+| [Bar](https://solidui-charts.pages.dev/docs/charts/bar-chart)           | Eight fills, layout swap, max-value highlighting      |
+| [Composed](https://solidui-charts.pages.dev/docs/charts/composed-chart) | Bars and lines on shared axes                         |
+| [Pie](https://solidui-charts.pages.dev/docs/charts/pie-chart)           | Sectors, donuts, labels, 11 backgrounds               |
+| [Radial](https://solidui-charts.pages.dev/docs/charts/radial-chart)     | Polar bars, gauges, semi arcs                         |
+| [Radar](https://solidui-charts.pages.dev/docs/charts/radar-chart)       | One polygon per series, polygon or circular grids     |
+| [Sankey](https://solidui-charts.pages.dev/docs/charts/sankey-chart)     | Flow diagram with a column-by-column intro cascade    |
 
 Plus the shared parts they are built from —
-[tooltip](https://solid-evilcharts.pages.dev/docs/ui/tooltip),
-[legend](https://solid-evilcharts.pages.dev/docs/ui/legend),
-[dots](https://solid-evilcharts.pages.dev/docs/ui/dots),
-[brush](https://solid-evilcharts.pages.dev/docs/ui/brush).
+[tooltip](https://solidui-charts.pages.dev/docs/ui/tooltip),
+[legend](https://solidui-charts.pages.dev/docs/ui/legend),
+[dots](https://solidui-charts.pages.dev/docs/ui/dots),
+[brush](https://solidui-charts.pages.dev/docs/ui/brush).
 
 ## Status
 

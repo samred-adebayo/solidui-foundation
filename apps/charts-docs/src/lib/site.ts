@@ -8,8 +8,13 @@
  * that quietly goes stale the day the site moves to a custom domain.
  *
  * No trailing slash on SITE_URL — every path is joined as `SITE_URL + "/x"`.
+ *
+ * The address itself is the family's (packages/site/src/config.ts): the
+ * deployed site in a build, the dev server while developing.
  */
-export const SITE_URL = "https://solid-evilcharts.pages.dev";
+import { GITHUB_URL, SECTIONS } from "@solidui/site/config";
+
+export const SITE_URL = SECTIONS.charts.url;
 
 export const SITE_NAME = "SolidUI Charts";
 
@@ -27,4 +32,4 @@ export const OG_IMAGE = `${SITE_URL}/og.png`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
-export const GITHUB_URL = "https://github.com/samred-adebayo/solidui-foundation";
+export { GITHUB_URL };

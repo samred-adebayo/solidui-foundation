@@ -12,10 +12,17 @@
  *   - targets                files keep their folder: components/ui/<name>/<file>
  *
  * Consumers install with:
- *   npx shadcn@latest add <REGISTRY_URL>/r/<name>.json
+ *   npx shadcn@latest add <REGISTRY_URL>/<name>.json
+ *
+ * The address is the Components site's, from packages/site/src/config.ts. Set
+ * REGISTRY_URL to build for another one: the dev script points it at the local
+ * server.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+
+import { assertInstallable } from "../../site/scripts/registry-dependencies.ts";
+import { DEPLOYED_URL, SECTIONS, registryUrl } from "../../site/src/config.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 /** The registry is served by the arc-docs site, so it is written into its public/. */
@@ -23,9 +30,14 @@ const OUT = join(ROOT, "../../apps/arc-docs/public/r");
 /** Tokens live in their own package; the theme item is built from them. */
 const TOKENS = join(ROOT, "../tokens/src/tokens.css");
 /** Base URL the registry is served from; registryDependencies point here. */
-const REGISTRY_URL = (
-  process.env.REGISTRY_URL ?? "https://solid-arc.brimble.app/r"
-).replace(/\/$/, "");
+const REGISTRY_URL = (process.env.REGISTRY_URL ?? registryUrl("components")).replace(
+  /\/$/,
+  "",
+);
+/** The site that serves it: the index's `homepage`. */
+const HOMEPAGE = process.env.REGISTRY_URL
+  ? REGISTRY_URL.replace(/\/r$/, "")
+  : SECTIONS.components.url;
 
 type File = { path: string; type: string; target?: string; content?: string };
 type Item = {
@@ -47,6 +59,9 @@ const registry = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8")) a
   [k: string]: unknown;
 };
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+// Only asked whether a package is declared. Items name their dependencies
+// without a version, so the `catalog:` these say never reaches the output;
+// assertInstallable() below holds that true.
 const versions: Record<string, string> = {
   ...pkg.dependencies,
   ...pkg.devDependencies,
@@ -248,6 +263,13 @@ function main() {
   for (const name of readdirSafe(uiDir))
     if (!listed.has(name))
       errors.push(`src/components/ui/${name} is not in registry.json`);
+  // registry.json is written by hand, so its homepage is the one address the
+  // shared config cannot reach. Fail here if the site moved and it did not.
+  if (registry.homepage !== DEPLOYED_URL.components) {
+    errors.push(
+      `registry.json: homepage is ${JSON.stringify(registry.homepage)}, the Components site is at ${DEPLOYED_URL.components} (packages/site/src/config.ts)`,
+    );
+  }
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);
@@ -261,6 +283,8 @@ function main() {
   const built = registry.items.map((item) =>
     item.name === "theme" ? buildTheme(item) : buildItem(item),
   );
+  // Before anything is written: no item may name a dependency npm cannot install.
+  assertInstallable("Components", built);
   for (const item of built) {
     const file = join(OUT, `${item.name}.json`);
     mkdirSync(dirname(file), { recursive: true });
@@ -272,6 +296,7 @@ function main() {
     JSON.stringify(
       {
         ...registry,
+        homepage: HOMEPAGE,
         items: built.map(({ files, css, cssVars, ...rest }) => ({
           ...rest,
           files: files.map(({ content, ...f }) => f),

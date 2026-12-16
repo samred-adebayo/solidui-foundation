@@ -85,7 +85,7 @@ resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } }
 **3. Add components:**
 
 ```bash
-npx shadcn@latest add https://solid-arc.brimble.app/r/dialog.json
+npx shadcn@latest add https://solidui-components.pages.dev/r/dialog.json
 # → components/ui/dialog/dialog.tsx, plus button, spinner, utils and the theme
 ```
 
@@ -109,8 +109,8 @@ component CSS — is inferred by `scripts/build-registry.ts`, which writes
 
 | Script                | What it does                                              |
 | --------------------- | --------------------------------------------------------- |
-| `pnpm registry:build` | Build `public/r` (set `REGISTRY_URL` for the public host) |
-| `pnpm registry:check` | Fail if a component folder is missing from registry.json  |
+| `pnpm registry:build` | Build `public/r` (set `REGISTRY_URL` to build for another address) |
+| `pnpm registry:check` | Fail if a component folder is missing from registry.json           |
 
 **Adding a component:** create `src/components/ui/<name>/<name>.tsx` (+ `index.ts`,
 and `<name>.css` if it needs keyframes/global rules — import that file from
@@ -125,9 +125,12 @@ at build time and gives each `<Example>` its code (the imports and helpers it
 uses, then its JSX) and the page its list of examples, parts and dependencies,
 so the code a visitor sees is the code that runs.
 
-When deploying, build with `REGISTRY_URL=https://<host>/r pnpm build` so
-cross-component dependencies resolve to the public URL, and set
-`VITE_REGISTRY_URL` if the docs are served from a different origin.
+The registry is served from the site, at `https://solidui-components.pages.dev/r`. That
+address is written once, in `packages/site/src/config.ts`: a plain build puts it in the
+install commands the pages print and in the dependencies between items. To build for
+another address, set `VITE_COMPONENTS_URL=https://<host>` (no `/r`); the pages and the
+registry both follow. `REGISTRY_URL=http://<host>/r` changes the registry files alone,
+which is what the dev script does to point them at the local server.
 
 ## Project layout
 

@@ -13,6 +13,15 @@ import { describe, expect, it } from "vite-plus/test";
 import { DOCS_PAGES } from "./docs-pages";
 import { MDX_TAG_LIST, mdxComponents } from "./mdx-components";
 
+/**
+ * Loading the first page compiles its MDX, which is Shiki's first call in this
+ * file: a few seconds of module and WASM init on a cold cache, as
+ * mdx-tags.test.ts and docs-headings.test.ts measured for themselves. Whichever
+ * page is first pays it, and on CI that was 4.3s to 5.1s against the default
+ * 5s: a flake, not a slow test. The sweep at the end has the same allowance.
+ */
+const PAGE_TIMEOUT_MS = 30_000;
+
 describe("mdx components", () => {
   it("maps every MDX tag to a function, never a string", () => {
     const notFunctions = MDX_TAG_LIST.filter(
@@ -34,20 +43,24 @@ describe("docs pages", () => {
   });
 
   for (const page of DOCS_PAGES) {
-    it(`renders ${page.slug} without throwing`, async () => {
-      const mod = await page.load();
-      expect(typeof mod.default).toBe("function");
+    it(
+      `renders ${page.slug} without throwing`,
+      async () => {
+        const mod = await page.load();
+        expect(typeof mod.default).toBe("function");
 
-      const host = document.createElement("div");
-      document.body.append(host);
-      const dispose = render(() => mod.default({ components: mdxComponents }), host);
+        const host = document.createElement("div");
+        document.body.append(host);
+        const dispose = render(() => mod.default({ components: mdxComponents }), host);
 
-      // Not just "didn't throw" — a page that mounted empty is also broken.
-      expect(host.textContent?.trim()).not.toBe("");
+        // Not just "didn't throw" — a page that mounted empty is also broken.
+        expect(host.textContent?.trim()).not.toBe("");
 
-      dispose();
-      host.remove();
-    });
+        dispose();
+        host.remove();
+      },
+      PAGE_TIMEOUT_MS,
+    );
   }
 
   it("keeps Shiki's own classes on highlighted code blocks", async () => {

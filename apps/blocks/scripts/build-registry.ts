@@ -23,6 +23,10 @@ import { join } from "node:path";
 import { BLOCKS, PAGES } from "../../../packages/blocks/src/catalog.ts";
 import { EFFECTS } from "../../../packages/effects/src/catalog.ts";
 import {
+  assertInstallable,
+  resolveRange,
+} from "../../../packages/site/scripts/registry-dependencies.ts";
+import {
   ARC_REGISTRY_URL,
   CHARTS_REGISTRY_URL,
   REGISTRY_URL as SITE_REGISTRY_URL,
@@ -35,6 +39,8 @@ const OUT = join(import.meta.dirname, "../public/r");
 
 /** The dev script points this at the local server; the build uses the site's. */
 const REGISTRY_URL = (process.env.REGISTRY_URL ?? SITE_REGISTRY_URL).replace(/\/$/, "");
+/** The site that serves it: the index's `homepage`. */
+const HOMEPAGE = process.env.REGISTRY_URL ? REGISTRY_URL.replace(/\/r$/, "") : SITE_URL;
 
 /** Every Solid + Tailwind app already has these; never listed as dependencies. */
 const IMPLICIT = new Set(["solid-js"]);
@@ -49,12 +55,23 @@ const PACKAGE: Record<Kind, string> = {
 };
 type File = { path: string; type: string; target: string; content: string };
 
-/** Versions to pin, from the packages that own the imports. */
-const VERSIONS: Record<string, string> = Object.assign(
-  {},
-  ...["ui", "effects", "blocks"].map((name) => {
+/**
+ * Versions to pin, from the packages that own the imports. Their package.json
+ * files say `catalog:`, which is this workspace's shorthand and means nothing
+ * to the reader's package manager, so each is resolved to the range the pnpm
+ * catalog holds.
+ */
+const VERSIONS: Record<string, string> = Object.fromEntries(
+  ["ui", "effects", "blocks"].flatMap((name) => {
     const pkg = JSON.parse(readFileSync(join(PACKAGES, name, "package.json"), "utf8"));
-    return { ...pkg.dependencies, ...pkg.peerDependencies };
+    const declared: Record<string, string> = {
+      ...pkg.dependencies,
+      ...pkg.peerDependencies,
+    };
+    return Object.entries(declared).map(([dep, range]) => [
+      dep,
+      resolveRange(dep, range),
+    ]);
   }),
 );
 
@@ -135,6 +152,9 @@ const items = [
   ...PAGES.map((meta) => buildItem("pages", meta)),
 ];
 
+// Before anything is written: no item may name a dependency npm cannot install.
+assertInstallable("Blocks", items);
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const item of items) {
@@ -146,7 +166,7 @@ writeFileSync(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: SITE_NAME,
-      homepage: SITE_URL,
+      homepage: HOMEPAGE,
       items: items.map(({ $schema: _, files, ...item }) => ({
         ...item,
         files: files.map(({ content: __, ...file }) => file),
