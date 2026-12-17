@@ -106,7 +106,8 @@ Only the account owner can do these. Do them in this order: with the secrets in 
 a project missing, the workflow fails.
 
 1. **Create the three projects** as Direct Upload projects with `main` as the production
-   branch. From any folder:
+   branch. Run these from a folder outside this repository: inside it `npx` stops with
+   `EBADDEVENGINES`, because the repository requires pnpm.
 
    ```bash
    npx wrangler@4.174.0 login
@@ -136,7 +137,8 @@ a project missing, the workflow fails.
    _Account_, _Cloudflare Pages_, _Edit_, and nothing else. Continue to summary, Create
    Token, and copy it: it is shown once.
 
-3. **Find the account ID**: it is in the table `npx wrangler@4.174.0 whoami` prints.
+3. **Find the account ID**: it is in the table `npx wrangler@4.174.0 whoami` prints (run
+   it outside this repository too).
 
 4. **Add both as repository secrets** on GitHub, under Settings, Secrets and variables,
    Actions, New repository secret: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Or
