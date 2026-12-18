@@ -157,6 +157,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { JsonTreeView } from "@/components/ui/json-tree-view";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import {
   createListCollection,
@@ -752,6 +753,15 @@ export const specimens: Record<string, () => JSX.Element> = {
       <InputGroupAddon>https://</InputGroupAddon>
       <InputGroupInput value="api.example.com" readOnly />
     </InputGroup>
+  ),
+
+  "json-tree-view": () => (
+    <JsonTreeView
+      data={{ monitor: "api", up: true, ms: 182 }}
+      defaultExpandedDepth={1}
+      aria-label="Check result"
+      class="w-56 text-xs"
+    />
   ),
 
   kbd: () => (

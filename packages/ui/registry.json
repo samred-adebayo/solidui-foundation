@@ -412,6 +412,19 @@
       ]
     },
     {
+      "name": "json-tree-view",
+      "type": "registry:ui",
+      "title": "JSON Tree View",
+      "description": "Parsed JSON as a tree that opens and closes, colored by type.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/json-tree-view/json-tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
