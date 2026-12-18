@@ -97,6 +97,10 @@ function Prop(props: { prop: PartProp }) {
   );
 }
 
+/** Ark files its JSON tree under utilities; everything else is a component. */
+const arkDocs = (slug: string) =>
+  `https://ark-ui.com/docs/${slug === "json-tree-view" ? "utilities" : "components"}/${slug}`;
+
 const rowClass = "grid gap-x-6 gap-y-1 sm:grid-cols-[14rem_12rem_minmax(0,1fr)]";
 
 export function PartsReference(props: {
@@ -121,7 +125,7 @@ export function PartsReference(props: {
           <Listed each={props.ark}>
             {(entry) => (
               <a
-                href={`https://ark-ui.com/docs/components/${entry.slug}`}
+                href={arkDocs(entry.slug)}
                 target="_blank"
                 rel="noreferrer"
                 class={linkClass}
