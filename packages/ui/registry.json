@@ -373,6 +373,19 @@
       ]
     },
     {
+      "name": "floating-panel",
+      "type": "registry:ui",
+      "title": "Floating Panel",
+      "description": "Window over the page that can be moved, resized and minimized.",
+      "categories": ["overlay"],
+      "files": [
+        {
+          "path": "src/components/ui/floating-panel/floating-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
