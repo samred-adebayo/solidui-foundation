@@ -21,6 +21,8 @@ import InboxIcon from "lucide-solid/icons/inbox";
 import LayoutGridIcon from "lucide-solid/icons/layout-grid";
 import ListIcon from "lucide-solid/icons/list";
 import MapIcon from "lucide-solid/icons/map";
+import Maximize2Icon from "lucide-solid/icons/maximize-2";
+import MinusIcon from "lucide-solid/icons/minus";
 import PauseIcon from "lucide-solid/icons/pause";
 import PencilIcon from "lucide-solid/icons/pencil";
 import PinIcon from "lucide-solid/icons/pin";
@@ -727,6 +729,18 @@ export const specimens: Record<string, () => JSX.Element> = {
         <p class="text-xs text-muted-foreground">or click to browse</p>
       </FileUploadDropzone>
     </FileUpload>
+  ),
+
+  "floating-panel": () => (
+    <div class="w-56 rounded-lg bg-popover text-sm text-popover-foreground shadow-lg ring-1 ring-border">
+      <div class="flex h-9 items-center gap-2 rounded-t-lg border-b border-border bg-muted/50 px-3 text-muted-foreground">
+        <span class="mr-auto font-medium text-foreground">Incident notes</span>
+        <MinusIcon class="size-3.5" />
+        <Maximize2Icon class="size-3.5" />
+        <XIcon class="size-3.5" />
+      </div>
+      <p class="p-3 text-muted-foreground">Checkout timed out at 14:02.</p>
+    </div>
   ),
 
   "hover-card": () => (
