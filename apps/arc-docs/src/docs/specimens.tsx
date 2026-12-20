@@ -201,6 +201,7 @@ import {
   ProgressTrack,
   ProgressValueText,
 } from "@/components/ui/progress";
+import { QrCode, QrCodeFrame } from "@/components/ui/qr-code";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   RatingGroup,
@@ -888,6 +889,12 @@ export const specimens: Record<string, () => JSX.Element> = {
         <ProgressRange />
       </ProgressTrack>
     </Progress>
+  ),
+
+  "qr-code": () => (
+    <QrCode value="https://status.example.com">
+      <QrCodeFrame class="size-24" />
+    </QrCode>
   ),
 
   "radio-group": () => (

@@ -572,6 +572,19 @@
       ]
     },
     {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "Scannable code for a link or text, with an optional logo and download.",
+      "categories": ["data-display"],
+      "files": [
+        {
+          "path": "src/components/ui/qr-code/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
